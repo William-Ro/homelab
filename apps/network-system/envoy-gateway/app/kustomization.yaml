@@ -6,6 +6,3 @@ resources:
   - ./oci-repository.yaml
   - ./helm-release.yaml
 
-  - ./admin # -> local network, admin access
-  - ./internal # -> local network, client access
-
