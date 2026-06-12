@@ -7,3 +7,4 @@ namespace: storage-system
 resources:
   - ./namespace.yaml
   - ./longhorn
+  - ./minio
