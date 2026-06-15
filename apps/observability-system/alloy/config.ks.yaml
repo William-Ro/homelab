@@ -18,5 +18,6 @@ spec:
 
   dependsOn:
     - name: alloy
+    - name: alertmanager
     - name: mimir
     - name: kube-state-metrics
