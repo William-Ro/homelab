@@ -46,6 +46,7 @@ spec:
               ND_LOGLEVEL: info
               ND_SCANSCHEDULE: 30m
               ND_ENABLESHARING: "false"
+              ND_COVERARTPRIORITY: "cover.*, folder.*, front.*, embedded"
             probes:
               liveness:
                 enabled: true
