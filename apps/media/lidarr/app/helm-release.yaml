@@ -51,7 +51,7 @@ spec:
               LIDARR__LOG__DBENABLED: "False"
               LIDARR__LOG__LEVEL: info
               LIDARR__SERVER__PORT: &port 8686
-              LIDARR__UPDATE__BRANCH: develop
+              LIDARR__UPDATE__BRANCH: plugins
             probes:
               liveness: &probes
                 enabled: true
@@ -73,7 +73,8 @@ spec:
                 memory: 512Mi
             securityContext:
               allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
+              # plugins branch self-updates in place (writes to /app), so the root fs can't be read-only
+              readOnlyRootFilesystem: false
               capabilities:
                 drop: ["ALL"]
 
