@@ -59,7 +59,9 @@ spec:
             args: ["gateway", "run"]
             env:
               TZ: America/Costa_Rica
+              HOME: /opt/data
               HERMES_HOME: /opt/data
+              S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
               HERMES_DASHBOARD: "1"
               HERMES_DASHBOARD_HOST: 0.0.0.0
               HERMES_DASHBOARD_PORT: &port 9119
