@@ -40,6 +40,21 @@ spec:
           reloader.stakater.com/auto: "true"
 
         initContainers:
+          # The PVC root is created root-owned; Hermes' gateway refuses to run unless /opt/data is owned by uid 10000.
+          chown:
+            image:
+              repository: docker.io/library/busybox
+              tag: 1.37.0
+            command: ["chown", "10000:10000", "/opt/data"]
+            securityContext:
+              runAsUser: 0
+              runAsGroup: 0
+              runAsNonRoot: false
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+                add: ["CHOWN"]
           config:
             image:
               repository: docker.io/library/busybox
