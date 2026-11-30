@@ -1,0 +1,14 @@
+---
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMMCPServer
+metadata:
+  name: flux-mcp
+  labels:
+    app.kubernetes.io/name: flux-mcp
+    app.kubernetes.io/managed-by: flux
+spec:
+  proxyRef: litellm
+
+  alias: flux
+  url: http://flux-mcp.ai-system.svc.cluster.local:9090/mcp
+  transport: http
