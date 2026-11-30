@@ -18,7 +18,7 @@ data:
         key_env: LITELLM_API_KEY
 
     model:
-      default: claude-sonnet
+      default: agent-brain
       provider: custom:litellm
 
     mcp_servers:
