@@ -22,13 +22,10 @@ architecture; this is the short operational path.
 ## Diagnose first
 
 1. Check the Flux Kustomization/HelmRelease status for the affected app
-   (`status.conditions`, looking for `Stalled` or `Ready: False`). The
-   `mcp_flux-operator_get_kubernetes_resources` tool (or
-   `flux get kustomizations -A` / `flux get helmreleases -A` with the Flux
-   CLI) shows this directly.
+   (`status.conditions`, looking for `Stalled` or `Ready: False`) with
+   `flux get kustomizations -A` / `flux get helmreleases -A`.
 2. Check events and logs for the affected workload
-   (`mcp_flux-operator_get_kubernetes_events`, `mcp_flux-operator_get_kubernetes_logs`,
-   or `kubectl describe` / `kubectl logs`).
+   (`kubectl describe` / `kubectl logs`).
 3. Confirm which commit introduced the regression with `git log` /
    `git bisect` against the manifest path in question.
 
@@ -44,10 +41,9 @@ git push
 
 Then either wait for the next 5-minute poll, or force it immediately:
 
-- Via the Flux Operator MCP tool: `mcp_flux-operator_reconcile_flux_resource`
-  with `with_source: true` on the affected Kustomization (reconciles the
-  GitRepository first, then the Kustomization).
-- Via the Flux CLI: `flux reconcile kustomization <name> --with-source`.
+```sh
+flux reconcile kustomization <name> --with-source
+```
 
 ## Before reverting anything that touches storage
 
@@ -60,14 +56,12 @@ rollback.
 Before acting on anything stateful:
 
 1. Pause reconciliation on the affected Kustomization first
-   (`mcp_flux-operator_suspend_flux_reconciliation`, or
-   `flux suspend kustomization <name>`) so Flux can't prune/apply while you
+   (`flux suspend kustomization <name>`) so Flux can't prune/apply while you
    investigate.
-2. Confirm what the revert would actually delete (`flate diff` locally,
-   or `mcp_flux-operator_diff_kubernetes_manifest` against the cluster) before
-   pushing it.
-3. Resume reconciliation (`mcp_flux-operator_resume_flux_reconciliation` /
-   `flux resume kustomization <name>`) only once you're confident.
+2. Confirm what the revert would actually delete (`flate diff` locally)
+   before pushing it.
+3. Resume reconciliation (`flux resume kustomization <name>`) only once
+   you're confident.
 
 ## Known gaps / Unknowns
 

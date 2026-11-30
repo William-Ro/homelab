@@ -7,4 +7,3 @@ namespace: ai-system
 
 resources:
   - ./namespace.yaml
-  - ./toolhive
