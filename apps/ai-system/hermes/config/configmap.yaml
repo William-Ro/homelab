@@ -1,0 +1,28 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hermes-config
+  labels:
+    app.kubernetes.io/name: hermes
+    app.kubernetes.io/managed-by: flux
+  annotations:
+    # config.yaml contains ${LITELLM_API_KEY}, which Hermes expands at runtime, not Flux.
+    kustomize.toolkit.fluxcd.io/substitute: disabled
+data:
+  config.yaml: |
+    providers:
+      litellm:
+        api: http://litellm.ai-system.svc.cluster.local:4000/v1
+        transport: chat_completions
+        key_env: LITELLM_API_KEY
+
+    model:
+      default: claude-sonnet
+      provider: custom:litellm
+
+    mcp_servers:
+      litellm:
+        url: http://litellm.ai-system.svc.cluster.local:4000/mcp
+        headers:
+          x-litellm-api-key: "Bearer ${LITELLM_API_KEY}"

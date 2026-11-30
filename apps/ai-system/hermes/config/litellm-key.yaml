@@ -1,0 +1,29 @@
+---
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMTeam
+metadata:
+  name: hermes
+  labels:
+    app.kubernetes.io/name: hermes
+    app.kubernetes.io/managed-by: flux
+spec:
+  proxyRef: litellm
+  alias: hermes
+  models: ["all-proxy-models"]
+  mcpServers: ["flux"]
+---
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMVirtualKey
+metadata:
+  name: hermes
+  labels:
+    app.kubernetes.io/name: hermes
+    app.kubernetes.io/managed-by: flux
+spec:
+  proxyRef: litellm
+  secretName: hermes-litellm-key
+  keyAlias: hermes-agent
+  teamID: hermes
+  metadata:
+    app: hermes
+    description: API key for Hermes agent model and MCP access
