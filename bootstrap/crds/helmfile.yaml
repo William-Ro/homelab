@@ -28,3 +28,8 @@ releases:
     namespace: observability-system
     chart: oci://ghcr.io/prometheus-community/charts/prometheus-operator-crds
     version: 33.0.2
+
+  - name: litellm-operator
+    namespace: ai-system
+    chart: oci://ghcr.io/home-operations/charts/litellm-operator
+    version: 0.0.28
