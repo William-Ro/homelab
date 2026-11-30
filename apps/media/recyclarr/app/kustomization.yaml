@@ -9,5 +9,6 @@ configMapGenerator:
   - name: recyclarr-configmap
     files:
       - recyclarr.yml=./recyclarr.yml
+      - settings.yml=./settings.yml
 generatorOptions:
   disableNameSuffixHash: true
