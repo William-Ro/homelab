@@ -30,32 +30,49 @@ spec:
 
     controllers:
       recyclarr:
-        type: cronjob
-        cronjob:
-          schedule: "0 3 * * *"
-          backoffLimit: 0
-          concurrencyPolicy: Forbid
-          successfulJobsHistory: 1
-          failedJobsHistory: 1
-          ttlSecondsAfterFinished: 86400
-        pod:
-          restartPolicy: Never
+        type: deployment
+        replicas: 1
+        strategy: Recreate
         containers:
           app:
             image:
               repository: ghcr.io/recyclarr/recyclarr
               tag: 9.0.0
-            args:
-              - sync
             envFrom:
               - secretRef:
                   name: recyclarr-secret
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: 7983
+                  periodSeconds: 10
+                  failureThreshold: 30
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: 7983
+                  periodSeconds: 30
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: 7983
+                  periodSeconds: 10
             resources:
               requests:
-                cpu: 10m
-                memory: 64Mi
+                cpu: 50m
+                memory: 256Mi
               limits:
-                memory: 128Mi
+                memory: 512Mi
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -75,5 +92,7 @@ spec:
         globalMounts:
           - path: /config/recyclarr.yml
             subPath: recyclarr.yml
+          - path: /config/settings.yml
+            subPath: settings.yml
       tmp:
         type: emptyDir
