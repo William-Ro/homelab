@@ -9,7 +9,7 @@ metadata:
 spec:
   proxyRef: litellm
   alias: hermes
-  models: ["agent-brain", "agent-fast"]
+  models: ["deepseek-v4.1-flash"]
   maxBudget: "50.00"
   budgetDuration: 30d
   mcpServers: ["flux"]

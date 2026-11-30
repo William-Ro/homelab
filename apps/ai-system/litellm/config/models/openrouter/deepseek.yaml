@@ -1,0 +1,16 @@
+---
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: deepseek-v4.1-flash
+  labels:
+    app.kubernetes.io/name: litellm
+    app.kubernetes.io/managed-by: flux
+spec:
+  proxyRef: litellm
+  modelName: deepseek-v4.1-flash
+  params:
+    model: openrouter/deepseek/deepseek-v4.1-flash
+    apiKeyRef:
+      name: openrouter-token
+      key: OPENROUTER_API_KEY
