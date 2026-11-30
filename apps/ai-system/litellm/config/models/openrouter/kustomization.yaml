@@ -5,4 +5,4 @@ kind: Kustomization
 
 resources:
   - ./external-secret.yaml
-  - ./claude-sonnet.yaml
+  - ./models.yaml

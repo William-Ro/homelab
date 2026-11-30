@@ -4,10 +4,10 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: flux-mcp
-  namespace: ai-system
+  namespace: flux-system
   labels:
     app.kubernetes.io/name: flux-mcp
-    app.kubernetes.io/part-of: litellm
+    app.kubernetes.io/part-of: flux
     app.kubernetes.io/managed-by: flux
 spec:
   interval: 30m

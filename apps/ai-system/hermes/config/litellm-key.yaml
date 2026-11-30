@@ -9,7 +9,9 @@ metadata:
 spec:
   proxyRef: litellm
   alias: hermes
-  models: ["all-proxy-models"]
+  models: ["agent-brain", "agent-fast"]
+  maxBudget: "50.00"
+  budgetDuration: 30d
   mcpServers: ["flux"]
 ---
 apiVersion: litellm.home-operations.com/v1alpha1

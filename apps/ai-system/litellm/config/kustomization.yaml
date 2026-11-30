@@ -7,3 +7,4 @@ resources:
   - ./external-secret.yaml
   - ./litellm-proxy.yaml
   - ./models
+  - ./mcp-flux.yaml

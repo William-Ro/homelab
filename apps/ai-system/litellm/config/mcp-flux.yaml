@@ -10,5 +10,5 @@ spec:
   proxyRef: litellm
 
   alias: flux
-  url: http://flux-mcp.ai-system.svc.cluster.local:9090/mcp
+  url: http://flux-mcp.flux-system.svc.cluster.local:9090/mcp
   transport: http

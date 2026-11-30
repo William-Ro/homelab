@@ -1,0 +1,32 @@
+---
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: agent-brain
+  labels:
+    app.kubernetes.io/name: litellm
+    app.kubernetes.io/managed-by: flux
+spec:
+  proxyRef: litellm
+  modelName: agent-brain
+  params:
+    model: openrouter/deepseek/deepseek-chat
+    apiKeyRef:
+      name: openrouter-token
+      key: OPENROUTER_API_KEY
+---
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMModel
+metadata:
+  name: agent-fast
+  labels:
+    app.kubernetes.io/name: litellm
+    app.kubernetes.io/managed-by: flux
+spec:
+  proxyRef: litellm
+  modelName: agent-fast
+  params:
+    model: openrouter/google/gemini-2.5-flash-lite
+    apiKeyRef:
+      name: openrouter-token
+      key: OPENROUTER_API_KEY
