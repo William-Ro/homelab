@@ -97,10 +97,9 @@ There is no application process to "start." The operative entry points are:
 because the `main` branch ruleset requires the `Lint`/`Validate` checks to
 merge ([decision 0003](docs/decisions/0003-enforce-pr-required-workflow-for-owner.md));
 a docs-only PR that never triggered those checks could never satisfy the
-ruleset and would be stuck forever. It also runs on `push` to Renovate's
-`renovate/**` automerge branches, restored in
-[decision 0002](docs/decisions/0002-accept-renovate-automerge-without-ci-gate.md)
-after those branches got stuck waiting on status checks that never ran. It
+ruleset and would be stuck forever. It does not run on Renovate's
+`renovate/**` automerge branches; Renovate merges those ignoring checks via its
+ruleset bypass ([decision 0004](docs/decisions/0004-renovate-automerge-ignores-ci.md)). It
 runs `yamllint`, `flate test`, and `flate diff` (rendered
 HelmRelease/Kustomization changes in the run summary). Renovate merges
 minor/patch/digest/pin updates into `main` via branch automerge, now gated by
