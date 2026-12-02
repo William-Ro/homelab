@@ -3,13 +3,13 @@
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMTeam
 metadata:
-  name: agents
+  name: dev
   labels:
     app.kubernetes.io/name: litellm
     app.kubernetes.io/managed-by: flux
 spec:
   proxyRef: litellm
-  alias: agents
+  alias: dev
   models: ["deepseek-v4.1-flash"]
   mcpServers: ["flux", "grafana", "github", "kubesearch", "tavily", "exa"]
 
@@ -18,15 +18,15 @@ spec:
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMVirtualKey
 metadata:
-  name: desktop-agents
+  name: dev
   labels:
     app.kubernetes.io/name: litellm
     app.kubernetes.io/managed-by: flux
 spec:
   proxyRef: litellm
-  secretName: desktop-agents-litellm-key
-  keyAlias: desktop-agents
-  teamID: agents
+  secretName: dev-litellm-key
+  keyAlias: dev
+  teamID: dev
   metadata:
-    app: desktop-agents
-    description: API key for local coding agent harnesses (MCP access)
+    app: dev
+    description: API key for personal local coding agent harnesses (MCP access)
