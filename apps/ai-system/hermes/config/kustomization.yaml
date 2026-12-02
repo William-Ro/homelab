@@ -6,5 +6,4 @@ kind: Kustomization
 resources:
   - ./external-secret.yaml
   - ./configmap.yaml
-  - ./litellm-key.yaml
   - ./http-route.yaml
