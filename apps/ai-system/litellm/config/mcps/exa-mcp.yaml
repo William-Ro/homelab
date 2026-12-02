@@ -1,0 +1,46 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/litellm.home-operations.com/litellmmcpserver_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMMCPServer
+metadata:
+  name: exa-mcp
+  labels:
+    app.kubernetes.io/name: exa-mcp
+    app.kubernetes.io/part-of: litellm
+    app.kubernetes.io/managed-by: flux
+spec:
+  proxyRef: litellm
+
+  alias: exa
+  url: https://mcp.exa.ai/mcp
+  transport: http
+
+  authType: bearer_token
+  authTokenRef:
+    name: exa-mcp-secret
+    key: api_key
+
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: exa-mcp-secret
+  labels:
+    app.kubernetes.io/name: exa-mcp
+    app.kubernetes.io/managed-by: flux
+spec:
+  refreshInterval: 1h
+
+  secretStoreRef:
+    name: bitwarden
+    kind: ClusterSecretStore
+
+  target:
+    name: exa-mcp-secret
+    creationPolicy: Owner
+
+  data:
+    - secretKey: api_key
+      remoteRef:
+        key: "Exa API Key"

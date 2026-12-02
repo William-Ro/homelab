@@ -19,5 +19,7 @@ spec:
 
   dependsOn:
     - name: grafana
+    - name: litellm-config
+      namespace: ai-system
     - name: bitwarden-sdk-server-config
       namespace: security-system
