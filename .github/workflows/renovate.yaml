@@ -4,6 +4,10 @@ permissions: { contents: read }
 
 on:
   schedule: [{ cron: "0 * * * *" }]
+  # Finish branch automerge as soon as CI passes on a Renovate branch
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry-run:
@@ -20,6 +24,10 @@ on:
 
 jobs:
   renovate:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'renovate/'))
     uses: William-Ro/github-workflows/.github/workflows/renovate.yaml@4cabf4f493c4c68603003523235fb7de26f6aa65 # main
     with:
       dry-run: ${{ inputs.dry-run || false }}
