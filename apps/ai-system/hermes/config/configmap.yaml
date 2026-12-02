@@ -21,8 +21,30 @@ data:
       default: deepseek-v4.1-flash
       provider: custom:litellm
 
+    # One entry per LiteLLM scoped route: Hermes' MCP handshake times out
+    # against the aggregate /mcp endpoint, but works on /mcp/<alias>.
     mcp_servers:
-      litellm:
-        url: http://litellm.ai-system.svc.cluster.local:4000/mcp
+      flux:
+        url: http://litellm.ai-system.svc.cluster.local:4000/mcp/flux
+        headers:
+          x-litellm-api-key: "Bearer ${LITELLM_API_KEY}"
+      grafana:
+        url: http://litellm.ai-system.svc.cluster.local:4000/mcp/grafana
+        headers:
+          x-litellm-api-key: "Bearer ${LITELLM_API_KEY}"
+      github:
+        url: http://litellm.ai-system.svc.cluster.local:4000/mcp/github
+        headers:
+          x-litellm-api-key: "Bearer ${LITELLM_API_KEY}"
+      kubesearch:
+        url: http://litellm.ai-system.svc.cluster.local:4000/mcp/kubesearch
+        headers:
+          x-litellm-api-key: "Bearer ${LITELLM_API_KEY}"
+      tavily:
+        url: http://litellm.ai-system.svc.cluster.local:4000/mcp/tavily
+        headers:
+          x-litellm-api-key: "Bearer ${LITELLM_API_KEY}"
+      exa:
+        url: http://litellm.ai-system.svc.cluster.local:4000/mcp/exa
         headers:
           x-litellm-api-key: "Bearer ${LITELLM_API_KEY}"
