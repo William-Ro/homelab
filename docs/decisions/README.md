@@ -15,8 +15,9 @@ documents that argue with each other.
 | #                                                         | Title                                                         | Status   |
 | --------------------------------------------------------- | ------------------------------------------------------------- | -------- |
 | [0001](0001-reject-policy-as-code-ci-tooling.md)          | Keep CI validation minimal: reject the policy-as-code bundle, adopt flate | Accepted |
-| [0002](0002-accept-renovate-automerge-without-ci-gate.md) | Gate Renovate branch automerge with CI                        | Accepted |
+| [0002](0002-accept-renovate-automerge-without-ci-gate.md) | Gate Renovate branch automerge with CI                        | Superseded |
 | [0003](0003-enforce-pr-required-workflow-for-owner.md)    | Enforce PR-required workflow for the repo owner               | Accepted |
+| [0004](0004-renovate-automerge-ignores-ci.md)             | Renovate branch automerge ignores CI                          | Accepted |
 
 Not every change needs a record — only choices that trade something off, that
 aren't obvious from the code/manifests alone, or that someone could plausibly
