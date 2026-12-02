@@ -1,0 +1,32 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/litellm.home-operations.com/litellmteam_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMTeam
+metadata:
+  name: agents
+  labels:
+    app.kubernetes.io/name: litellm
+    app.kubernetes.io/managed-by: flux
+spec:
+  proxyRef: litellm
+  alias: agents
+  models: ["deepseek-v4.1-flash"]
+  mcpServers: ["flux", "grafana", "github", "kubesearch", "tavily", "exa"]
+
+---
+# yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/litellm.home-operations.com/litellmvirtualkey_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMVirtualKey
+metadata:
+  name: desktop-agents
+  labels:
+    app.kubernetes.io/name: litellm
+    app.kubernetes.io/managed-by: flux
+spec:
+  proxyRef: litellm
+  secretName: desktop-agents-litellm-key
+  keyAlias: desktop-agents
+  teamID: agents
+  metadata:
+    app: desktop-agents
+    description: API key for local coding agent harnesses (MCP access)

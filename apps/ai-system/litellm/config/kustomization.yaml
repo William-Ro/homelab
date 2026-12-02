@@ -9,3 +9,4 @@ resources:
   - ./models
   - ./mcp-flux.yaml
   - ./mcps
+  - ./keys
