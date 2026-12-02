@@ -4,6 +4,7 @@ Date: 2026-11-08 (revised 2026-11-10)
 
 ## Status
 
+Superseded by [0004](0004-renovate-automerge-ignores-ci.md). Previously
 Accepted. `flux-local`, the tool run by the `Lint`/`Validate` checks described
 below, was later replaced by `flate` — see
 [decision 0001](0001-reject-policy-as-code-ci-tooling.md). That swap doesn't

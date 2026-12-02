@@ -30,9 +30,9 @@ nix shell nixpkgs#docker --command docker run --rm \
   ghcr.io/home-operations/flate:0.7.3 test --path .github/flux-local
 ```
 
-Both run in CI on pull requests targeting `main`, and also on push to
+Both run in CI on pull requests targeting `main`. They do not run on
 Renovate's `renovate/**` automerge branches (see
-[decisions/0002](docs/decisions/0002-accept-renovate-automerge-without-ci-gate.md)).
+[decisions/0004](docs/decisions/0004-renovate-automerge-ignores-ci.md)).
 A plain `kustomize build <base>` is not full validation — it skips Flux
 `dependsOn` ordering and `postBuild.substitute`.
 
