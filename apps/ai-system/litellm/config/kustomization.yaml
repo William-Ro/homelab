@@ -8,3 +8,4 @@ resources:
   - ./litellm-proxy.yaml
   - ./models
   - ./mcp-flux.yaml
+  - ./mcps
