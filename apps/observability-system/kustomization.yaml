@@ -14,3 +14,4 @@ resources:
   - ./grafana
   - ./kube-state-metrics
   - ./mimir
+  - ./nfs-exporter
