@@ -46,6 +46,14 @@ spec:
               repository: docker.io/library/busybox
               tag: 1.38.0
             command: ["chown", "10000:10000", "/opt/data"]
+            # requests == limits so this init container does not force the pod to Burstable QoS (see docs/decisions/0005).
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                cpu: 10m
+                memory: 32Mi
             securityContext:
               runAsUser: 0
               runAsGroup: 0
@@ -60,6 +68,14 @@ spec:
               repository: docker.io/library/busybox
               tag: 1.38.0
             command: ["cp", "/config/config.yaml", "/opt/data/config.yaml"]
+            # requests == limits so this init container does not force the pod to Burstable QoS (see docs/decisions/0005).
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                cpu: 10m
+                memory: 32Mi
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -118,11 +134,14 @@ spec:
                     port: *port
                   failureThreshold: 30
                   periodSeconds: 5
+            # requests == limits => Guaranteed QoS => oom_score_adj=-997, so the node OOM
+            # killer evicts a Burstable media/batch pod instead of the gateway (docs/decisions/0005).
             resources:
               requests:
-                cpu: 100m
-                memory: 512Mi
+                cpu: "1"
+                memory: 3Gi
               limits:
+                cpu: "1"
                 memory: 3Gi
             # Root filesystem stays writable until the first rollout confirms which paths the image writes to.
             securityContext:

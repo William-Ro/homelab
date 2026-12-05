@@ -47,11 +47,14 @@ spec:
     - secretRef:
         name: litellm-postgres-app
 
+  # requests == limits => Guaranteed QoS => oom_score_adj=-997, so the node OOM killer
+  # evicts a Burstable media/batch pod instead of the proxy (docs/decisions/0005).
   resources:
     requests:
-      cpu: 50m
-      memory: 768Mi
+      cpu: 500m
+      memory: 2Gi
     limits:
+      cpu: 500m
       memory: 2Gi
 
   securityContext:
