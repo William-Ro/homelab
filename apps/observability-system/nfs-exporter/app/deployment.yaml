@@ -1,0 +1,69 @@
+---
+#
+# Exposes free/total space for the TrueNAS share that SABnzbd downloads into.
+# The share is an NFS volume (not a PVC), so kubelet_volume_stats_* does not
+# cover it and the Alloy node_exporter only reports the *host* mounts
+# (it excludes /var/lib/kubelet). This tiny node_exporter mounts the share
+# directly and reports node_filesystem_* for mountpoint=/mnt/downloads.
+# Scraped via the generic prometheus.io/scrape annotation in alloy-metrics.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nfs-exporter
+  labels:
+    app.kubernetes.io/name: nfs-exporter
+    app.kubernetes.io/part-of: observability
+    app.kubernetes.io/managed-by: flux
+spec:
+  replicas: 1
+  revisionHistoryLimit: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: nfs-exporter
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nfs-exporter
+        app.kubernetes.io/part-of: observability
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9100"
+        prometheus.io/path: "/metrics"
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        # Match the media stack uid so the NFS export is traversable for statfs.
+        runAsUser: 568
+        runAsGroup: 568
+      containers:
+        - name: node-exporter
+          image: quay.io/prometheus/node_exporter:v1.9.1
+          args:
+            - --collector.disable-defaults
+            - --collector.filesystem
+          ports:
+            - name: metrics
+              containerPort: 9100
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: downloads
+              mountPath: /mnt/downloads
+              readOnly: true
+      volumes:
+        - name: downloads
+          nfs:
+            server: truenas.reli.cc
+            path: /mnt/media/downloads

@@ -1,0 +1,42 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: nfs-exporter-alerts
+  labels:
+    app.kubernetes.io/name: nfs-exporter
+    app.kubernetes.io/part-of: observability
+    app.kubernetes.io/managed-by: flux
+spec:
+  groups:
+    - name: storage.nfs
+      rules:
+        - alert: DownloadsShareLowSpace
+          expr: >-
+            node_filesystem_avail_bytes{mountpoint="/mnt/downloads"}
+            / node_filesystem_size_bytes{mountpoint="/mnt/downloads"} < 0.10
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Downloads share (truenas.reli.cc:/mnt/media/downloads) is under 10% free
+            description: >-
+              Free: {{ $value | humanizePercentage }}. SABnzbd auto-pauses when this
+              share runs out of space, and will not resume until space is freed.
+
+        - alert: DownloadsShareCriticalSpace
+          expr: >-
+            node_filesystem_avail_bytes{mountpoint="/mnt/downloads"}
+            / node_filesystem_size_bytes{mountpoint="/mnt/downloads"} < 0.05
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: >-
+              Downloads share (truenas.reli.cc:/mnt/media/downloads) is under 5% free — SABnzbd will pause soon
+            description: >-
+              Free: {{ $value | humanizePercentage }}. Free up space on the TrueNAS
+              media dataset immediately.
