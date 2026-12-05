@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/configmap_v1.json
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: obsidian-couchdb-config
+  labels:
+    app.kubernetes.io/name: obsidian
+    app.kubernetes.io/managed-by: flux
+data:
+  # Loaded by CouchDB from /opt/couchdb/etc/local.d (highest-precedence config).
+  zz-obsidian.ini: |
+    [couchdb]
+    uuid = 4210053fb043479cb75152d1e9440726
+    single_node = true
+    max_document_size = 50000000
+
+    [cluster]
+    q = 1
+
+    [chttpd]
+    bind_address = any
+    # Auth required for everything except /_up, which the probes hit.
+    require_valid_user_except_for_up = true
+    enable_cors = true
+    max_http_request_size = 4294967296
+
+    [httpd]
+    enable_cors = true
+
+    [cors]
+    # Origins used by the Obsidian Self-hosted LiveSync plugin.
+    origins = app://obsidian.md, capacitor://localhost, http://localhost
+    credentials = true
+    methods = GET, PUT, POST, HEAD, DELETE
+    headers = accept, authorization, content-type, origin, referer
