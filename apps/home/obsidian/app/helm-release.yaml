@@ -45,7 +45,7 @@ spec:
             # CouchDB lives here.
             image:
               repository: docker.io/library/couchdb
-              tag: 3.5.1
+              tag: 3.5.3
             env:
               COUCHDB_USER:
                 valueFrom:
