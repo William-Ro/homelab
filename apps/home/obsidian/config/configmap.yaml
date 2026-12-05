@@ -9,18 +9,23 @@ metadata:
     app.kubernetes.io/managed-by: flux
 data:
   # Loaded by CouchDB from /opt/couchdb/etc/local.d (highest-precedence config).
+  # Comments use ';' (CouchDB ini syntax), not '#'.
   zz-obsidian.ini: |
     [couchdb]
     uuid = 4210053fb043479cb75152d1e9440726
     single_node = true
     max_document_size = 50000000
 
+    ; single_node=true runs setup:finish_cluster, which creates the system
+    ; databases with the cluster's default n. On a single node that must be 1,
+    ; else creation fails with "Request to create N=3 DB but only 1 node(s)".
     [cluster]
     q = 1
+    n = 1
 
     [chttpd]
     bind_address = any
-    # Auth required for everything except /_up, which the probes hit.
+    ; Auth required for everything except /_up, which the probes hit.
     require_valid_user_except_for_up = true
     enable_cors = true
     max_http_request_size = 4294967296
@@ -29,7 +34,7 @@ data:
     enable_cors = true
 
     [cors]
-    # Origins used by the Obsidian Self-hosted LiveSync plugin.
+    ; Origins used by the Obsidian Self-hosted LiveSync plugin.
     origins = app://obsidian.md, capacitor://localhost, http://localhost
     credentials = true
     methods = GET, PUT, POST, HEAD, DELETE
