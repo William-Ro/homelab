@@ -21,6 +21,5 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-        # apache/couchdb chart's client Service is <release>-svc-<chart>.
-        - name: obsidian-svc-couchdb
+        - name: obsidian
           port: 5984
