@@ -1,0 +1,120 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: obsidian
+  namespace: home
+  labels:
+    app.kubernetes.io/name: obsidian
+    app.kubernetes.io/part-of: obsidian
+    app.kubernetes.io/managed-by: flux
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: couchdb
+      version: 4.6.3
+      sourceRef:
+        kind: HelmRepository
+        name: couchdb
+        namespace: home
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+
+  values:
+    # Single-node CouchDB used as the sync backend for Obsidian Self-hosted
+    # LiveSync. Obsidian itself runs on the devices; only CouchDB lives here.
+    clusterSize: 1
+
+    # Credentials come from the ExternalSecret (config/external-secret.yaml),
+    # never generated or hardcoded by the chart.
+    createAdminSecret: false
+    extraSecretName: obsidian-couchdb-secret
+
+    image:
+      repository: couchdb
+      tag: 3.5.1
+
+    persistentVolume:
+      enabled: true
+      storageClass: truenas-iscsi
+      size: 10Gi
+
+    # No dedicated ServiceAccount, matching the repo's convention of not
+    # creating one. (The chart cannot disable automountServiceAccountToken.)
+    serviceAccount:
+      enabled: false
+      create: false
+
+    # The repo uses no NetworkPolicy anywhere; keep this app consistent rather
+    # than introducing the first one. (Chart default would create one.)
+    networkPolicy:
+      enabled: false
+
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 5984
+      runAsGroup: 5984
+      fsGroup: 5984
+      fsGroupChangePolicy: OnRootMismatch
+      seccompProfile:
+        type: RuntimeDefault
+
+    containerSecurityContext:
+      allowPrivilegeEscalation: false
+      # CouchDB writes runtime config to /opt/couchdb/etc/local.d and the
+      # Erlang cookie to /opt/couchdb, so the root fs cannot be read-only.
+      readOnlyRootFilesystem: false
+      capabilities:
+        drop: ["ALL"]
+
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        memory: 1Gi
+
+    livenessProbe:
+      enabled: true
+      initialDelaySeconds: 30
+      periodSeconds: 10
+      failureThreshold: 6
+    readinessProbe:
+      enabled: true
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      failureThreshold: 6
+
+    couchdbConfig:
+      couchdb:
+        # Required by the chart. Unique per CouchDB instance.
+        uuid: 4210053fb043479cb75152d1e9440726
+        single_node: "true"
+        max_document_size: "50000000"
+      cluster:
+        q: 1
+      chttpd:
+        bind_address: any
+        # Auth required for everything except /_up, which the chart's httpGet
+        # probes hit. (require_valid_user would switch the chart to an exec
+        # probe that shells out to curl, which the image does not ship.)
+        require_valid_user_except_for_up: "true"
+        enable_cors: "true"
+        max_http_request_size: "4294967296"
+      httpd:
+        enable_cors: "true"
+      cors:
+        # Origins used by the Obsidian Self-hosted LiveSync plugin.
+        origins: "app://obsidian.md,capacitor://localhost,http://localhost"
+        credentials: "true"
+        methods: "GET, PUT, POST, HEAD, DELETE"
+        headers: "accept, authorization, content-type, origin, referer"
