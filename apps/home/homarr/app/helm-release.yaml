@@ -35,7 +35,7 @@ spec:
           app:
             image:
               repository: ghcr.io/homarr-labs/homarr
-              tag: v2.15.0
+              tag: v2.16.0
             env:
               # the image starts as root and drops to PUID/PGID, so it can't use runAsNonRoot
               PUID: "568"
