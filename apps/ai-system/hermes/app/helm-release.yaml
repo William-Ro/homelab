@@ -145,7 +145,7 @@ spec:
                 memory: 3Gi
             securityContext:
               allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: false
+              readOnlyRootFilesystem: true
               capabilities:
                 drop: ["ALL"]
 
