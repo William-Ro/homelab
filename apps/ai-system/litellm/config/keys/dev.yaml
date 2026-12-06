@@ -1,4 +1,3 @@
----
 # yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/litellm.home-operations.com/litellmteam_v1alpha1.json
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMTeam
@@ -11,7 +10,7 @@ spec:
   proxyRef: litellm
   alias: dev
   models: ["deepseek-v4.1-flash"]
-  mcpServers: ["flux", "grafana", "github", "kubesearch", "tavily", "exa"]
+  mcpServers: ["flux", "grafana", "github", "kubesearch", "tavily", "exa", "obsidian"]
 
 ---
 # yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/litellm.home-operations.com/litellmvirtualkey_v1alpha1.json
