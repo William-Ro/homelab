@@ -143,7 +143,6 @@ spec:
               limits:
                 cpu: "1"
                 memory: 3Gi
-            # Root filesystem stays writable until the first rollout confirms which paths the image writes to.
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: false
