@@ -1,4 +1,3 @@
----
 # yaml-language-server: $schema=https://json.schemastore.org/kustomization.json
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
@@ -8,3 +7,4 @@ resources:
   - ./kubesearch-mcp.yaml
   - ./tavily-mcp.yaml
   - ./exa-mcp.yaml
+  - ./obsidian-mcp.yaml
