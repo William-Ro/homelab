@@ -1,4 +1,3 @@
----
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/configmap_v1.json
 apiVersion: v1
 kind: ConfigMap
@@ -25,17 +24,31 @@ data:
 
     [chttpd]
     bind_address = any
-    ; Auth required for everything except /_up, which the probes hit.
+    ; LiveSync's server check requires chttpd.require_valid_user = true.
+    ; For /_up the two flags are ANDed (require_valid_user andalso not
+    ; require_valid_user_except_for_up), so keeping both means /_up stays open
+    ; for the liveness/readiness/startup probes while every other path requires
+    ; credentials.
+    require_valid_user = true
     require_valid_user_except_for_up = true
     enable_cors = true
     max_http_request_size = 4294967296
 
+    ; Legacy equivalent, kept in sync with LiveSync's reference provisioning.
+    [chttpd_auth]
+    require_valid_user = true
+
     [httpd]
     enable_cors = true
+    ; Expected by LiveSync's server check; makes browsers prompt for login and
+    ; makes Fauxton (/_utils) usable. Not needed by the plugin itself.
+    WWW-Authenticate = Basic realm="couchdb"
 
     [cors]
-    ; Origins used by the Obsidian Self-hosted LiveSync plugin.
-    origins = app://obsidian.md, capacitor://localhost, http://localhost
+    ; Origins used by the Obsidian Self-hosted LiveSync plugin. Comma-separated
+    ; with no spaces: LiveSync splits on "," and matches exact values, so a
+    ; leading space leaves an origin unmatched.
+    origins = app://obsidian.md,capacitor://localhost,http://localhost
     credentials = true
     methods = GET, PUT, POST, HEAD, DELETE
     headers = accept, authorization, content-type, origin, referer
