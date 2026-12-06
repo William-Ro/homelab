@@ -54,7 +54,6 @@ spec:
               kind: Deployment
               name: (kustomize-controller|helm-controller|source-controller)
 
-          # Increase the memory limits
           - patch: |
               apiVersion: apps/v1
               kind: Deployment
@@ -118,7 +117,6 @@ spec:
               kind: Deployment
               name: helm-controller
 
-          # Disable chart digest tracking
           - patch: |
               - op: add
                 path: /spec/template/spec/containers/0/args/-
@@ -136,7 +134,6 @@ spec:
               kind: Deployment
               name: kustomize-controller
 
-          # Cancel health checks on new Kustomizations revisions
           - patch: |-
               - op: add
                 path: /spec/template/spec/containers/0/args/-
