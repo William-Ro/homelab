@@ -170,8 +170,9 @@ which is a deliberate, documented tracking of an unreleased Flux feature.
   implicitly others use the shared `components/cnpg` component); `democratic-csi`
   provisions iSCSI-backed PVCs against a TrueNAS backend (`truenas-iscsi`
   StorageClass default in [`components/cnpg/cnpg.yaml#L16,20`](components/cnpg/cnpg.yaml)).
-  Mimir (object-store-backed metrics) uses S3-compatible credentials from
-  "Garage" per the `mimir-s3-credentials` ExternalSecret.
+  Mimir (object-store-backed metrics) stores blocks in an external Garage S3
+  backend hosted on TrueNAS (`truenas.reli.cc:30188`) — Garage is not deployed
+  in this repo — with credentials from the `mimir-s3-credentials` ExternalSecret.
 - **APIs:** none authored in this repo — every workload's API surface is
   whatever the upstream Helm chart ships. The repo's own "API" is the Kubernetes
   API objects it declares (Flux CRDs, Gateway API, External Secrets CRDs, CNPG
