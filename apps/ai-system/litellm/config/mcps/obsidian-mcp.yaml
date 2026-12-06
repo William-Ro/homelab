@@ -31,6 +31,12 @@ spec:
         value: Obsidian
       - name: DATA_DIR
         value: /data
+      # No-auth mode enforces a Host/Origin allowlist (DNS-rebinding guard);
+      # localhost is always allowed. The litellm gateway calls this server by its
+      # in-cluster DNS name, so without this entry every request is rejected 403
+      # and the server's tools never load into the aggregate /mcp endpoint.
+      - name: MCP_ALLOWED_HOSTS
+        value: obsidian-mcp.ai-system.svc.cluster.local
       - name: COUCHDB_USER
         valueFrom:
           secretKeyRef:
