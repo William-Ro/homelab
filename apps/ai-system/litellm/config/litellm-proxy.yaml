@@ -45,7 +45,7 @@ spec:
     - secretRef:
         name: litellm-secret
     - secretRef:
-        name: openrouter-token
+        name: cursor-token
     - secretRef:
         name: litellm-postgres-app
 
