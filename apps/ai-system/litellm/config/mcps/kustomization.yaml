@@ -8,3 +8,4 @@ resources:
   - ./kubesearch-mcp.yaml
   - ./tavily-mcp.yaml
   - ./exa-mcp.yaml
+  - ./obsidian-mcp.yaml

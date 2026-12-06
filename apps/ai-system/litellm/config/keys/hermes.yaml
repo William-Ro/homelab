@@ -12,7 +12,7 @@ spec:
   models: ["deepseek-v4.1-flash"]
   maxBudget: "50.00"
   budgetDuration: 30d
-  mcpServers: ["flux", "grafana", "github", "kubesearch", "tavily", "exa"]
+  mcpServers: ["flux", "grafana", "github", "kubesearch", "tavily", "exa", "obsidian"]
 ---
 apiVersion: litellm.home-operations.com/v1alpha1
 kind: LiteLLMVirtualKey
