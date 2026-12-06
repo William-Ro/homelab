@@ -41,6 +41,12 @@ spec:
           secretKeyRef:
             name: obsidian-mcp-secret
             key: password
+      # LiveSync E2E encryption passphrase (the vault's note chunks are encrypted).
+      - name: COUCHDB_PASSPHRASE
+        valueFrom:
+          secretKeyRef:
+            name: obsidian-mcp-secret
+            key: passphrase
 
     resources:
       requests:
@@ -97,9 +103,10 @@ spec:
     name: obsidian-mcp-secret
     creationPolicy: Owner
 
-  # Reuses the same Bitwarden items as the Obsidian CouchDB deployment
-  # (apps/home/obsidian). The MCP server can read and write the vault, so a
-  # dedicated, non-admin CouchDB user would be the least-privilege follow-up.
+  # CouchDB credentials reuse the same Bitwarden items as the Obsidian CouchDB
+  # deployment (apps/home/obsidian). The passphrase is the vault's LiveSync E2EE
+  # passphrase. The MCP server can read and write the vault, so a dedicated,
+  # non-admin CouchDB user would be the least-privilege follow-up.
   data:
     - secretKey: username
       remoteRef:
@@ -107,3 +114,6 @@ spec:
     - secretKey: password
       remoteRef:
         key: Obsidian CouchDB Admin Password
+    - secretKey: passphrase
+      remoteRef:
+        key: Obsidian LiveSync E2EE Passphrase
