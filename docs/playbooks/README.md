@@ -12,3 +12,4 @@ distinct from the other two `docs/` categories:
 | Playbook                               | Purpose                                                                                        |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | [deploy-new-app.md](deploy-new-app.md) | Add a new containerized app (from GitHub, a container registry, etc.) to the cluster via Flux. |
+| [delete-comment.md](delete-comment.md) | Audit and prune YAML comments in a scope; keep the ratchet baseline in sync.                   |
