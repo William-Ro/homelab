@@ -19,7 +19,6 @@ documents that argue with each other.
 | [0003](0003-enforce-pr-required-workflow-for-owner.md)    | Enforce PR-required workflow for the repo owner               | Accepted |
 | [0004](0004-renovate-automerge-ignores-ci.md)             | Renovate branch automerge ignores CI                          | Accepted |
 | [0005](0005-workload-capacity-qos-and-placement.md)       | Critical-tier QoS and node placement for capacity            | Proposed |
-| [0006](0006-comment-ratchet.md)                           | Ratchet comments with a baseline allowlist                   | Proposed |
 
 Not every change needs a record — only choices that trade something off, that
 aren't obvious from the code/manifests alone, or that someone could plausibly
