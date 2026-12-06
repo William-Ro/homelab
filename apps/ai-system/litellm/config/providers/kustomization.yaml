@@ -6,4 +6,5 @@ kind: Kustomization
 # One directory per provider/API key. Add another provider by copying
 # ./openrouter and adding it here.
 resources:
+  - ./cursor
   - ./openrouter
