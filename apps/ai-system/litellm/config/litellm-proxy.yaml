@@ -45,8 +45,6 @@ spec:
     - secretRef:
         name: litellm-secret
     - secretRef:
-        name: cursor-token
-    - secretRef:
         name: litellm-postgres-app
 
   # requests == limits => Guaranteed QoS => oom_score_adj=-997, so the node OOM killer
