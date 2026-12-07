@@ -1,0 +1,33 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/barmancloud.cnpg.io/objectstore_v1.json
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: ${APP}-r2
+spec:
+  # Each cluster writes under s3://homelab-cnpg/<cluster-name>/
+  retentionPolicy: ${CNPG_BACKUP_RETENTION:-14d}
+  configuration:
+    destinationPath: s3://homelab-cnpg/
+    endpointURL: https://47ce970204acc307a63fc1d5685551f0.r2.cloudflarestorage.com
+    s3Credentials:
+      accessKeyId:
+        name: cnpg-r2-credentials
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: cnpg-r2-credentials
+        key: ACCESS_SECRET_KEY
+    wal:
+      compression: gzip
+    data:
+      compression: gzip
+  instanceSidecarConfiguration:
+    env:
+      # R2 uses a single "auto" region and rejects the newer default
+      # boto3 checksum headers
+      - name: AWS_DEFAULT_REGION
+        value: auto
+      - name: AWS_REQUEST_CHECKSUM_CALCULATION
+        value: when_required
+      - name: AWS_RESPONSE_CHECKSUM_VALIDATION
+        value: when_required
