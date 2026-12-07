@@ -12,6 +12,8 @@ Flux CD GitOps repo: merging to `main` is a production change.
   Check `projects/homelab/index` and the topic page before "fixing" something
   that looks intentional.
 
+Do not edit vault wiki pages. Hand off via vault-handoff to raw/inbox/ only.
+
 ## Verification
 
 ```sh
