@@ -11,9 +11,12 @@ spec:
     compressor: zstd-fastest
   credentialProjection:
     enabled: true
-  repository:
-    kind: ClusterRepository
-    name: truenas-nfs
+  # One independent snapshot per repository (NAS and R2)
+  repositories:
+    - kind: ClusterRepository
+      name: truenas-nfs
+    - kind: ClusterRepository
+      name: r2-kopia
   retention:
     keepDaily: 7
     keepWeekly: 4
