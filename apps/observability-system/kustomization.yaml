@@ -14,3 +14,4 @@ resources:
   - ./grafana
   - ./kube-state-metrics
   - ./mimir
+  - ./prometheus-operator-crds
