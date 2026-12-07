@@ -8,3 +8,4 @@ namespace: storage-system
 resources:
   - ./namespace.yaml
   - ./democratic-csi
+  - ./kopiur
