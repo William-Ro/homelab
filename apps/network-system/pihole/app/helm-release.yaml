@@ -41,10 +41,6 @@ spec:
           - address: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt
             comment: hagezi
 
-    # One-time adoption of the two adlists already in gravity.db; set back to false in the next PR.
-    policy:
-      adoptExisting: true
-
     services:
       dns:
         type: LoadBalancer
