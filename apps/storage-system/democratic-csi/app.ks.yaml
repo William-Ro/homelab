@@ -18,5 +18,8 @@ spec:
     namespace: flux-system
 
   dependsOn:
+    - name: snapshot-controller
+      namespace: kube-system
+
     - name: external-secrets-operator
       namespace: security-system
