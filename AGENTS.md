@@ -5,7 +5,7 @@ Flux CD GitOps repo: merging to `main` is a production change.
 ## Where knowledge lives
 
 - Obsidian vault (read `SCHEMA` first): `projects/homelab/index`, then
-  `architecture`, `flux-app-pattern`, `playbook-deploy-new-app`, `runbook-rollback`, `workflows`.
+  `architecture`, `flux-app-pattern`, `deploy-new-app`, `rollback`, `workflows`.
 - Rationale lives in vault topic pages' "Why / history":
   `projects/homelab/ci-and-renovate`, `entities/renovate`,
   `concepts/pr-required-workflow`, `concepts/workload-capacity-qos-and-placement`.
