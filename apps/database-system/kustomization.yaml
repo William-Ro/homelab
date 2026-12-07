@@ -6,4 +6,5 @@ namespace: database-system
 resources:
   - ./namespace.yaml
   - ./grafana-folder.yaml
+  - ./barman-cloud-plugin
   - ./cloudnative-pg

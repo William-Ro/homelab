@@ -15,6 +15,7 @@ spec:
   path: ./apps/ai-system/litellm/config
   components:
     - ../../../../components/cnpg/
+    - ../../../../components/cnpg-backup/
   sourceRef:
     kind: GitRepository
     name: flux-system
@@ -29,6 +30,8 @@ spec:
     - name: bitwarden-sdk-server-config
       namespace: security-system
     - name: cloudnative-pg
+      namespace: database-system
+    - name: barman-cloud-plugin
       namespace: database-system
     - name: democratic-csi
       namespace: storage-system
