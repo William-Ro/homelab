@@ -1,0 +1,86 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/litellm.home-operations.com/litellmmcpserver_v1alpha1.json
+apiVersion: litellm.home-operations.com/v1alpha1
+kind: LiteLLMMCPServer
+metadata:
+  name: truenas-mcp
+  labels:
+    app.kubernetes.io/name: truenas-mcp
+    app.kubernetes.io/part-of: litellm
+    app.kubernetes.io/managed-by: flux
+spec:
+  proxyRef: litellm
+
+  alias: truenas
+  transport: http
+
+  # The server forwards this bearer token to TrueNAS as the API key, so the
+  # key's own TrueNAS privileges are the authorization boundary.
+  authType: bearer_token
+  authTokenRef:
+    name: truenas-mcp-secret
+    key: token
+
+  workload:
+    image: ghcr.io/cedricziel/truenas-mcp:0.6.0@sha256:32e2c3c029fe724411b27705a005b2de3d5184de1aff92f965912194c629fde8
+    port: 8080
+    path: /mcp
+
+    env:
+      - name: TRUENAS_MCP_TARGET
+        value: truenas.reli.cc:443
+      # Plain HTTP only on the in-cluster hop between LiteLLM and this server.
+      - name: TRUENAS_MCP_ALLOW_PLAINTEXT
+        value: "true"
+      # Read-only: no write tools are exposed.
+      - name: TRUENAS_MCP_ENABLE_WRITES
+        value: "false"
+
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop: ["ALL"]
+
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 65532
+      runAsGroup: 65532
+      fsGroup: 65532
+      fsGroupChangePolicy: OnRootMismatch
+      seccompProfile:
+        type: RuntimeDefault
+
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: truenas-mcp-secret
+  labels:
+    app.kubernetes.io/name: truenas-mcp
+    app.kubernetes.io/managed-by: flux
+spec:
+  refreshInterval: 1h
+
+  secretStoreRef:
+    name: bitwarden
+    kind: ClusterSecretStore
+
+  target:
+    name: truenas-mcp-secret
+    creationPolicy: Owner
+
+  # Create this Bitwarden item first: a TrueNAS API key limited to a read-only
+  # role.
+  data:
+    - secretKey: token
+      remoteRef:
+        key: TrueNAS MCP API Key
