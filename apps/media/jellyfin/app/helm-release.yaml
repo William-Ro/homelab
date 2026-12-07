@@ -32,7 +32,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
         supplementalGroups: [44, 992]
       # Pinned off node-02 (the AI node) so this 4Gi burster does not contend with the
-      # Guaranteed critical tier on the same node (docs/decisions/0005).
+      # Guaranteed critical tier on the same node (ADR 0005, vault projects/homelab/decisions).
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:

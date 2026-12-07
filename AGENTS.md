@@ -7,7 +7,7 @@ Flux CD GitOps repo: merging to `main` is a production change.
 - Obsidian vault (read `SCHEMA` first): `projects/homelab/index`, then
   `architecture`, `flux-app-pattern`, `playbook-deploy-new-app`,
   `runbook-rollback`, `workflows`.
-- [docs/decisions/](docs/decisions/README.md): ADRs. Check before "fixing"
+- Decisions (ADRs): vault `projects/homelab/decisions`. Check before "fixing"
   something that looks wrong; it may be intentional.
 
 ## Verification
@@ -28,7 +28,7 @@ not validation.
 Before changing anything externally observable in production (ingress
 hosts/ports, storage classes, PVC sizing, security contexts, replica counts,
 resource limits, secret handling, namespace layout, chart version pins),
-confirm an existing convention or `docs/decisions/` record settles it. A
+confirm an existing convention or a vault decision record settles it. A
 default, or "it happened to be set this way", is not authority. Otherwise
 stop and ask.
 
@@ -38,7 +38,8 @@ stop and ask.
   live resources when a manifest is removed).
 - Changing Secret/SOPS handling or `.sops.yaml`.
 - Deleting a namespace or a CloudNativePG `Cluster`/`Database`.
-- Changing CI or Renovate automerge behavior; propose a new decision record.
+- Changing CI or Renovate automerge behavior; add a new decision record to the vault
+  (`projects/homelab/decisions`).
 - Any change where the repo doesn't state which option is correct.
 
 ## Definition of done
