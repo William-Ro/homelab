@@ -1,24 +1,14 @@
 # Agent Instructions
 
-This is a **Flux CD GitOps repository** for a single Kubernetes cluster — there
-is no application code or build step. Everything under `apps/` is a
-declarative manifest tree that Flux continuously reconciles onto the live
-cluster. Merging to `main` is a production change, not just a code change.
+Flux CD GitOps repo: merging to `main` is a production change.
 
-This file is a short router. It applies to any coding agent (Copilot, Claude
-Code, Codex, Cursor, etc.), not just one tool.
+## Where knowledge lives
 
-## Start here
-
-- [ARCHITECTURE.md](ARCHITECTURE.md) — full technical deep-dive: tech stack,
-  directory layout, deployment surface, known gotchas.
-- [decisions/](docs/decisions/README.md) — lasting decisions and their rationale.
-  Check here before "fixing" something that looks wrong; it may be
-  intentional (e.g. a version pin).
-- [runbooks/](docs/runbooks/) — operational recovery procedures.
-- [playbooks/](docs/playbooks/README.md) — step-by-step guides for recurring
-  build-time tasks (e.g. deploying a new app). Read the relevant playbook
-  before starting that kind of task.
+- Obsidian vault (read `SCHEMA` first): `projects/homelab/index`, then
+  `architecture`, `flux-app-pattern`, `playbook-deploy-new-app`,
+  `runbook-rollback`, `workflows`.
+- [docs/decisions/](docs/decisions/README.md): ADRs. Check before "fixing"
+  something that looks wrong; it may be intentional.
 
 ## Verification
 
@@ -30,39 +20,30 @@ nix shell nixpkgs#docker --command docker run --rm \
   ghcr.io/home-operations/flate:0.7.3 test --path .github/flux-local
 ```
 
-Both run in CI on pull requests targeting `main`. They do not run on
-Renovate's `renovate/**` automerge branches (see
-[decisions/0004](docs/decisions/0004-renovate-automerge-ignores-ci.md)).
-A plain `kustomize build <base>` is not full validation — it skips Flux
-`dependsOn` ordering and `postBuild.substitute`.
+A plain `kustomize build` skips `dependsOn` and `postBuild.substitute`; it is
+not validation.
 
 ## Authority gate
 
-Before changing anything externally observable in production — ingress
+Before changing anything externally observable in production (ingress
 hosts/ports, storage classes, PVC sizing, security contexts, replica counts,
-resource limits, secret handling, namespace layout, chart version pins — confirm
-the choice is already settled by an existing convention, an instructions file,
-or a record in `docs/decisions/`. A configurable default, or "it happened to be set
-this way," is **not** authority. If no settled answer exists, stop and ask
-instead of inventing one.
+resource limits, secret handling, namespace layout, chart version pins),
+confirm an existing convention or `docs/decisions/` record settles it. A
+default, or "it happened to be set this way", is not authority. Otherwise
+stop and ask.
 
 ## Stop and ask before
 
-- Deleting or resizing a PVC/PV, or any change that could cause data loss.
-  Flux Kustomizations here run with `prune: true` — deleting a manifest from
-  Git deletes the live resource.
-- Changing Secret/SOPS handling or `.sops.yaml` rules.
+- Deleting or resizing a PVC/PV, or any data-loss risk (`prune: true` deletes
+  live resources when a manifest is removed).
+- Changing Secret/SOPS handling or `.sops.yaml`.
 - Deleting a namespace or a CloudNativePG `Cluster`/`Database`.
-- Changing CI or Renovate automerge behavior — this was a deliberate,
-  recently-revisited choice (`docs/decisions/0001`, `docs/decisions/0002`). Propose a
-  new decision record instead of silently editing it.
-- Any change where this repo doesn't already state which option is correct.
+- Changing CI or Renovate automerge behavior; propose a new decision record.
+- Any change where the repo doesn't state which option is correct.
 
 ## Definition of done
 
-A change is done when `flate test` and `yamllint --strict` both pass
-locally — not when the YAML looks right. If the change is risky per the rules
-above, state what evidence (e.g. `flux reconcile` output, HelmRelease/
-Kustomization `status.conditions`, pod status) would confirm it actually
-reconciled cleanly on the live cluster, since CI only proves the manifest
-renders — it doesn't prove the cluster is healthy afterward.
+`flate test` and `yamllint --strict` both pass locally. For risky changes,
+state what would confirm a clean live reconcile (`flux reconcile` output,
+HelmRelease/Kustomization `status.conditions`, pod status); CI only proves
+the manifests render.
