@@ -11,7 +11,7 @@ spec:
   proxyRef: litellm
   alias: dev
   models: ["deepseek-v4.1-flash"]
-  mcpServers: ["flux", "grafana", "github", "kubesearch", "tavily", "exa", "obsidian"]
+  mcpServers: ["flux", "grafana", "github", "kubesearch", "tavily", "exa", "obsidian", "truenas"]
 
 ---
 # yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/litellm.home-operations.com/litellmvirtualkey_v1alpha1.json
