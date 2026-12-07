@@ -9,3 +9,4 @@ resources:
   - ./tavily-mcp.yaml
   - ./exa-mcp.yaml
   - ./obsidian-mcp.yaml
+  - ./truenas-mcp.yaml
