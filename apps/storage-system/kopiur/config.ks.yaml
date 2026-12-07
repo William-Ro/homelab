@@ -4,16 +4,16 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: kopiur-config
-  namespace: kopiur-system
+  namespace: storage-system
 spec:
   interval: 10m
   prune: true
   # The repository is not health-checked on purpose: per-app backup
   # Kustomizations depend on this one, and a NAS outage must not block them.
   wait: false
-  targetNamespace: kopiur-system
+  targetNamespace: storage-system
 
-  path: ./apps/kopiur-system/kopiur/config
+  path: ./apps/storage-system/kopiur/config
   sourceRef:
     kind: GitRepository
     name: flux-system

@@ -19,7 +19,7 @@ spec:
   encryption:
     passwordSecretRef:
       name: kopiur-repository-secret
-      namespace: kopiur-system
+      namespace: storage-system
       key: KOPIA_PASSWORD
 
   credentialProjection:

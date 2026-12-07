@@ -23,7 +23,7 @@ spec:
   values:
     features:
       # Lets the operator copy the repository Secret into each app namespace
-      # for mover Jobs (the ClusterRepository Secret lives in kopiur-system)
+      # for mover Jobs (the ClusterRepository Secret lives in storage-system)
       credentialProjection:
         enabled: true
 
