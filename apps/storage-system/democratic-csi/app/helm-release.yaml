@@ -40,7 +40,8 @@ spec:
     volumeSnapshotClasses:
       - name: truenas-iscsi
         deletionPolicy: Delete
-
+        parameters:
+          detachedSnapshots: "false"
     driver:
       config:
         driver: truenas-api-iscsi
