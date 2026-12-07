@@ -16,6 +16,11 @@ spec:
     kind: OCIRepository
     name: grafana
 
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
+
   values:
     resources:
       requests:

@@ -15,6 +15,11 @@ spec:
     kind: OCIRepository
     name: litellm-operator
 
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
+
   values:
     controller:
       leaderElection:
