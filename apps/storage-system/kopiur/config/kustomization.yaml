@@ -6,3 +6,4 @@ resources:
   - external-secret.yaml
   - cluster-repository.yaml
   - cluster-repository-r2.yaml
+  - cluster-repository-pi.yaml
