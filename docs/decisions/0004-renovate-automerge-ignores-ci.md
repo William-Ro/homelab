@@ -46,7 +46,7 @@ Tradeoffs:
 
 - Tag/digest updates reach `main` without `Lint`/`Validate`. A bad update is
   handled by per-package constraints and
-  [`runbooks/rollback.md`](../runbooks/rollback.md).
+  the rollback runbook (vault: `projects/homelab/runbook-rollback`).
 - The shared config applies to every repo Renovate autodiscovers under this
   owner.
 

@@ -28,7 +28,7 @@ and closed along with it. At the time, leaving `ci-pr.yml` as `pull_request`-onl
 was accepted as a deliberate tradeoff: minor/patch/digest/pin updates would
 reach `main` with no CI gate at all, relying instead on per-package Renovate
 constraints (`allowedVersions`/`enabled: false` in `.renovaterc.json`) and
-`git revert` + Flux reconcile (see [`runbooks/rollback.md`](../runbooks/rollback.md))
+`git revert` + Flux reconcile (see the rollback runbook (vault: `projects/homelab/runbook-rollback`))
 if one broke something.
 
 That tradeoff broke in practice. On 2026-11-10, the `main` branch ruleset was
@@ -82,7 +82,7 @@ Tradeoffs:
 - Slightly more CI minutes (one more trigger path), negligible for a
   solo-maintained repo.
 - Per-package Renovate constraints and `git revert` (see
-  [`runbooks/rollback.md`](../runbooks/rollback.md)) remain the mechanism for
+  the rollback runbook (vault: `projects/homelab/runbook-rollback`)) remain the mechanism for
   a bad update that still passes CI (e.g. a chart upgrade with a breaking
   runtime change `flux-local` can't catch) — CI is a lint/build check, not a
   live-cluster guarantee.
