@@ -46,7 +46,7 @@ spec:
               repository: docker.io/library/busybox
               tag: 1.38.0
             command: ["chown", "10000:10000", "/opt/data"]
-            # requests == limits so this init container does not force the pod to Burstable QoS (see docs/decisions/0005).
+            # requests == limits so this init container does not force the pod to Burstable QoS (see vault concepts/workload-capacity-qos-and-placement).
             resources:
               requests:
                 cpu: 10m
@@ -68,7 +68,7 @@ spec:
               repository: docker.io/library/busybox
               tag: 1.38.0
             command: ["cp", "/config/config.yaml", "/opt/data/config.yaml"]
-            # requests == limits so this init container does not force the pod to Burstable QoS (see docs/decisions/0005).
+            # requests == limits so this init container does not force the pod to Burstable QoS (see vault concepts/workload-capacity-qos-and-placement).
             resources:
               requests:
                 cpu: 10m
@@ -135,7 +135,7 @@ spec:
                   failureThreshold: 30
                   periodSeconds: 5
             # requests == limits => Guaranteed QoS => oom_score_adj=-997, so the node OOM
-            # killer evicts a Burstable media/batch pod instead of the gateway (docs/decisions/0005).
+            # killer evicts a Burstable media/batch pod instead of the gateway (vault concepts/workload-capacity-qos-and-placement).
             resources:
               requests:
                 cpu: "1"
