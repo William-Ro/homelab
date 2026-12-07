@@ -30,3 +30,16 @@ spec:
       sourcePathOverride: /data
   upload:
     maxParallelFileReads: 2
+  # quick: weekly blob-level check of every repository; deep: monthly scratch restore of the latest snapshot
+  verification:
+    quick:
+      schedule:
+        cron: "30 4 * * 0"
+        jitter: 2h
+        timezone: America/Costa_Rica
+    deep:
+      schedule:
+        cron: "0 5 1 * *"
+        jitter: 3h
+        timezone: America/Costa_Rica
+    successExpr: "stats.files > 0 && stats.errors == 0"
