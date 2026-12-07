@@ -1,0 +1,48 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/clusterrepository_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: ClusterRepository
+metadata:
+  name: r2-kopia
+spec:
+  allowedNamespaces:
+    all: true
+
+  backend:
+    s3:
+      bucket: homelab-kopia
+      endpoint: 47ce970204acc307a63fc1d5685551f0.r2.cloudflarestorage.com
+      region: auto
+      auth:
+        secretRef:
+          name: kopiur-r2-secret
+          namespace: storage-system
+
+  encryption:
+    passwordSecretRef:
+      name: kopiur-repository-secret
+      namespace: storage-system
+      key: KOPIA_PASSWORD
+
+  credentialProjection:
+    allowed: true
+
+  # Snapshot identity is <policy>@<namespace>, same as the NFS repository
+  identityDefaults:
+    hostnameExpr: namespace
+    usernameExpr: policyName
+
+  maintenance:
+    enabled: true
+
+  moverDefaults:
+    cache:
+      mode: Ephemeral
+      capacity: 2Gi
+    securityContext:
+      runAsUser: 568
+      runAsGroup: 568
+    ttlSecondsAfterFinished: 300
+
+  scheduleDefaults:
+    timezone: America/Costa_Rica
