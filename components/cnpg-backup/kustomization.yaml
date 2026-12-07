@@ -5,3 +5,6 @@ kind: Component
 resources:
   - external-secret.yaml
   - object-store.yaml
+  - scheduled-backup.yaml
+patches:
+  - path: cluster-plugin.yaml

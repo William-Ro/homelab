@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/postgresql.cnpg.io/scheduledbackup_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: ${APP}-postgres
+spec:
+  # Six fields with seconds, UTC: 10:00 UTC is 04:00 Costa Rica, after the
+  # kopiur snapshots (03:00 start, immich finishes about 04:00)
+  schedule: "0 0 10 * * *"
+  immediate: true
+  backupOwnerReference: self
+  method: plugin
+  cluster:
+    name: ${APP}-postgres
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
