@@ -1,0 +1,27 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/snapshotpolicy_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: ${APP}
+spec:
+  copyMethod: Snapshot
+  volumeSnapshotClassName: ${KOPIUR_SNAPSHOTCLASS:=truenas-iscsi}
+  compression:
+    compressor: zstd-fastest
+  credentialProjection:
+    enabled: true
+  repository:
+    kind: ClusterRepository
+    name: truenas-nfs
+  retention:
+    keepDaily: 7
+    keepWeekly: 4
+    keepMonthly: 6
+  sources:
+    - pvc:
+        name: ${KOPIUR_PVC}
+      # Stable snapshot path, independent of where the app mounts the PVC
+      sourcePathOverride: /data
+  upload:
+    maxParallelFileReads: 2
