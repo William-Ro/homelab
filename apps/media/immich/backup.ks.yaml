@@ -22,7 +22,7 @@ spec:
       APP: immich
       KOPIUR_PVC: immich-library
 
-  # immich-library is too big for the R2 free tier: NAS only for now
+  # immich-library is too big for the R2 free tier: NAS and Pi only
   patches:
     - target:
         kind: SnapshotPolicy
@@ -32,6 +32,8 @@ spec:
           value:
             - kind: ClusterRepository
               name: truenas-nfs
+            - kind: ClusterRepository
+              name: pi-sftp
 
   dependsOn:
     - name: kopiur-config

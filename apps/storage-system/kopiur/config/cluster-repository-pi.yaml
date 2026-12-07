@@ -1,0 +1,49 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/clusterrepository_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: ClusterRepository
+metadata:
+  name: pi-sftp
+spec:
+  allowedNamespaces:
+    all: true
+
+  backend:
+    sftp:
+      host: 192.168.1.53
+      port: 22
+      username: deishuu
+      path: /srv/kopia
+      auth:
+        secretRef:
+          name: kopiur-pi-secret
+          namespace: storage-system
+
+  encryption:
+    passwordSecretRef:
+      name: kopiur-repository-secret
+      namespace: storage-system
+      key: KOPIA_PASSWORD
+
+  credentialProjection:
+    allowed: true
+
+  # Snapshot identity is <policy>@<namespace>, same as the other repositories
+  identityDefaults:
+    hostnameExpr: namespace
+    usernameExpr: policyName
+
+  maintenance:
+    enabled: true
+
+  moverDefaults:
+    cache:
+      mode: Ephemeral
+      capacity: 2Gi
+    securityContext:
+      runAsUser: 568
+      runAsGroup: 568
+    ttlSecondsAfterFinished: 300
+
+  scheduleDefaults:
+    timezone: America/Costa_Rica
