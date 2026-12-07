@@ -1,0 +1,39 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: litellm-pgdump-backup
+  namespace: ai-system
+spec:
+  interval: 10m
+  prune: true
+  wait: false
+  targetNamespace: ai-system
+
+  path: ./components/kopiur
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+
+  postBuild:
+    substitute:
+      APP: litellm-pgdump
+      KOPIUR_PVC: litellm-pgdump
+
+  # The database already goes to R2 via barman; the dump is the Pi-only last resort
+  patches:
+    - target:
+        kind: SnapshotPolicy
+      patch: |
+        - op: replace
+          path: /spec/repositories
+          value:
+            - kind: ClusterRepository
+              name: pi-sftp
+
+  dependsOn:
+    - name: kopiur-config
+      namespace: storage-system
+    - name: litellm-config
