@@ -29,6 +29,11 @@ releases:
     chart: oci://ghcr.io/prometheus-community/charts/prometheus-operator-crds
     version: 33.0.2
 
+  - name: snapshot-controller
+    namespace: kube-system
+    chart: oci://ghcr.io/piraeusdatastore/helm-charts/snapshot-controller
+    version: 5.4.1
+
   - name: litellm-operator
     namespace: ai-system
     chart: oci://ghcr.io/home-operations/charts/litellm-operator
