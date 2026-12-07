@@ -1,0 +1,73 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/batch/cronjob_v1.json
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ${APP}-pgdump
+spec:
+  # 02:00 Costa Rica, before the kopiur snapshots (03:00 start)
+  schedule: "0 2 * * *"
+  timeZone: America/Costa_Rica
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 3600
+      ttlSecondsAfterFinished: 86400
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext:
+            fsGroup: 568
+            fsGroupChangePolicy: OnRootMismatch
+            runAsGroup: 568
+            runAsNonRoot: true
+            runAsUser: 568
+          containers:
+            - name: pgdump
+              # Same image as the cluster so pg_dump matches the server major version
+              image: ${CNPG_IMAGE:-ghcr.io/cloudnative-pg/postgresql:17}
+              command:
+                - /bin/bash
+                - -ec
+                - |
+                  pg_dump --format=custom --no-password --file=/dump/${APP}.dump.tmp
+                  mv /dump/${APP}.dump.tmp /dump/${APP}.dump
+              env:
+                - name: PGHOST
+                  value: ${APP}-postgres-rw
+                - name: PGDATABASE
+                  valueFrom:
+                    secretKeyRef:
+                      name: ${APP}-postgres-app
+                      key: dbname
+                - name: PGUSER
+                  valueFrom:
+                    secretKeyRef:
+                      name: ${APP}-postgres-app
+                      key: username
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: ${APP}-postgres-app
+                      key: password
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  memory: 256Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: dump
+                  mountPath: /dump
+          volumes:
+            - name: dump
+              persistentVolumeClaim:
+                claimName: ${APP}-pgdump
