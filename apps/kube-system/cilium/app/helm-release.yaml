@@ -1,0 +1,72 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cilium
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/name: cilium
+    app.kubernetes.io/part-of: kube-system
+    app.kubernetes.io/managed-by: flux
+spec:
+  interval: 10m
+  chartRef:
+    kind: OCIRepository
+    name: cilium
+
+  values:
+    cluster:
+      name: homelab
+      id: 1
+    # KubePrism, served by Talos on every node
+    k8sServiceHost: 127.0.0.1
+    k8sServicePort: 7445
+    kubeProxyReplacement: true
+    ipam:
+      mode: kubernetes
+    routingMode: native
+    ipv4NativeRoutingCIDR: 10.42.0.0/16
+    autoDirectNodeRoutes: true
+    endpointRoutes:
+      enabled: true
+    bpf:
+      masquerade: true
+      # Talos forwardKubeDNSToHost breaks BPF host routing (siderolabs/talos#10002)
+      hostLegacyRouting: true
+    loadBalancer:
+      mode: snat
+    envoy:
+      enabled: false
+    # Talos mounts cgroups itself
+    cgroup:
+      autoMount:
+        enabled: false
+      hostRoot: /sys/fs/cgroup
+    securityContext:
+      capabilities:
+        ciliumAgent:
+          - CHOWN
+          - KILL
+          - NET_ADMIN
+          - NET_RAW
+          - IPC_LOCK
+          - SYS_ADMIN
+          - SYS_RESOURCE
+          - PERFMON
+          - BPF
+          - DAC_OVERRIDE
+          - FOWNER
+          - SETGID
+          - SETUID
+        cleanCiliumState:
+          - NET_ADMIN
+          - SYS_ADMIN
+          - SYS_RESOURCE
+    operator:
+      replicas: 2
+      prometheus:
+        enabled: false
+    prometheus:
+      enabled: false
