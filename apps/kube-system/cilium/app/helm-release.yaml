@@ -37,6 +37,8 @@ spec:
       hostLegacyRouting: true
     loadBalancer:
       mode: snat
+    l2announcements:
+      enabled: true
     envoy:
       enabled: false
     # Talos mounts cgroups itself
