@@ -26,6 +26,10 @@ kubeconfig
 *.decrypted.*
 *.decrypted.yaml
 
+# --- Talos (generated, unencrypted machine config and client config) ---
+talos/clusterconfig/
+talos/talosconfig
+
 # --- Terraform ---
 .terraform/
 .terraform.lock.hcl

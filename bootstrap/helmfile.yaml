@@ -6,10 +6,10 @@ helmDefaults:
   timeout: 600
 
 releases:
-  - name: coredns
+  - name: cilium
     namespace: kube-system
-    chart: oci://ghcr.io/coredns/charts/coredns
-    version: 1.50.8
+    chart: oci://quay.io/cilium/charts/cilium
+    version: 1.20.5
     values: ["templates/values.yaml.gotmpl"]
 
   - name: flux-operator
@@ -18,7 +18,7 @@ releases:
     version: 0.64.1
     values: ["templates/values.yaml.gotmpl"]
     createNamespace: true
-    needs: ["kube-system/coredns"]
+    needs: ["kube-system/cilium"]
 
   - name: flux-instance
     namespace: flux-system

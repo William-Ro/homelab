@@ -24,6 +24,6 @@ spec:
         - https://mirror.gcr.io
         - https://quay.io
         - https://registry.k8s.io
-      containerdSock: /run/k3s/containerd/containerd.sock
-      containerdRegistryConfigPath: /var/lib/rancher/k3s/agent/etc/containerd/certs.d
-      containerdContentPath: /var/lib/rancher/k3s/agent/containerd/io.containerd.content.v1.content
+      containerdSock: /run/containerd/containerd.sock
+      containerdRegistryConfigPath: /etc/cri/conf.d/hosts
+      containerdContentPath: /var/lib/containerd/io.containerd.content.v1.content
