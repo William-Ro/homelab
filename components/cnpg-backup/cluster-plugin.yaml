@@ -4,9 +4,25 @@ kind: Cluster
 metadata:
   name: ${APP}-postgres
 spec:
+  # Recover from the existing R2 archive; ignored by CNPG once the cluster is initialised.
+  bootstrap:
+    initdb:
+      $patch: delete
+    recovery:
+      source: ${APP}-r2
+      database: ${APP}
+      owner: ${APP}
+  externalClusters:
+    - name: ${APP}-r2
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: ${APP}-r2
+          serverName: ${APP}-postgres
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
       parameters:
         barmanObjectName: ${APP}-r2
-        serverName: ${APP}-postgres
+        # A new server name: barman refuses to archive into the non-empty recovery source path
+        serverName: ${APP}-postgres-2
