@@ -1,10 +1,8 @@
 ---
-# Spegel needs unpacked layers kept and a registry config dir it can write
-machine:
-  files:
-    - op: create
-      path: /etc/cri/conf.d/20-customization.part
-      permissions: 0o644
-      content: |
-        [plugins."io.containerd.cri.v1.images"]
-          discard_unpacked_layers = false
+# Spegel needs unpacked layers kept; the registry hosts dir is Talos-managed
+apiVersion: v1alpha1
+kind: CRICustomizationConfig
+name: spegel
+content: |
+  [plugins."io.containerd.cri.v1.images"]
+    discard_unpacked_layers = false
