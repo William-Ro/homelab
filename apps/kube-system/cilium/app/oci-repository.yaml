@@ -4,18 +4,14 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
-  name: coredns
+  name: cilium
   namespace: kube-system
   labels:
-    app.kubernetes.io/name: coredns
+    app.kubernetes.io/name: cilium
     app.kubernetes.io/part-of: kube-system
     app.kubernetes.io/managed-by: flux
 spec:
   interval: 15m
-  url: oci://ghcr.io/coredns/charts/coredns
+  url: oci://quay.io/cilium/charts/cilium
   ref:
-    tag: 1.50.8
-
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
+    tag: 1.20.5

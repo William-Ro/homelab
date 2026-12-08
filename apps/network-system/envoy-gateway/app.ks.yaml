@@ -18,4 +18,5 @@ spec:
     namespace: flux-system
 
   dependsOn:
-    - name: metallb-config
+    - name: cilium
+      namespace: kube-system

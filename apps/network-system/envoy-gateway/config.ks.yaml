@@ -18,6 +18,7 @@ spec:
     namespace: flux-system
 
   dependsOn:
-    - name: metallb-config
+    - name: cilium
+      namespace: kube-system
     - name: envoy-gateway
     - name: cert-manager-config
