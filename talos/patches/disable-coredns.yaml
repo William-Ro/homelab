@@ -1,0 +1,5 @@
+---
+# CoreDNS is installed by the bootstrap helmfile
+cluster:
+  coreDNS:
+    disabled: true
