@@ -1,0 +1,22 @@
+clusterName: homelab
+clusterEndpoint: https://192.168.1.49:6443
+
+# renovate: depName=ghcr.io/siderolabs/kubelet datasource=docker extractVersion=^v(?<version>.*)$
+kubernetesVersion: 1.36.2
+# renovate: depName=ghcr.io/siderolabs/installer datasource=docker extractVersion=^v(?<version>.*)$
+talosVersion: 1.14.7
+
+# Same schematic on every node. NFS client tools are part of Talos itself.
+schematicId: "@schematic.yaml"
+secretsPath: talsecret.sops.yaml
+
+nodes:
+  - host: node-01
+    ip: 192.168.1.50
+    role: control-plane
+  - host: node-02
+    ip: 192.168.1.51
+    role: control-plane
+  - host: node-03
+    ip: 192.168.1.52
+    role: control-plane
