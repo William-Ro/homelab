@@ -88,4 +88,5 @@ controlPlane:
     - 1.1.1.1
   patches:
     - "@./patches/disable-kube-proxy.yaml"
+    - "@./patches/disable-coredns.yaml"
     - "@./patches/cri-spegel.yaml"
