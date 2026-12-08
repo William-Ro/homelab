@@ -18,6 +18,7 @@ id_ed25519
 *.pfx
 kubeconfig
 *.kubeconfig
+kubeconfig-*
 .age-key
 *.age
 
@@ -29,6 +30,8 @@ kubeconfig
 # --- Talos (generated, unencrypted machine config and client config) ---
 talos/clusterconfig/
 talos/talosconfig
+talos/talsecret.yaml
+talos/talenv.yaml
 
 # --- Terraform ---
 .terraform/
