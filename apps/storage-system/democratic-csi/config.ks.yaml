@@ -18,7 +18,5 @@ spec:
     namespace: flux-system
 
   dependsOn:
-    - name: democratic-csi
-
     - name: bitwarden-sdk-server-config
       namespace: security-system
