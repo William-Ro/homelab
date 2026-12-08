@@ -18,7 +18,7 @@ additionalApiServerCertSans: &san
 additionalMachineCertSans: *san
 
 allowSchedulingOnControlPlanes: true
-# Cilium and CoreDNS come from Flux / the bootstrap helmfile
+# Cilium comes from Flux / the bootstrap helmfile; CoreDNS is built into Talos
 cniConfig:
   name: none
 
@@ -88,5 +88,4 @@ controlPlane:
     - 1.1.1.1
   patches:
     - "@./patches/disable-kube-proxy.yaml"
-    - "@./patches/disable-coredns.yaml"
     - "@./patches/cri-spegel.yaml"

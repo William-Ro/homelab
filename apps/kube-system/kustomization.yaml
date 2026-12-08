@@ -8,7 +8,6 @@ namespace: kube-system
 resources:
   - ./namespace.yaml
   - ./cilium
-  - ./coredns
   - ./descheduler
   - ./intel-device-plugins-operator
   - ./intel-gpu-device-plugin
