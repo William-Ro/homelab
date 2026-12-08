@@ -5,6 +5,7 @@ kind: Kustomization
 
 resources:
   - external-secret.yaml
+  - grafana-folder.yaml
   - http-route.yaml
   - grafana.yaml
   - mimir-datasource.yaml
