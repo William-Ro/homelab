@@ -22,3 +22,4 @@ spec:
       namespace: observability-system
     - name: blackbox-exporter
     - name: alertmanager
+    - name: grafana
