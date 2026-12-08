@@ -1,0 +1,26 @@
+machine:
+  certSANs: [192.168.1.49, 127.0.0.1]
+---
+# Schedule workloads on the control planes
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+taints:
+  node-role.kubernetes.io/control-plane:
+    $patch: delete
+---
+# Keep the k3s CIDRs so CoreDNS can keep clusterIP 10.43.0.10
+apiVersion: v1alpha1
+kind: KubeNetworkConfig
+podSubnets: [10.42.0.0/16]
+serviceSubnets: [10.43.0.0/16]
+---
+# Cilium is the CNI
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 192.168.1.1
+  - address: 1.1.1.1

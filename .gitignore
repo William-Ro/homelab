@@ -29,9 +29,9 @@ kubeconfig-*
 
 # --- Talos (generated, unencrypted machine config and client config) ---
 talos/clusterconfig/
+talos/output/
 talos/talosconfig
 talos/talsecret.yaml
-talos/talenv.yaml
 
 # --- Terraform ---
 .terraform/
