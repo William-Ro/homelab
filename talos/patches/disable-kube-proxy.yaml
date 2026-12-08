@@ -1,0 +1,5 @@
+---
+# Cilium replaces kube-proxy
+cluster:
+  proxy:
+    disabled: true
