@@ -245,26 +245,3 @@ spec:
               WAL archiving to R2 is failing for {{ $labels.namespace }}/{{ $labels.cluster }}
             description: >-
               Point-in-time recovery is degrading and WAL piles up on the WAL PVC. Check the plugin-barman-cloud sidecar logs.
-
-    - name: backups.pgdump
-      rules:
-        - alert: PgDumpStale
-          expr: >-
-            time() - kube_cronjob_status_last_successful_time{cronjob=~".+-pgdump"} > 129600
-          for: 30m
-          labels:
-            severity: warning
-          annotations:
-            summary: >-
-              CronJob {{ $labels.namespace }}/{{ $labels.cronjob }} has not succeeded in 36 hours
-            description: >-
-              The nightly pg_dump that feeds the Pi copy is failing or not running.
-
-        - alert: PgDumpJobFailed
-          expr: kube_job_status_failed{job_name=~".+-pgdump-.+"} > 0
-          for: 5m
-          labels:
-            severity: warning
-          annotations:
-            summary: >-
-              Job {{ $labels.namespace }}/{{ $labels.job_name }} failed
