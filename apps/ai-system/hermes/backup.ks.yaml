@@ -1,0 +1,65 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: hermes-backup
+  namespace: ai-system
+spec:
+  interval: 10m
+  prune: true
+  wait: false
+  targetNamespace: ai-system
+
+  path: ./components/kopiur
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+
+  postBuild:
+    substitute:
+      APP: hermes
+      KOPIUR_PVC: hermes
+
+  # Hermes files are owned by UID 10000 (some 0600), so the mover runs as 10000. The NAS repository
+  # needs UID 568, so Hermes goes to the S3 repositories only (R2 and Pi Garage).
+  # An explicit ignoreRules replaces the default list, so /lost+found is re-added.
+  patches:
+    - target:
+        kind: SnapshotPolicy
+      patch: |
+        - op: replace
+          path: /spec/repositories
+          value:
+            - kind: ClusterRepository
+              name: r2-kopia
+            - kind: ClusterRepository
+              name: pi-garage
+        - op: add
+          path: /spec/mover
+          value:
+            securityContext:
+              runAsUser: 10000
+              runAsGroup: 10000
+            podSecurityContext:
+              fsGroup: 10000
+        - op: add
+          path: /spec/files
+          value:
+            ignoreRules:
+              - /lost+found
+              - /.env
+              - /spawn-ledger.json
+              - /cache
+              - /audio_cache
+              - /image_cache
+              - /logs
+              - "*.sock"
+              - "*.lock"
+              - "*.db-shm"
+
+  dependsOn:
+    - name: kopiur-config
+      namespace: storage-system
+    - name: hermes
