@@ -1,0 +1,79 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: talos-backup
+  labels:
+    app.kubernetes.io/name: talos-backup
+    app.kubernetes.io/managed-by: flux
+spec:
+  schedule: "0 2 * * *"
+  timeZone: America/Costa_Rica
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      ttlSecondsAfterFinished: 604800
+      template:
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          containers:
+            - name: talos-backup
+              # renovate: depName=ghcr.io/siderolabs/talos-backup datasource=docker
+              image: ghcr.io/siderolabs/talos-backup:v0.1.0
+              command: ["/talos-backup"]
+              workingDir: /tmp
+              env:
+                - name: AWS_REGION
+                  value: garage
+                - name: CUSTOM_S3_ENDPOINT
+                  value: https://garagepi.reli.cc
+                - name: USE_PATH_STYLE
+                  value: "true"
+                - name: BUCKET
+                  value: etcd-backup
+                - name: CLUSTER_NAME
+                  value: homelab
+                # Public half only; the private key lives in Bitwarden (Talos Backup Age Private Key).
+                - name: AGE_RECIPIENT_PUBLIC_KEY
+                  value: age1tulgh8cpw4hmj2avpgr20path0ljky8e5mdmmydukljck7lusc4sdu96da
+                - name: ENABLE_COMPRESSION
+                  value: "true"
+              envFrom:
+                - secretRef:
+                    name: talos-backup-s3-secret
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi
+              securityContext:
+                runAsUser: 1000
+                runAsGroup: 1000
+                runAsNonRoot: true
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+                seccompProfile:
+                  type: RuntimeDefault
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+                - name: talos
+                  mountPath: /.talos
+                - name: talos-secrets
+                  mountPath: /var/run/secrets/talos.dev
+          volumes:
+            - name: tmp
+              emptyDir: {}
+            - name: talos
+              emptyDir: {}
+            - name: talos-secrets
+              secret:
+                secretName: talos-backup-secrets
