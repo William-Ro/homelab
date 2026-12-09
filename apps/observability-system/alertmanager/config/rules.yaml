@@ -224,16 +224,17 @@ spec:
     - name: backups.cnpg
       rules:
         - alert: CNPGBackupStale
+          # cnpg_collector_last_available_backup_timestamp stays 0 with the barman plugin, so use the Backup objects.
           expr: >-
-            time() - max by (namespace, cluster) (cnpg_collector_last_available_backup_timestamp) > 129600
+            time() - max by (exported_namespace, cluster) (cnpg_backup_stopped_timestamp_seconds{phase="completed"}) > 129600
           for: 30m
           labels:
             severity: warning
           annotations:
             summary: >-
-              CNPG cluster {{ $labels.namespace }}/{{ $labels.cluster }} has no successful base backup in 36 hours
+              CNPG cluster {{ $labels.exported_namespace }}/{{ $labels.cluster }} has no successful base backup in 36 hours
             description: >-
-              The daily ScheduledBackup is failing or not running. Check: kubectl get backup,scheduledbackup -n {{ $labels.namespace }}
+              The daily ScheduledBackup is failing or not running. Check: kubectl get backup,scheduledbackup -n {{ $labels.exported_namespace }}
 
         - alert: CNPGWALArchiveFailing
           expr: increase(cnpg_pg_stat_archiver_failed_count[30m]) > 0
