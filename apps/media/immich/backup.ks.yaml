@@ -34,7 +34,7 @@ spec:
             - kind: ClusterRepository
               name: truenas-nfs
             - kind: ClusterRepository
-              name: pi-sftp
+              name: pi-garage
         - op: remove
           path: /spec/verification/deep
 
