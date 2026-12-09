@@ -18,7 +18,7 @@ spec:
     - kind: ClusterRepository
       name: r2-kopia
     - kind: ClusterRepository
-      name: pi-sftp
+      name: pi-garage
   retention:
     keepDaily: 7
     keepWeekly: 4

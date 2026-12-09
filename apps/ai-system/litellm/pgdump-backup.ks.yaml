@@ -31,7 +31,7 @@ spec:
           path: /spec/repositories
           value:
             - kind: ClusterRepository
-              name: pi-sftp
+              name: pi-garage
 
   dependsOn:
     - name: kopiur-config
