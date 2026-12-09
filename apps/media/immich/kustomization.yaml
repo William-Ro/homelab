@@ -6,4 +6,3 @@ resources:
   - app.ks.yaml
   - config.ks.yaml
   - backup.ks.yaml
-  - pgdump-backup.ks.yaml

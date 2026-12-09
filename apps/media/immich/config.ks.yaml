@@ -15,7 +15,6 @@ spec:
   components:
     - ../../../../components/cnpg/
     - ../../../../components/cnpg-backup/
-    - ../../../../components/cnpg-pgdump/
   sourceRef:
     kind: GitRepository
     name: flux-system
@@ -24,7 +23,6 @@ spec:
   postBuild:
     substitute:
       APP: immich
-      PGDUMP_STORAGE_SIZE: 5Gi
       CNPG_IMAGE: ghcr.io/cloudnative-pg/postgresql:18.6-system-bookworm
       CNPG_DATA_STORAGE_SIZE: 10Gi
       CNPG_WAL_STORAGE_SIZE: 2Gi
