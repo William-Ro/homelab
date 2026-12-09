@@ -46,6 +46,11 @@ spec:
             - helmcharts
             - kustomizations
             - helmreleases
+        - verbs: [list, watch]
+          apiGroups:
+            - postgresql.cnpg.io
+          resources:
+            - backups
 
     customResourceState:
       enabled: true
@@ -199,3 +204,21 @@ spec:
                     revision: [status, artifact, revision]
                     chart_name: [spec, chart]
                     chart_version: [spec, version]
+            - groupVersionKind:
+                group: postgresql.cnpg.io
+                version: v1
+                kind: Backup
+              metricNamePrefix: cnpg
+              metrics:
+                - name: backup_stopped_timestamp_seconds
+                  help: Unix time a CNPG Backup finished; phase and cluster are labels.
+                  each:
+                    type: Gauge
+                    gauge:
+                      path: [status, stoppedAt]
+                      nilIsZero: true
+                  labelsFromPath:
+                    exported_namespace: [metadata, namespace]
+                    name: [metadata, name]
+                    cluster: [spec, cluster, name]
+                    phase: [status, phase]
