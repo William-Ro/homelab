@@ -52,6 +52,7 @@ spec:
               - /.env
               - /spawn-ledger.json
               - /.local
+              - /skills/.hub/index-cache
               - "*.token"
               - /cache
               - /audio_cache
