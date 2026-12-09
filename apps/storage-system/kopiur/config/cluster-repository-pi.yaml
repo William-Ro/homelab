@@ -3,20 +3,19 @@
 apiVersion: kopiur.home-operations.com/v1alpha1
 kind: ClusterRepository
 metadata:
-  name: pi-sftp
+  name: pi-garage
 spec:
   allowedNamespaces:
     all: true
 
   backend:
-    sftp:
-      host: 192.168.1.53
-      port: 22
-      username: deishuu
-      path: /srv/kopia
+    s3:
+      bucket: kopiur
+      endpoint: garagepi.reli.cc
+      region: garage
       auth:
         secretRef:
-          name: kopiur-pi-secret
+          name: kopiur-pi-garage-secret
           namespace: storage-system
 
   encryption:
