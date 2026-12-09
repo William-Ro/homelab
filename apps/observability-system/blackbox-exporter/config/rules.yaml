@@ -35,6 +35,18 @@ spec:
             description: >-
               HTTP response time for {{ $labels.target }} exceeds 2 seconds.
 
+        - alert: BlackboxCertExpiringSoon
+          expr: (probe_ssl_earliest_cert_expiry - time()) < 14 * 24 * 3600
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              TLS certificate for {{ $labels.target }} expires in less than 14 days
+            description: >-
+              The certificate served at {{ $labels.target }} is close to expiry and renewal has not happened.
+              For https://garagepi.reli.cc check Caddy on the Pi (docker logs in /srv/garage).
+
         - alert: BlackboxScrapeFailed
           expr: up{job="blackbox"} == 0
           for: 2m
