@@ -47,6 +47,14 @@ spec:
             valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
             follow_redirects: true
             preferred_ip_protocol: ip4
+        # Unauthenticated S3 root answers 403 AccessDenied when Garage and Caddy are healthy.
+        http_s3:
+          prober: http
+          timeout: 5s
+          http:
+            valid_status_codes: [403]
+            fail_if_not_ssl: true
+            preferred_ip_protocol: ip4
         icmp:
           prober: icmp
           timeout: 5s
