@@ -452,3 +452,43 @@ data:
       metrics_path    = "/probe"
       forward_to      = [prometheus.remote_write.mimir.receiver]
     }
+
+    // Pi Garage S3 endpoint: healthy answers 403 to an unauthenticated request (module http_s3).
+    discovery.relabel "blackbox_s3" {
+      targets = [
+        {"__address__" = "https://garagepi.reli.cc"},
+      ]
+
+      rule {
+        source_labels = ["__address__"]
+        target_label  = "__param_target"
+      }
+
+      rule {
+        replacement  = "http_s3"
+        target_label = "__param_module"
+      }
+
+      rule {
+        replacement  = "blackbox-exporter.observability-system.svc.cluster.local:9115"
+        target_label = "__address__"
+      }
+
+      rule {
+        source_labels = ["__param_target"]
+        target_label  = "target"
+      }
+
+      rule {
+        source_labels = ["__param_target"]
+        target_label  = "instance"
+      }
+    }
+
+    prometheus.scrape "blackbox_s3" {
+      targets         = discovery.relabel.blackbox_s3.output
+      job_name        = "blackbox"
+      scrape_interval = "30s"
+      metrics_path    = "/probe"
+      forward_to      = [prometheus.remote_write.mimir.receiver]
+    }
