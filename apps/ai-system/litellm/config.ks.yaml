@@ -16,7 +16,6 @@ spec:
   components:
     - ../../../../components/cnpg/
     - ../../../../components/cnpg-backup/
-    - ../../../../components/cnpg-pgdump/
   sourceRef:
     kind: GitRepository
     name: flux-system
