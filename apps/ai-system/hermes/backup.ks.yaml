@@ -51,6 +51,8 @@ spec:
               - /lost+found
               - /.env
               - /spawn-ledger.json
+              - /.local
+              - "*.token"
               - /cache
               - /audio_cache
               - /image_cache
