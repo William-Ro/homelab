@@ -1,0 +1,45 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: victoria-metrics
+  namespace: observability-system
+  labels:
+    app.kubernetes.io/name: victoria-metrics
+    app.kubernetes.io/part-of: victoria-metrics
+    app.kubernetes.io/managed-by: flux
+spec:
+  interval: 10m
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  chartRef:
+    kind: OCIRepository
+    name: victoria-metrics
+    namespace: observability-system
+
+  values:
+    server:
+      fullnameOverride: vmsingle
+      retentionPeriod: 14d
+
+      persistentVolume:
+        storageClassName: truenas-iscsi
+        size: 20Gi
+
+      resources:
+        requests:
+          cpu: 100m
+          memory: 256Mi
+        limits:
+          memory: 1Gi
+
+      podAnnotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8428"
+        prometheus.io/path: /metrics
