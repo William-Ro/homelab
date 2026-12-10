@@ -8,3 +8,14 @@ spec:
     - name: default
       lvmthin:
         device: /dev/disk/by-partlabel/r-miroir
+---
+# Temporary 1 TB NVMe; replaced by the 2 TB drive for the replicas-2 phase.
+apiVersion: miroir.home-operations.com/v1alpha1
+kind: MiroirNode
+metadata:
+  name: node-02
+spec:
+  pools:
+    - name: default
+      lvmthin:
+        device: /dev/disk/by-partlabel/r-miroir
