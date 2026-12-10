@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: slskd
       KOPIUR_PVC: slskd
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config

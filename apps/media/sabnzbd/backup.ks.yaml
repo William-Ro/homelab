@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: sabnzbd
       KOPIUR_PVC: sabnzbd
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config

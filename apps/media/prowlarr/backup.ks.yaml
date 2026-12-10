@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: prowlarr
       KOPIUR_PVC: prowlarr
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config
