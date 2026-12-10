@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: alloy-metrics-config
+  name: alloy-config
   labels:
     app.kubernetes.io/name: alloy
     app.kubernetes.io/part-of: alloy

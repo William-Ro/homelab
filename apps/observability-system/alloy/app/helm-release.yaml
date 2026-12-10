@@ -4,28 +4,71 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: alloy-operator
+  name: alloy
   namespace: observability-system
   labels:
-    app.kubernetes.io/name: alloy-operator
+    app.kubernetes.io/name: alloy
     app.kubernetes.io/part-of: alloy
     app.kubernetes.io/managed-by: flux
 spec:
   interval: 10m
   chartRef:
     kind: OCIRepository
-    name: alloy-operator
+    name: alloy
 
   values:
-    fullnameOverride: alloy-operator
-
-    resources:
-      requests:
-        cpu: 20m
-        memory: 128Mi
-      limits:
-        memory: 256Mi
+    fullnameOverride: alloy
 
     crds:
-      deployAlloyCRD: true
-      deployPodLogsCRD: false
+      create: false
+
+    alloy:
+      configMap:
+        create: false
+        name: alloy-config
+        key: config.alloy
+      resources:
+        requests:
+          cpu: 20m
+          memory: 640Mi
+        limits:
+          memory: 1100Mi
+      mounts:
+        extra:
+          - name: proc
+            mountPath: /host/proc
+            readOnly: true
+          - name: sys
+            mountPath: /host/sys
+            readOnly: true
+          - name: udev
+            mountPath: /run/udev/data
+            readOnly: true
+      extraEnv:
+        - name: K8S_NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+
+    controller:
+      type: daemonset
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      podAnnotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "12345"
+        prometheus.io/path: "/metrics"
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          effect: NoSchedule
+      volumes:
+        extra:
+          - name: proc
+            hostPath:
+              path: /proc
+          - name: sys
+            hostPath:
+              path: /sys
+          - name: udev
+            hostPath:
+              path: /run/udev/data
