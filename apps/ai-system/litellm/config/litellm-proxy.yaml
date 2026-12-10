@@ -51,10 +51,10 @@ spec:
   # evicts a Burstable media/batch pod instead of the proxy (vault concepts/workload-capacity-qos-and-placement).
   resources:
     requests:
-      cpu: 500m
+      cpu: 1000m
       memory: 2Gi
     limits:
-      cpu: 500m
+      cpu: 1000m
       memory: 2Gi
 
   securityContext:
