@@ -20,10 +20,10 @@ spec:
     fullnameOverride: kube-state-metrics
 
     metricLabelsAllowlist:
-      - "namespaces=[]"
-      - "deployments=[]"
-      - "statefulsets=[]"
-      - "daemonsets=[]"
+      - "namespaces=[kubernetes.io/metadata.name]"
+      - "deployments=[app.kubernetes.io/name]"
+      - "statefulsets=[app.kubernetes.io/name]"
+      - "daemonsets=[app.kubernetes.io/name]"
 
     resources:
       requests:

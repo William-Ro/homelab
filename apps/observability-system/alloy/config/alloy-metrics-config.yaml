@@ -112,6 +112,31 @@ data:
       forward_to      = [prometheus.remote_write.mimir.receiver]
     }
 
+    // Only apiserver_request_total is kept (Flux Performance dashboard); the
+    // full apiserver metric set is high-cardinality.
+    prometheus.scrape "kube_apiserver" {
+      targets = [{
+        "__address__" = "kubernetes.default.svc:443",
+      }]
+      job_name          = "kube-apiserver"
+      scheme            = "https"
+      scrape_interval   = "30s"
+      bearer_token_file = "/var/run/secrets/kubernetes.io/serviceaccount/token"
+      tls_config {
+        ca_file = "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+      }
+      forward_to = [prometheus.relabel.kube_apiserver.receiver]
+    }
+
+    prometheus.relabel "kube_apiserver" {
+      rule {
+        source_labels = ["__name__"]
+        action        = "keep"
+        regex         = "apiserver_request_total"
+      }
+      forward_to = [prometheus.remote_write.mimir.receiver]
+    }
+
     // Built-in node exporter — only the collectors required by k8s_views_nodes (ID 15759).
     prometheus.exporter.unix "node" {
       procfs_path    = "/host/proc"
