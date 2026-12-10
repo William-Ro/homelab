@@ -2,7 +2,7 @@
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
-  name: miroir-test
+  name: miroir-local
 provisioner: miroir.home-operations.com
 reclaimPolicy: Delete
 volumeBindingMode: WaitForFirstConsumer
