@@ -3,7 +3,7 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: mimir
+  name: vmalert
   namespace: observability-system
 spec:
   interval: 10m
@@ -11,11 +11,13 @@ spec:
   wait: true
   targetNamespace: observability-system
 
-  path: ./apps/observability-system/mimir/app
+  path: ./apps/observability-system/vmalert/app
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
 
   dependsOn:
-    - name: mimir-config
+    - name: vmalert-config
+    - name: victoria-metrics
+    - name: alertmanager

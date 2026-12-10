@@ -5,5 +5,4 @@ kind: Kustomization
 
 resources:
   - external-secret.yaml
-  - rules.yaml
   - http-route.yaml

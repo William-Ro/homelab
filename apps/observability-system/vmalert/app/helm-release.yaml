@@ -1,0 +1,55 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: vmalert
+  namespace: observability-system
+  labels:
+    app.kubernetes.io/name: vmalert
+    app.kubernetes.io/part-of: vmalert
+    app.kubernetes.io/managed-by: flux
+spec:
+  interval: 10m
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  chartRef:
+    kind: OCIRepository
+    name: vmalert
+    namespace: observability-system
+
+  values:
+    alertmanager:
+      enabled: false
+
+    server:
+      fullnameOverride: vmalert
+      configMap: vmalert-rules
+
+      datasource:
+        url: http://vmsingle.observability-system.svc.cluster.local:8428
+
+      notifier:
+        url: http://alertmanager.observability-system.svc.cluster.local:9093
+
+      extraArgs:
+        rule:
+          - /config/*.yaml
+
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
+
+      podAnnotations:
+        reloader.stakater.com/auto: "true"
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8880"
+        prometheus.io/path: /metrics

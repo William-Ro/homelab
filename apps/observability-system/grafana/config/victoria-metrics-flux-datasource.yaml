@@ -6,7 +6,7 @@
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDatasource
 metadata:
-  name: mimir-flux-compat
+  name: victoria-metrics-flux-compat
   labels:
     app.kubernetes.io/name: grafana
     app.kubernetes.io/part-of: grafana
@@ -19,9 +19,9 @@ spec:
 
   datasource:
     type: prometheus
-    name: Mimir (flux-compat)
+    name: VictoriaMetrics (flux-compat)
     access: proxy
     isDefault: false
-    url: http://mimir-gateway.observability-system.svc.cluster.local:80/prometheus
+    url: http://vmsingle.observability-system.svc.cluster.local:8428
     jsonData:
       httpMethod: POST

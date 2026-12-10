@@ -8,6 +8,6 @@ resources:
   - grafana-folder.yaml
   - http-route.yaml
   - grafana.yaml
-  - mimir-datasource.yaml
-  - mimir-flux-datasource.yaml
+  - victoria-metrics-datasource.yaml
+  - victoria-metrics-flux-datasource.yaml
   - mcp-server.yaml

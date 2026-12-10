@@ -11,11 +11,11 @@ data:
   config.alloy: |
 
     // ── REMOTE WRITE ──────────────────────────────────────────────────────────
-    // All scraped metrics go to Mimir. The cluster label is attached globally.
+    // All scraped metrics go to VictoriaMetrics. The cluster label is attached globally.
 
-    prometheus.remote_write "mimir" {
+    prometheus.remote_write "victoria_metrics" {
       endpoint {
-        url = "http://mimir-gateway.observability-system.svc.cluster.local:80/api/v1/push"
+        url = "http://vmsingle.observability-system.svc.cluster.local:8428/api/v1/write"
 
         queue_config {
           max_shards         = 4
@@ -67,7 +67,7 @@ data:
       tls_config {
         insecure_skip_verify = true
       }
-      forward_to = [prometheus.remote_write.mimir.receiver]
+      forward_to = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
     // cadvisor reuses the kubelet node targets; relabel overrides job and
@@ -94,7 +94,7 @@ data:
         target_label = "metrics_path"
         replacement  = "/metrics/cadvisor"
       }
-      forward_to = [prometheus.remote_write.mimir.receiver]
+      forward_to = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
     discovery.kubernetes "kube_state_metrics" {
@@ -109,7 +109,7 @@ data:
       targets         = discovery.kubernetes.kube_state_metrics.targets
       job_name        = "kube-state-metrics"
       scrape_interval = "30s"
-      forward_to      = [prometheus.remote_write.mimir.receiver]
+      forward_to      = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
     // Each DaemonSet pod scrapes only its own node's apiserver (all nodes are
@@ -157,7 +157,7 @@ data:
         action        = "keep"
         regex         = "apiserver_request_total"
       }
-      forward_to = [prometheus.remote_write.mimir.receiver]
+      forward_to = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
     // Built-in node exporter — only the collectors required by k8s_views_nodes (ID 15759).
@@ -183,7 +183,7 @@ data:
     prometheus.scrape "node" {
       targets         = discovery.relabel.node_exporter.output
       scrape_interval = "30s"
-      forward_to      = [prometheus.remote_write.mimir.receiver]
+      forward_to      = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
 
@@ -243,63 +243,7 @@ data:
       targets         = discovery.relabel.annotated_pods.output
       job_name        = "kubernetes-pods"
       scrape_interval = "30s"
-      forward_to      = [prometheus.remote_write.mimir.receiver]
-    }
-
-    // Mimir distributed components — job = "observability-system/<component>".
-    discovery.kubernetes "mimir_pods" {
-      role = "pod"
-      namespaces {
-        names = ["observability-system"]
-      }
-      selectors {
-        role  = "pod"
-        label = "app.kubernetes.io/name=mimir"
-      }
-    }
-
-    discovery.relabel "mimir_pods" {
-      targets = discovery.kubernetes.mimir_pods.targets
-
-      rule {
-        source_labels = ["__meta_kubernetes_pod_phase"]
-        action        = "keep"
-        regex         = "Running"
-      }
-
-      rule {
-        source_labels = ["__meta_kubernetes_pod_container_port_number"]
-        action        = "keep"
-        regex         = "8080"
-      }
-
-      rule {
-        source_labels = ["__meta_kubernetes_pod_ip"]
-        target_label  = "__address__"
-        replacement   = "$1:8080"
-      }
-
-      rule {
-        source_labels = ["__meta_kubernetes_namespace", "__meta_kubernetes_pod_label_app_kubernetes_io_component"]
-        separator     = "/"
-        target_label  = "job"
-      }
-
-      rule {
-        source_labels = ["__meta_kubernetes_namespace"]
-        target_label  = "namespace"
-      }
-
-      rule {
-        source_labels = ["__meta_kubernetes_pod_name"]
-        target_label  = "pod"
-      }
-    }
-
-    prometheus.scrape "mimir_pods" {
-      targets         = discovery.relabel.mimir_pods.output
-      scrape_interval = "30s"
-      forward_to      = [prometheus.remote_write.mimir.receiver]
+      forward_to      = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
     // Flux controllers (helm, kustomize, notification, source).
@@ -350,7 +294,7 @@ data:
       targets         = discovery.relabel.flux_controllers.output
       job_name        = "flux-system"
       scrape_interval = "30s"
-      forward_to      = [prometheus.remote_write.mimir.receiver]
+      forward_to      = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
     // CloudNativePG operator (controller metrics) + postgres instances (cnpg_collector).
@@ -395,7 +339,7 @@ data:
       targets         = discovery.relabel.cnpg_operator.output
       job_name        = "cnpg-operator"
       scrape_interval = "30s"
-      forward_to      = [prometheus.remote_write.mimir.receiver]
+      forward_to      = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
     discovery.kubernetes "cnpg_pods" {
@@ -441,7 +385,7 @@ data:
       targets         = discovery.relabel.cnpg_pods.output
       job_name        = "cnpg"
       scrape_interval = "30s"
-      forward_to      = [prometheus.remote_write.mimir.receiver]
+      forward_to      = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
 
@@ -455,7 +399,7 @@ data:
         {"__address__" = "https://alertmanager.admin.reli.cc"},
         {"__address__" = "https://pihole.admin.reli.cc/admin"},
         {"__address__" = "https://flux.admin.reli.cc"},
-        {"__address__" = "https://mimir.admin.reli.cc"},
+        {"__address__" = "https://victoria-metrics.admin.reli.cc"},
         {"__address__" = "https://alloy.admin.reli.cc"},
         {"__address__" = "https://blackbox-exporter.admin.reli.cc"},
         {"__address__" = "https://prowlarr.internal.reli.cc"},
@@ -498,7 +442,7 @@ data:
       job_name        = "blackbox"
       scrape_interval = "30s"
       metrics_path    = "/probe"
-      forward_to      = [prometheus.remote_write.mimir.receiver]
+      forward_to      = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
     // Pi Garage S3 endpoint: healthy answers 403 to an unauthenticated request (module http_s3).
@@ -538,5 +482,5 @@ data:
       job_name        = "blackbox"
       scrape_interval = "30s"
       metrics_path    = "/probe"
-      forward_to      = [prometheus.remote_write.mimir.receiver]
+      forward_to      = [prometheus.remote_write.victoria_metrics.receiver]
     }

@@ -12,5 +12,6 @@ resources:
   - ./blackbox-exporter
   - ./grafana
   - ./kube-state-metrics
-  - ./mimir
   - ./prometheus-operator-crds
+  - ./victoria-metrics
+  - ./vmalert

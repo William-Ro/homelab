@@ -6,7 +6,4 @@ kind: Kustomization
 resources:
   - alloy-metrics-config.yaml
   - alloy.yaml
-  - alloy-rules-config.yaml
-  - alloy-rules.yaml
-  - alloy-rules-rbac.yaml
   - http-route.yaml

@@ -1,0 +1,58 @@
+---
+groups:
+  - name: blackbox.availability
+    rules:
+      - alert: BlackboxProbeFailed
+        expr: probe_success == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: >-
+            {{ $labels.target }} is unreachable
+          description: >-
+            The HTTP probe against {{ $labels.target }} has been failing for more than 5 minutes.
+
+      - alert: BlackboxProbeSlowResponse
+        expr: probe_http_duration_seconds{phase="processing"} > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            {{ $labels.target }} is responding slowly
+          description: >-
+            HTTP response time for {{ $labels.target }} exceeds 2 seconds.
+
+      - alert: BlackboxCertExpiringSoon
+        expr: (probe_ssl_earliest_cert_expiry - time()) < 14 * 24 * 3600
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            TLS certificate for {{ $labels.target }} expires in less than 14 days
+          description: >-
+            The certificate served at {{ $labels.target }} is close to expiry and renewal has not happened.
+            For https://garagepi.reli.cc check Caddy on the Pi (docker logs in /srv/garage).
+
+      - alert: BlackboxScrapeFailed
+        expr: up{job="blackbox"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: >-
+            Blackbox scrape for {{ $labels.instance }} is failing
+          description: >-
+            Alloy cannot scrape the blackbox-exporter for this target.
+
+      - alert: BlackboxMetricsMissing
+        expr: absent_over_time(up{job="blackbox"}[5m])
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Blackbox scrape metrics are missing
+          description: >-
+            No blackbox scrape status has reached VictoriaMetrics for at least 5 minutes.
