@@ -19,3 +19,9 @@ spec:
     crds: CreateReplace
     remediation:
       retries: 3
+
+  values:
+    agent:
+      # Must list every loopfile.baseDir used by a MiroirNode
+      loopfileBaseDirs:
+        - /var/lib/miroir
