@@ -101,17 +101,6 @@ groups:
           summary: >-
             PVC {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} is stuck in Pending
 
-  - name: flux.reconciliation
-    rules:
-      - alert: FluxReconciliationFailed
-        expr: gotk_reconcile_condition{type="Ready",status="False"} == 1
-        for: 5m
-        labels:
-          severity: warning
-        annotations:
-          summary: >-
-            Flux {{ $labels.kind }}/{{ $labels.name }} reconciliation failed in {{ $labels.namespace }}
-
   - name: flux.instance
     rules:
       - alert: FluxInstanceAbsent
@@ -263,7 +252,8 @@ groups:
             The daily ScheduledBackup is failing or not running. Check: kubectl get backup,scheduledbackup -n {{ $labels.exported_namespace }}
 
       - alert: CNPGWALArchiveFailing
-        expr: increase(cnpg_pg_stat_archiver_failed_count[30m]) > 0
+        # delta, not increase: MetricsQL increase() counts a new series' first sample as growth, so a restarted pod with a non-zero counter fired falsely.
+        expr: delta(cnpg_pg_stat_archiver_failed_count[30m]) > 0
         for: 10m
         labels:
           severity: critical
