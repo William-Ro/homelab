@@ -112,18 +112,41 @@ data:
       forward_to      = [prometheus.remote_write.mimir.receiver]
     }
 
+    // Each DaemonSet pod scrapes only its own node's apiserver (all nodes are
+    // control-plane); scraping the shared service from every pod would write
+    // the same series three times and break rate().
     // Only apiserver_request_total is kept (Flux Performance dashboard); the
     // full apiserver metric set is high-cardinality.
+    discovery.relabel "kube_apiserver" {
+      targets = discovery.kubernetes.nodes.targets
+
+      rule {
+        source_labels = ["__meta_kubernetes_node_name"]
+        action        = "keep"
+        regex         = env("K8S_NODE_NAME")
+      }
+
+      rule {
+        source_labels = ["__meta_kubernetes_node_labelpresent_node_role_kubernetes_io_control_plane"]
+        action        = "keep"
+        regex         = "true"
+      }
+
+      rule {
+        source_labels = ["__meta_kubernetes_node_address_InternalIP"]
+        target_label  = "__address__"
+        replacement   = "$1:6443"
+      }
+    }
+
     prometheus.scrape "kube_apiserver" {
-      targets = [{
-        "__address__" = "kubernetes.default.svc:443",
-      }]
+      targets           = discovery.relabel.kube_apiserver.output
       job_name          = "kube-apiserver"
       scheme            = "https"
       scrape_interval   = "30s"
       bearer_token_file = "/var/run/secrets/kubernetes.io/serviceaccount/token"
       tls_config {
-        ca_file = "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+        insecure_skip_verify = true
       }
       forward_to = [prometheus.relabel.kube_apiserver.receiver]
     }
