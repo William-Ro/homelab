@@ -4,10 +4,10 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
-  name: mimir
+  name: vmalert
   namespace: observability-system
 spec:
   interval: 15m
-  url: oci://ghcr.io/grafana/helm-charts/mimir-distributed
+  url: oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-alert
   ref:
-    tag: 6.2.3
+    tag: 0.55.0

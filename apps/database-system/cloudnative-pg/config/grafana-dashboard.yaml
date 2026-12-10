@@ -11,7 +11,7 @@ spec:
     revision: 4
 
   datasources:
-    - datasourceName: Mimir
+    - datasourceName: VictoriaMetrics
       inputName: DS_PROMETHEUS
 
   allowCrossNamespaceImport: true
