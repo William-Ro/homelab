@@ -1,0 +1,23 @@
+# Pods can only mount miroir volumes on nodes that have a MiroirNode. These nodes
+# carry an unused pool ("client", no StorageClass selects it) so they can consume
+# volumes over DRBD without ever holding a replica.
+---
+apiVersion: miroir.home-operations.com/v1alpha1
+kind: MiroirNode
+metadata:
+  name: node-01
+spec:
+  pools:
+    - name: client
+      loopfile:
+        baseDir: /var/lib/miroir
+---
+apiVersion: miroir.home-operations.com/v1alpha1
+kind: MiroirNode
+metadata:
+  name: node-02
+spec:
+  pools:
+    - name: client
+      loopfile:
+        baseDir: /var/lib/miroir
