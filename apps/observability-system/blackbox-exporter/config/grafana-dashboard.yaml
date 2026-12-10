@@ -10,9 +10,9 @@ metadata:
     app.kubernetes.io/managed-by: flux
 spec:
   folderRef: observability-system
-  grafanaCom:
-    id: 14928
-    revision: 6
+  configMapRef:
+    name: blackbox-exporter-dashboard
+    key: blackbox-exporter.json
   allowCrossNamespaceImport: true
   instanceSelector:
     matchLabels:
