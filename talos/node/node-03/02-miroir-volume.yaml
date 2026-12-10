@@ -1,0 +1,9 @@
+# Whole NVMe as the miroir lvmthin backing device: /dev/disk/by-partlabel/r-miroir.
+# Stays pending until the NVMe is installed. The system disk is SATA, so it never matches.
+apiVersion: v1alpha1
+kind: RawVolumeConfig
+name: miroir
+provisioning:
+  diskSelector:
+    match: disk.transport == "nvme" && !system_disk
+  minSize: 1TB
