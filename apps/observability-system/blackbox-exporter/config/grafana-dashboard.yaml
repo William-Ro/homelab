@@ -18,5 +18,5 @@ spec:
     matchLabels:
       grafana.internal/instance: grafana
   datasources:
-    - datasourceName: Mimir
+    - datasourceName: VictoriaMetrics
       inputName: DS_PROMETHEUS

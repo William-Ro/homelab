@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization.json
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    app.kubernetes.io/name: vmalert
+    app.kubernetes.io/part-of: vmalert
+    app.kubernetes.io/managed-by: flux
+
+configMapGenerator:
+  - name: vmalert-rules
+    files:
+      - kubernetes.yaml=rules/kubernetes.yaml
+      - blackbox.yaml=rules/blackbox.yaml
