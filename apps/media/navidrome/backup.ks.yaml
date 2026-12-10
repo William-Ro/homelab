@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: navidrome
       KOPIUR_PVC: navidrome
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config
