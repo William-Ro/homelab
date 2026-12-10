@@ -4,8 +4,9 @@ kind: Pod
 metadata:
   name: writer
 spec:
-  # Only node-03 has a MiroirNode in step 1
-  nodeName: node-03
+  # Only node-03 has a MiroirNode in step 1. nodeName would skip the scheduler, so WaitForFirstConsumer never binds.
+  nodeSelector:
+    kubernetes.io/hostname: node-03
   securityContext:
     runAsUser: 568
     runAsGroup: 568
