@@ -30,8 +30,8 @@ data:
 
 
     // ── KUBERNETES INFRASTRUCTURE ─────────────────────────────────────────────
-    // Node-level metrics: kubelet (node stats), cadvisor (container resources),
-    // kube-state-metrics (object state), node-exporter (OS stats), kube-apiserver.
+    // Node-level metrics: kubelet (volume stats), kube-state-metrics (object state),
+    // node-exporter (filesystem stats).
 
     discovery.kubernetes "nodes" {
       role = "node"
@@ -70,33 +70,6 @@ data:
       forward_to = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
-    // cadvisor reuses the kubelet node targets; relabel overrides job and
-    // adds metrics_path so dashboards can distinguish cadvisor series.
-    prometheus.scrape "cadvisor" {
-      targets           = discovery.relabel.kubelet.output
-      job_name          = "cadvisor"
-      scheme            = "https"
-      scrape_interval   = "30s"
-      metrics_path      = "/metrics/cadvisor"
-      bearer_token_file = "/var/run/secrets/kubernetes.io/serviceaccount/token"
-      tls_config {
-        insecure_skip_verify = true
-      }
-      forward_to = [prometheus.relabel.cadvisor.receiver]
-    }
-
-    prometheus.relabel "cadvisor" {
-      rule {
-        target_label = "job"
-        replacement  = "kubelet"
-      }
-      rule {
-        target_label = "metrics_path"
-        replacement  = "/metrics/cadvisor"
-      }
-      forward_to = [prometheus.remote_write.victoria_metrics.receiver]
-    }
-
     discovery.kubernetes "kube_state_metrics" {
       role = "service"
       selectors {
@@ -112,64 +85,12 @@ data:
       forward_to      = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
-    // Each DaemonSet pod scrapes only its own node's apiserver (all nodes are
-    // control-plane); scraping the shared service from every pod would write
-    // the same series three times and break rate().
-    // Only apiserver_request_total is kept (Flux Performance dashboard); the
-    // full apiserver metric set is high-cardinality.
-    discovery.relabel "kube_apiserver" {
-      targets = discovery.kubernetes.nodes.targets
-
-      rule {
-        source_labels = ["__meta_kubernetes_node_name"]
-        action        = "keep"
-        regex         = env("K8S_NODE_NAME")
-      }
-
-      rule {
-        source_labels = ["__meta_kubernetes_node_labelpresent_node_role_kubernetes_io_control_plane"]
-        action        = "keep"
-        regex         = "true"
-      }
-
-      rule {
-        source_labels = ["__meta_kubernetes_node_address_InternalIP"]
-        target_label  = "__address__"
-        replacement   = "$1:6443"
-      }
-    }
-
-    prometheus.scrape "kube_apiserver" {
-      targets           = discovery.relabel.kube_apiserver.output
-      job_name          = "kube-apiserver"
-      scheme            = "https"
-      scrape_interval   = "30s"
-      bearer_token_file = "/var/run/secrets/kubernetes.io/serviceaccount/token"
-      tls_config {
-        insecure_skip_verify = true
-      }
-      forward_to = [prometheus.relabel.kube_apiserver.receiver]
-    }
-
-    prometheus.relabel "kube_apiserver" {
-      rule {
-        source_labels = ["__name__"]
-        action        = "keep"
-        regex         = "apiserver_request_total"
-      }
-      forward_to = [prometheus.remote_write.victoria_metrics.receiver]
-    }
-
-    // Built-in node exporter — only the collectors required by k8s_views_nodes (ID 15759).
+    // Built-in node exporter — filesystem only, for the NodeDisk* alerts.
     prometheus.exporter.unix "node" {
       procfs_path    = "/host/proc"
       sysfs_path     = "/host/sys"
       udev_data_path = "/run/udev/data"
-      set_collectors = [
-        "cpu", "stat", "diskstats", "filesystem",
-        "meminfo", "loadavg", "netdev", "netstat",
-        "filefd", "conntrack", "time", "timex", "uname",
-      ]
+      set_collectors = ["filesystem"]
     }
 
     discovery.relabel "node_exporter" {

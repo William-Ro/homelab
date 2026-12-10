@@ -18,8 +18,6 @@ spec:
     namespace: flux-system
 
   dependsOn:
-    - name: prometheus-operator-crds
-      namespace: observability-system
     - name: blackbox-exporter
     - name: alertmanager
     - name: grafana
