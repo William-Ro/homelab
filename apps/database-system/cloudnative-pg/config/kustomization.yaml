@@ -5,3 +5,11 @@ kind: Kustomization
 resources:
   - grafana-folder.yaml
   - grafana-dashboard.yaml
+
+configMapGenerator:
+  - name: cnpg-dashboard
+    files:
+      - cnpg.json=dashboards/cnpg.json
+
+generatorOptions:
+  disableNameSuffixHash: true

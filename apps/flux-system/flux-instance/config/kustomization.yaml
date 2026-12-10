@@ -7,3 +7,11 @@ resources:
   - ./grafana-folder.yaml
   - ./grafana-dashboards.yaml
   - ./notifications.yaml
+
+configMapGenerator:
+  - name: flux-cluster-dashboard
+    files:
+      - cluster.json=dashboards/cluster.json
+
+generatorOptions:
+  disableNameSuffixHash: true
