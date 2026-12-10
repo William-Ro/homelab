@@ -16,7 +16,3 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-
-  dependsOn:
-    - name: prometheus-operator-crds
-      namespace: observability-system

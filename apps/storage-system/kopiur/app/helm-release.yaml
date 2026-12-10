@@ -27,12 +27,6 @@ spec:
       credentialProjection:
         enabled: true
 
-    monitoring:
-      serviceMonitor:
-        enabled: true
-      prometheusRule:
-        enabled: true
-
     # Alloy scrapes by pod annotation and does not read ServiceMonitors, so without
     # these the kopiur_* metrics (and the chart's alerts built on them) never exist
     podAnnotations:

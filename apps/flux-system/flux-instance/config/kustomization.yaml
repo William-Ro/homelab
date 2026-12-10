@@ -6,3 +6,4 @@ kind: Kustomization
 resources:
   - ./grafana-folder.yaml
   - ./grafana-dashboards.yaml
+  - ./notifications.yaml
