@@ -1,0 +1,17 @@
+# DRBD for miroir replication. usermode_helper=disabled because Talos has no /sbin/drbdadm.
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: drbd
+parameters:
+  - usermode_helper=disabled
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: drbd_transport_tcp
+---
+# miroir's agent must stop after workloads on reboot so it can release DRBD backings
+apiVersion: v1alpha1
+kind: KubeletConfig
+config:
+  shutdownGracePeriod: 120s
+  shutdownGracePeriodCriticalPods: 60s
