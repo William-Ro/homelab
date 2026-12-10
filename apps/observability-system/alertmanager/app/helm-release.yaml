@@ -67,6 +67,7 @@ spec:
                 {{ if .Labels.target }}**Target:** `{{ .Labels.target }}`{{ end }}
                 {{ if .Annotations.summary }}**Summary:** {{ .Annotations.summary }}{{ end }}
                 {{ if .Annotations.description }}**Details:** {{ .Annotations.description }}{{ end }}
+                {{ if .Annotations.message }}**Message:** {{ .Annotations.message }}{{ end }}
                 {{ end }}
 
     extraVolumes:
