@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: obsidian
       KOPIUR_PVC: obsidian
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config

@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: beets
       KOPIUR_PVC: beets
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config
