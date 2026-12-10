@@ -9,4 +9,5 @@ resources:
   - ./namespace.yaml
   - ./democratic-csi
   - ./kopiur
+  - ./miroir
   - ./talos-backup
