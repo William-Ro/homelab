@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: actual
       KOPIUR_PVC: actual
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config
