@@ -39,8 +39,8 @@ spec:
             nodeSelectorTerms:
               - matchExpressions:
                   - key: kubernetes.io/hostname
-                    operator: In
-                    values: ["node-01"]
+                    operator: NotIn
+                    values: ["node-02"]
 
     controllers:
       jellyfin:
