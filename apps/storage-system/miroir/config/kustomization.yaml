@@ -4,5 +4,6 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - miroir-node.yaml
+  - miroir-node-clients.yaml
   - storage-class.yaml
   - volume-snapshot-class.yaml
