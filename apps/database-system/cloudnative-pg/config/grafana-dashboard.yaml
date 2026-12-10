@@ -6,9 +6,9 @@ metadata:
   name: cnpg
 spec:
   folderRef: database-system
-  grafanaCom:
-    id: 20417
-    revision: 4
+  configMapRef:
+    name: cnpg-dashboard
+    key: cnpg.json
 
   datasources:
     - datasourceName: VictoriaMetrics
