@@ -1,6 +1,4 @@
 ---
-# Step 1 only: a loopfile pool on node-03's /var (XFS reflink). Replaced by an
-# NVMe-backed lvmthin pool once the drives are installed.
 apiVersion: miroir.home-operations.com/v1alpha1
 kind: MiroirNode
 metadata:
@@ -8,5 +6,5 @@ metadata:
 spec:
   pools:
     - name: default
-      loopfile:
-        baseDir: /var/lib/miroir
+      lvmthin:
+        device: /dev/disk/by-partlabel/r-miroir
