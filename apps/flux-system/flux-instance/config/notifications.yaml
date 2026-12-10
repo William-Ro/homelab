@@ -1,0 +1,83 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/notification.toolkit.fluxcd.io/provider_v1beta3.json
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Provider
+metadata:
+  name: alertmanager
+  namespace: flux-system
+spec:
+  type: alertmanager
+  address: http://alertmanager.observability-system.svc.cluster.local:9093/api/v2/alerts
+
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/notification.toolkit.fluxcd.io/alert_v1beta3.json
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Alert
+metadata:
+  name: reconcile-failures
+  namespace: flux-system
+spec:
+  providerRef:
+    name: alertmanager
+  eventSeverity: error
+  eventSources:
+    - kind: GitRepository
+      name: "*"
+    - kind: Kustomization
+      name: "*"
+    - kind: Kustomization
+      name: "*"
+      namespace: ai-system
+    - kind: Kustomization
+      name: "*"
+      namespace: database-system
+    - kind: Kustomization
+      name: "*"
+      namespace: home
+    - kind: Kustomization
+      name: "*"
+      namespace: kube-system
+    - kind: Kustomization
+      name: "*"
+      namespace: media
+    - kind: Kustomization
+      name: "*"
+      namespace: network-system
+    - kind: Kustomization
+      name: "*"
+      namespace: observability-system
+    - kind: Kustomization
+      name: "*"
+      namespace: security-system
+    - kind: Kustomization
+      name: "*"
+      namespace: storage-system
+    - kind: HelmRelease
+      name: "*"
+    - kind: HelmRelease
+      name: "*"
+      namespace: ai-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: database-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: home
+    - kind: HelmRelease
+      name: "*"
+      namespace: kube-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: media
+    - kind: HelmRelease
+      name: "*"
+      namespace: network-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: observability-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: security-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: storage-system
