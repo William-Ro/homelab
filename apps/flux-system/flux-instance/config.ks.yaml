@@ -21,3 +21,5 @@ spec:
     - name: flux-instance
     - name: grafana
       namespace: observability-system
+    - name: bitwarden-sdk-server-config
+      namespace: security-system
