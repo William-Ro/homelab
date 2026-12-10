@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: bazarr
       KOPIUR_PVC: bazarr
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config
