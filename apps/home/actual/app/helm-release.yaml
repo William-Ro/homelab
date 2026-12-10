@@ -85,6 +85,7 @@ spec:
       data:
         type: persistentVolumeClaim
         accessMode: ReadWriteOnce
+        storageClass: miroir-local
         size: 2Gi
         globalMounts:
           - path: /data
