@@ -4,7 +4,6 @@ kind: Cluster
 metadata:
   name: ${APP}-postgres
 spec:
-  # Recover from the existing R2 archive; ignored by CNPG once the cluster is initialised.
   bootstrap:
     initdb:
       $patch: delete
@@ -24,5 +23,4 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: ${APP}-r2
-        # A new server name: barman refuses to archive into the non-empty recovery source path
         serverName: ${APP}-postgres${CNPG_ARCHIVE_SERVER_SUFFIX:--2}
