@@ -1,0 +1,49 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/clusterrepository_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: ClusterRepository
+metadata:
+  name: nas-garage
+spec:
+  allowedNamespaces:
+    all: true
+
+  backend:
+    s3:
+      bucket: kopiur
+      endpoint: garagenas.reli.cc:8443
+      region: garage
+      auth:
+        secretRef:
+          name: kopiur-nas-garage-secret
+          namespace: storage-system
+
+  encryption:
+    passwordSecretRef:
+      name: kopiur-repository-secret
+      namespace: storage-system
+      key: KOPIA_PASSWORD
+
+  credentialProjection:
+    allowed: true
+
+  # Same failure domain as truenas-nfs (not off-site); r2-kopia is the off-site copy
+  # Snapshot identity is <policy>@<namespace>, same as the other repositories
+  identityDefaults:
+    hostnameExpr: namespace
+    usernameExpr: policyName
+
+  maintenance:
+    enabled: true
+
+  moverDefaults:
+    cache:
+      contentCacheSizeMb: 512
+      metadataCacheSizeMb: 1024
+    securityContext:
+      runAsUser: 568
+      runAsGroup: 568
+    ttlSecondsAfterFinished: 300
+
+  scheduleDefaults:
+    timezone: America/Costa_Rica
