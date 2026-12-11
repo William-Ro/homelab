@@ -6,6 +6,9 @@ metadata:
   name: ${APP}
 spec:
   copyMethod: Snapshot
+  # Staged backup copies are short-lived, so keep them unreplicated even for replicated app volumes
+  staging:
+    storageClassName: miroir-local
   volumeSnapshotClassName: ${KOPIUR_SNAPSHOTCLASS:=miroir-snap}
   compression:
     compressor: zstd-fastest
