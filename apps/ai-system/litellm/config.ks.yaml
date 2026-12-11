@@ -24,6 +24,10 @@ spec:
   postBuild:
     substitute:
       APP: litellm
+      CNPG_DATA_STORAGE_CLASS: miroir-local
+      CNPG_WAL_STORAGE_CLASS: miroir-local
+      CNPG_RECOVERY_SERVER_SUFFIX: "-2"
+      CNPG_ARCHIVE_SERVER_SUFFIX: "-3"
 
   dependsOn:
     - name: litellm-operator
