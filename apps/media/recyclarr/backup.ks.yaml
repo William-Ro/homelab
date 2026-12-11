@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: recyclarr
       KOPIUR_PVC: recyclarr
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config
