@@ -21,13 +21,6 @@ spec:
           path: /mcp
           protocol: StreamableHTTP
 
-      - name: grafana
-        static:
-          host: mcp-grafana.observability-system.svc.cluster.local
-          port: 8000
-          path: /sse
-          protocol: SSE
-
       - name: github
         static:
           host: mcp-github.ai-system.svc.cluster.local

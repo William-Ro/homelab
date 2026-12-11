@@ -12,6 +12,5 @@ resources:
   - ./blackbox-exporter
   - ./grafana
   - ./kube-state-metrics
-  - ./mcp-grafana
   - ./victoria-metrics
   - ./vmalert
