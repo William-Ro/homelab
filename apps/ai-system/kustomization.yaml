@@ -9,3 +9,7 @@ resources:
   - ./namespace.yaml
   - ./agentgateway
   - ./hermes
+  - ./mcp-github
+  - ./mcp-kubesearch
+  - ./mcp-obsidian
+  - ./mcp-truenas

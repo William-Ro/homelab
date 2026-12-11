@@ -10,4 +10,3 @@ resources:
   - grafana.yaml
   - victoria-metrics-datasource.yaml
   - victoria-metrics-flux-datasource.yaml
-  - mcp-server.yaml

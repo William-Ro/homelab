@@ -18,7 +18,10 @@ spec:
     namespace: flux-system
 
   dependsOn:
-    - name: agentgateway-operator
-    - name: agentgateway-mcps
+    - name: agentgateway
+    - name: mcp-github
+    - name: mcp-kubesearch
+    - name: mcp-obsidian
+    - name: mcp-truenas
     - name: bitwarden-sdk-server-config
       namespace: security-system
