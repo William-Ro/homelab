@@ -32,9 +32,9 @@ spec:
       # Plain HTTP only on the in-cluster hop between LiteLLM and this server.
       - name: TRUENAS_MCP_ALLOW_PLAINTEXT
         value: "true"
-      # Read-only: no write tools are exposed.
+      # Write tools are exposed; the API key's TrueNAS role still bounds them.
       - name: TRUENAS_MCP_ENABLE_WRITES
-        value: "false"
+        value: "true"
 
     resources:
       requests:
@@ -78,8 +78,8 @@ spec:
     name: truenas-mcp-secret
     creationPolicy: Owner
 
-  # Create this Bitwarden item first: a TrueNAS API key limited to a read-only
-  # role.
+  # Create this Bitwarden item first: a TrueNAS API key whose role grants
+  # only the writes the MCP should be allowed to make.
   data:
     - secretKey: token
       remoteRef:
