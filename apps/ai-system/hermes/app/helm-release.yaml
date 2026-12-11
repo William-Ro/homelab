@@ -160,7 +160,7 @@ spec:
       data:
         type: persistentVolumeClaim
         accessMode: ReadWriteOnce
-        storageClass: miroir-local
+        storageClass: miroir-replicated
         size: 10Gi
         globalMounts:
           - path: /opt/data

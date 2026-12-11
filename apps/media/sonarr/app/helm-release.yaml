@@ -91,7 +91,7 @@ spec:
       config:
         type: persistentVolumeClaim
         accessMode: ReadWriteOnce
-        storageClass: miroir-local
+        storageClass: miroir-replicated
         size: 5Gi
         globalMounts:
           - path: /config
