@@ -7,3 +7,4 @@ resources:
   - cluster-repository.yaml
   - cluster-repository-r2.yaml
   - cluster-repository-pi.yaml
+  - cluster-repository-nas.yaml
