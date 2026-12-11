@@ -7,22 +7,22 @@ metadata:
     app.kubernetes.io/name: hermes
     app.kubernetes.io/managed-by: flux
   annotations:
-    # config.yaml contains ${LITELLM_API_KEY}, which Hermes expands at runtime, not Flux.
+    # config.yaml contains ${AGENTGATEWAY_API_KEY}, which Hermes expands at runtime, not Flux.
     kustomize.toolkit.fluxcd.io/substitute: disabled
 data:
   config.yaml: |
     providers:
-      litellm:
-        api: http://litellm.ai-system.svc.cluster.local:4000/v1
+      agentgateway:
+        api: http://agentgateway.ai-system.svc.cluster.local:4000/v1
         transport: chat_completions
-        key_env: LITELLM_API_KEY
+        key_env: AGENTGATEWAY_API_KEY
 
     model:
-      default: deepseek-v4.1-flash
-      provider: custom:litellm
+      default: deepseek/deepseek-v4.1-flash
+      provider: custom:agentgateway
 
     mcp_servers:
-      litellm:
-        url: http://litellm.ai-system.svc.cluster.local:4000/mcp
+      agentgateway:
+        url: http://agentgateway.ai-system.svc.cluster.local:3000/mcp
         headers:
-          x-litellm-api-key: "Bearer ${LITELLM_API_KEY}"
+          Authorization: "Bearer ${AGENTGATEWAY_API_KEY}"

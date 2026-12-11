@@ -1,0 +1,89 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: mcp-truenas
+  labels:
+    app.kubernetes.io/name: mcp-truenas
+    app.kubernetes.io/part-of: agentgateway
+    app.kubernetes.io/managed-by: flux
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: mcp-servers
+
+  values:
+    global:
+      createDefaultServiceAccount: false
+
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+
+    controllers:
+      mcp-truenas:
+        replicas: 1
+        containers:
+          app:
+            image:
+              repository: ghcr.io/cedricziel/truenas-mcp
+              tag: 0.6.0@sha256:32e2c3c029fe724411b27705a005b2de3d5184de1aff92f965912194c629fde8
+            env:
+              TRUENAS_MCP_TARGET: truenas.reli.cc:443
+              # Plain HTTP only on the in-cluster hop between the gateway and this server.
+              TRUENAS_MCP_ALLOW_PLAINTEXT: "true"
+              # Write tools are exposed; the API key's TrueNAS role still bounds them.
+              TRUENAS_MCP_ENABLE_WRITES: "true"
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+
+    service:
+      app:
+        controller: mcp-truenas
+        ports:
+          http:
+            port: 8080
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: truenas-mcp-secret
+  labels:
+    app.kubernetes.io/name: mcp-truenas
+    app.kubernetes.io/managed-by: flux
+spec:
+  refreshInterval: 1h
+
+  secretStoreRef:
+    name: bitwarden
+    kind: ClusterSecretStore
+
+  target:
+    name: truenas-mcp-secret
+    creationPolicy: Owner
+
+  # A TrueNAS API key whose role grants only the writes the MCP should be allowed to make.
+  data:
+    - secretKey: token
+      remoteRef:
+        key: TrueNAS MCP API Key

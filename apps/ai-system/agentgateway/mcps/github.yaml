@@ -1,0 +1,126 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: mcp-github
+  labels:
+    app.kubernetes.io/name: mcp-github
+    app.kubernetes.io/part-of: agentgateway
+    app.kubernetes.io/managed-by: flux
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: mcp-servers
+
+  values:
+    global:
+      createDefaultServiceAccount: false
+
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+
+    controllers:
+      mcp-github:
+        replicas: 1
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          app:
+            image:
+              repository: ghcr.io/github/github-mcp-server
+              tag: v2.3.0@sha256:f8ee4dedc7d5c8cb32854ab91cc92a31c55a8a5510708cf8742e9f9427588ca6
+            args: ["http", "--toolsets", "default,actions"]
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+
+    service:
+      app:
+        controller: mcp-github
+        ports:
+          http:
+            port: 8082
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: github-app-pem
+  labels:
+    app.kubernetes.io/name: mcp-github
+    app.kubernetes.io/managed-by: flux
+spec:
+  refreshInterval: 1h
+
+  secretStoreRef:
+    name: bitwarden
+    kind: ClusterSecretStore
+
+  target:
+    name: github-app-pem
+    creationPolicy: Owner
+
+  data:
+    - secretKey: private_key_pem
+      remoteRef:
+        key: "GitHub App Private Key PEM"
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/generators.external-secrets.io/githubaccesstoken_v1alpha1.json
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: GithubAccessToken
+metadata:
+  name: github-mcp-token
+  labels:
+    app.kubernetes.io/name: mcp-github
+    app.kubernetes.io/managed-by: flux
+spec:
+  appID: "3447544"
+  installID: "125677956"
+  auth:
+    privateKey:
+      secretRef:
+        name: github-app-pem
+        key: private_key_pem
+---
+# Installation tokens expire after 1h, so refresh before then. The gateway
+# injects this token on each request, so the server needs no restart on refresh.
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: github-mcp-secret
+  labels:
+    app.kubernetes.io/name: mcp-github
+    app.kubernetes.io/managed-by: flux
+spec:
+  refreshInterval: 55m
+
+  target:
+    name: github-mcp-secret
+    creationPolicy: Owner
+
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: GithubAccessToken
+          name: github-mcp-token
