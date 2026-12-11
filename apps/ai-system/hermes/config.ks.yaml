@@ -18,6 +18,6 @@ spec:
     namespace: flux-system
 
   dependsOn:
-    - name: litellm-config
+    - name: agentgateway-config
     - name: bitwarden-sdk-server-config
       namespace: security-system

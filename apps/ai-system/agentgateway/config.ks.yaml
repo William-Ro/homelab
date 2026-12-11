@@ -1,0 +1,24 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: agentgateway-config
+  namespace: ai-system
+spec:
+  interval: 10m
+  prune: true
+  wait: true
+  targetNamespace: ai-system
+
+  path: ./apps/ai-system/agentgateway/config
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+
+  dependsOn:
+    - name: agentgateway-operator
+    - name: agentgateway-mcps
+    - name: bitwarden-sdk-server-config
+      namespace: security-system

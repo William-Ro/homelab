@@ -1,64 +1,92 @@
 ---
-# yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/litellm.home-operations.com/litellmmcpserver_v1alpha1.json
-apiVersion: litellm.home-operations.com/v1alpha1
-kind: LiteLLMMCPServer
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/source.toolkit.fluxcd.io/ocirepository_v1.json
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
 metadata:
-  name: grafana-mcp
+  name: mcp-grafana
+spec:
+  interval: 15m
+  url: oci://ghcr.io/bjw-s-labs/helm/app-template
+  ref:
+    tag: 5.3.0
+
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: mcp-grafana
   labels:
-    app.kubernetes.io/name: grafana-mcp
+    app.kubernetes.io/name: mcp-grafana
     app.kubernetes.io/part-of: grafana
     app.kubernetes.io/managed-by: flux
 spec:
-  proxyRef: litellm
-  proxyNamespace: ai-system
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: mcp-grafana
 
-  alias: grafana
-  transport: sse
+  values:
+    global:
+      createDefaultServiceAccount: false
 
-  workload:
-    image: grafana/mcp-grafana:2.5.0
-    args:
-      - --allowed-hosts=localhost:8000,127.0.0.1:8000,grafana-mcp.observability-system.svc.cluster.local:8000,grafana-mcp.observability-system:8000,grafana-mcp:8000
-    port: 8000
-    path: /sse
-    env:
-      - name: GRAFANA_URL
-        value: http://grafana-service:3000
-      - name: GRAFANA_ORG_ID
-        value: "1"
-      - name: GRAFANA_SERVICE_ACCOUNT_TOKEN
-        valueFrom:
-          secretKeyRef:
-            name: grafana-mcp-token
-            key: token
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
 
-    resources:
-      requests:
-        cpu: 50m
-        memory: 64Mi
-      limits:
-        memory: 256Mi
+    controllers:
+      mcp-grafana:
+        replicas: 1
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          app:
+            image:
+              repository: docker.io/grafana/mcp-grafana
+              tag: 2.5.0
+            args:
+              - --allowed-hosts=localhost:8000,127.0.0.1:8000,mcp-grafana.observability-system.svc.cluster.local:8000,mcp-grafana.observability-system:8000,mcp-grafana:8000
+            env:
+              GRAFANA_URL: http://grafana-service:3000
+              GRAFANA_ORG_ID: "1"
+              GRAFANA_SERVICE_ACCOUNT_TOKEN:
+                valueFrom:
+                  secretKeyRef:
+                    name: grafana-mcp-token
+                    key: token
+            resources:
+              requests:
+                cpu: 50m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
 
-    securityContext:
-      allowPrivilegeEscalation: false
-      readOnlyRootFilesystem: true
-      capabilities:
-        drop: ["ALL"]
+    service:
+      app:
+        controller: mcp-grafana
+        ports:
+          http:
+            port: 8000
 
-    podSecurityContext:
-      runAsNonRoot: true
-      runAsUser: 1000
-      runAsGroup: 1000
-      seccompProfile:
-        type: RuntimeDefault
-
-    volumes:
-      - name: tmp
-        emptyDir: {}
-    volumeMounts:
-      - name: tmp
-        mountPath: /tmp
-
+    persistence:
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanaserviceaccount_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -66,7 +94,7 @@ kind: GrafanaServiceAccount
 metadata:
   name: mcp
   labels:
-    app.kubernetes.io/name: grafana-mcp
+    app.kubernetes.io/name: mcp-grafana
     app.kubernetes.io/managed-by: flux
 spec:
   instanceName: grafana
