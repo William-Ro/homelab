@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: hermes
       KOPIUR_PVC: hermes
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   # Hermes files are owned by UID 10000 (some 0600), so the mover runs as 10000. The NAS repository
   # needs UID 568, so Hermes goes to the S3 repositories only (R2 and Pi Garage).

@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: radarr
       KOPIUR_PVC: radarr
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config

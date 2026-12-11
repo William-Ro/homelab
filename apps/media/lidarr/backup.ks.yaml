@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: lidarr
       KOPIUR_PVC: lidarr
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
     - name: kopiur-config
