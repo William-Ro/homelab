@@ -84,6 +84,7 @@ spec:
       config:
         type: persistentVolumeClaim
         accessMode: ReadWriteOnce
+        storageClass: miroir-local
         size: 10Gi
         globalMounts:
           - path: /config
@@ -100,6 +101,7 @@ spec:
       cache:
         type: persistentVolumeClaim
         accessMode: ReadWriteOnce
+        storageClass: miroir-local
         size: 50Gi
         globalMounts:
           - path: /cache
