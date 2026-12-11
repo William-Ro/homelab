@@ -30,7 +30,7 @@ spec:
       resources:
         requests:
           cpu: 20m
-          memory: 640Mi
+          memory: 384Mi
         limits:
           memory: 1100Mi
       mounts:
