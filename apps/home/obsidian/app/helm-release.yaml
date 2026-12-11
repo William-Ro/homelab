@@ -37,6 +37,31 @@ spec:
         strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
+        initContainers:
+          chown:
+            image:
+              repository: docker.io/library/busybox
+              tag: 1.38.0
+            command:
+              - sh
+              - -c
+              - find /opt/couchdb/data -xdev ! -user 5984 ! -path '*/lost+found*' -exec chown 5984:5984 {} +
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                cpu: 10m
+                memory: 32Mi
+            securityContext:
+              runAsUser: 0
+              runAsGroup: 0
+              runAsNonRoot: false
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+                add: ["CHOWN"]
         containers:
           app:
             image:

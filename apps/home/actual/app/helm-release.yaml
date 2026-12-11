@@ -34,6 +34,31 @@ spec:
         type: deployment
         replicas: 1
         strategy: Recreate
+        initContainers:
+          chown:
+            image:
+              repository: docker.io/library/busybox
+              tag: 1.38.0
+            command:
+              - sh
+              - -c
+              - find /data -xdev ! -user 1001 ! -path '/data/lost+found*' -exec chown 1001:1001 {} +
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                cpu: 10m
+                memory: 32Mi
+            securityContext:
+              runAsUser: 0
+              runAsGroup: 0
+              runAsNonRoot: false
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+                add: ["CHOWN"]
         containers:
           app:
             image:
