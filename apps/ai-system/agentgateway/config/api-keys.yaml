@@ -1,0 +1,49 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: agentgateway-api-keys
+  labels:
+    app.kubernetes.io/name: agentgateway
+    app.kubernetes.io/managed-by: flux
+spec:
+  refreshInterval: 1h
+
+  secretStoreRef:
+    name: bitwarden
+    kind: ClusterSecretStore
+
+  target:
+    name: agentgateway-api-keys
+    creationPolicy: Owner
+
+  # One entry per client. Create both Bitwarden items first; hermes reads the
+  # same item as its own AGENTGATEWAY_API_KEY (apps/ai-system/hermes/config).
+  data:
+    - secretKey: hermes
+      remoteRef:
+        key: "Agentgateway Hermes API Key"
+    - secretKey: dev
+      remoteRef:
+        key: "Agentgateway Dev API Key"
+---
+# yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/agentgateway.dev/agentgatewaypolicy_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: api-key-auth
+  labels:
+    app.kubernetes.io/name: agentgateway
+    app.kubernetes.io/managed-by: flux
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: agentgateway
+
+  traffic:
+    apiKeyAuthentication:
+      mode: Strict
+      secretRef:
+        name: agentgateway-api-keys

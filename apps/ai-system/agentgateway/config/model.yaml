@@ -1,0 +1,49 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: openrouter-token
+  labels:
+    app.kubernetes.io/name: agentgateway
+    app.kubernetes.io/managed-by: flux
+spec:
+  refreshInterval: 1h
+
+  secretStoreRef:
+    name: bitwarden
+    kind: ClusterSecretStore
+
+  target:
+    name: openrouter-token
+    creationPolicy: Owner
+
+  data:
+    - secretKey: OPENROUTER_API_KEY
+      remoteRef:
+        key: "LiteLLM OpenRouter API Key"
+---
+# yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/agentgateway.dev/agentgatewaymodel_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayModel
+metadata:
+  name: deepseek-v4-1-flash
+  labels:
+    app.kubernetes.io/name: agentgateway
+    app.kubernetes.io/managed-by: flux
+spec:
+  provider: Openrouter
+  match:
+    model: deepseek/deepseek-v4.1-flash
+
+  policies:
+    auth:
+      secretRef:
+        name: openrouter-token
+        key: OPENROUTER_API_KEY
+
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: agentgateway
+      sectionName: llm
