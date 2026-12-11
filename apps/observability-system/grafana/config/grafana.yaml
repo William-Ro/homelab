@@ -30,8 +30,6 @@ spec:
       news_feed_enabled: "false"
     plugins:
       plugin_admin_enabled: "false"
-      # Grafana 13.2 auto-updates the bundled core datasources at startup; with a
-      # read-only root the update fails after unregistering them (plugin.notRegistered).
       preinstall_auto_update: "false"
     server:
       enable_gzip: "true"

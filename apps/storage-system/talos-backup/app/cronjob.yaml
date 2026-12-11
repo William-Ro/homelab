@@ -38,7 +38,6 @@ spec:
                   value: etcd-backup
                 - name: CLUSTER_NAME
                   value: homelab
-                # Public half only; the private key lives in Bitwarden (Talos Backup Age Private Key).
                 - name: AGE_RECIPIENT_PUBLIC_KEY
                   value: age1tulgh8cpw4hmj2avpgr20path0ljky8e5mdmmydukljck7lusc4sdu96da
                 - name: ENABLE_COMPRESSION

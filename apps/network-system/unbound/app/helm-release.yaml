@@ -59,8 +59,6 @@ spec:
               allowPrivilegeEscalation: false
               capabilities:
                 drop: ["ALL"]
-                # NET_BIND_SERVICE: bind to port 53
-                # SETUID/SETGID: unbound drops from root to the "unbound" user internally after binding
                 add: ["NET_BIND_SERVICE", "SETUID", "SETGID"]
 
     service:

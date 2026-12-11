@@ -5,7 +5,6 @@ kind: ObjectStore
 metadata:
   name: ${APP}-r2
 spec:
-  # Each cluster writes under s3://homelab-cnpg/<cluster-name>/
   retentionPolicy: ${CNPG_BACKUP_RETENTION:-14d}
   configuration:
     destinationPath: s3://homelab-cnpg/
@@ -23,8 +22,6 @@ spec:
       compression: gzip
   instanceSidecarConfiguration:
     env:
-      # R2 uses a single "auto" region and rejects the newer default
-      # boto3 checksum headers
       - name: AWS_DEFAULT_REGION
         value: auto
       - name: AWS_REQUEST_CHECKSUM_CALCULATION

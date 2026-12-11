@@ -37,9 +37,6 @@ spec:
           reloader.stakater.com/auto: "true"
         containers:
           app:
-            # LiveSync-native MCP server: reads/writes the Obsidian vault directly from
-            # CouchDB (parent + chunk documents) via livesync-commonlib. No Obsidian app
-            # required. The vault is the CouchDB deployment in apps/home/obsidian.
             image:
               repository: ghcr.io/es617/obsidian-sync-mcp
               tag: v0.15.0
@@ -59,7 +56,6 @@ spec:
                   secretKeyRef:
                     name: obsidian-mcp-secret
                     key: password
-              # LiveSync E2E encryption passphrase (the vault's note chunks are encrypted).
               COUCHDB_PASSPHRASE:
                 valueFrom:
                   secretKeyRef:
@@ -84,7 +80,6 @@ spec:
           http:
             port: 8787
 
-    # /data holds the rebuildable vault index cache; /tmp is needed by Node at runtime.
     persistence:
       data:
         type: emptyDir
