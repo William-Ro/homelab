@@ -6,7 +6,7 @@ metadata:
   name: ${APP}
 spec:
   copyMethod: Snapshot
-  volumeSnapshotClassName: ${KOPIUR_SNAPSHOTCLASS:=truenas-iscsi}
+  volumeSnapshotClassName: ${KOPIUR_SNAPSHOTCLASS:=miroir-snap}
   compression:
     compressor: zstd-fastest
   credentialProjection:

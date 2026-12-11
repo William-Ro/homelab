@@ -37,5 +37,5 @@ spec:
       namespace: database-system
     - name: barman-cloud-plugin
       namespace: database-system
-    - name: democratic-csi
+    - name: miroir-config
       namespace: storage-system
