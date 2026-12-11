@@ -54,7 +54,7 @@ spec:
               repository: docker.io/grafana/mcp-grafana
               tag: 2.5.0
             args:
-              - --allowed-hosts=localhost:8000,127.0.0.1:8000,mcp-grafana.observability-system.svc.cluster.local:8000,mcp-grafana.observability-system:8000,mcp-grafana:8000
+              - --allowed-hosts=localhost:8000,127.0.0.1:8000,mcp-grafana.observability-system.svc.cluster.local:8000,mcp-grafana.observability-system:8000,mcp-grafana:8000,mcp-grafana.observability-system.svc.cluster.local
             env:
               GRAFANA_URL: http://grafana-service:3000
               GRAFANA_ORG_ID: "1"
