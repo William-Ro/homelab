@@ -35,10 +35,20 @@ spec:
 
   # Matches the owner (apps, 568) of the NFS dataset backups/kopia
   moverDefaults:
-    # emptyDir cache: avoids one extra iSCSI volume per app
+    # Ephemeral PVC cache; a restore of tens of GB needs a larger per-Restore mover.cache.capacity
     cache:
       mode: Ephemeral
       capacity: 2Gi
+      storageClassName: miroir-local
+    # node-01 has no usable miroir pool at replicas 1
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: kubernetes.io/hostname
+                  operator: NotIn
+                  values: [node-01]
     securityContext:
       runAsUser: 568
       runAsGroup: 568
