@@ -10,7 +10,7 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
-  storageClassName: truenas-iscsi
+  storageClassName: miroir-local
   resources:
     requests:
       storage: 500Gi
