@@ -5,4 +5,5 @@ kind: Kustomization
 
 resources:
   - ./external-secret.yaml
+  - ./garagenas-dnsendpoint.yaml
   - ./garagepi-dnsendpoint.yaml
