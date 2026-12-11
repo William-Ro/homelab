@@ -35,20 +35,11 @@ spec:
 
   # Matches the owner (apps, 568) of the NFS dataset backups/kopia
   moverDefaults:
-    # Ephemeral PVC cache; a restore of tens of GB needs a larger per-Restore mover.cache.capacity
+    # emptyDir cache: a cache PVC on a replicas-1 miroir volume can land on a different node than the staged source PVC and the mover is unschedulable.
+    # A restore of tens of GB needs a per-Restore mover.cache.capacity.
     cache:
-      mode: Ephemeral
-      capacity: 2Gi
-      storageClassName: miroir-local
-    # node-01 has no usable miroir pool at replicas 1
-    affinity:
-      nodeAffinity:
-        requiredDuringSchedulingIgnoredDuringExecution:
-          nodeSelectorTerms:
-            - matchExpressions:
-                - key: kubernetes.io/hostname
-                  operator: NotIn
-                  values: [node-01]
+      contentCacheSizeMb: 512
+      metadataCacheSizeMb: 1024
     securityContext:
       runAsUser: 568
       runAsGroup: 568
