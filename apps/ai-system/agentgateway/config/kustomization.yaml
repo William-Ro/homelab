@@ -4,9 +4,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ./github-mcp.yaml
-  - ./kubesearch-mcp.yaml
-  - ./tavily-mcp.yaml
-  - ./exa-mcp.yaml
-  - ./obsidian-mcp.yaml
-  - ./truenas-mcp.yaml
+  - ./gateway.yaml
+  - ./api-keys.yaml
+  - ./route.yaml
+  - ./model.yaml
+  - ./mcp-backend.yaml
+  - ./mcp-secrets.yaml

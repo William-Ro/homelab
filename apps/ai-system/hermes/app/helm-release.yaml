@@ -108,11 +108,11 @@ spec:
                   secretKeyRef:
                     name: hermes-secret
                     key: HERMES_DASHBOARD_BASIC_AUTH_SECRET
-              LITELLM_API_KEY:
+              AGENTGATEWAY_API_KEY:
                 valueFrom:
                   secretKeyRef:
-                    name: hermes-litellm-key
-                    key: key
+                    name: hermes-secret
+                    key: AGENTGATEWAY_API_KEY
             probes:
               liveness:
                 enabled: true

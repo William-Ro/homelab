@@ -1,0 +1,95 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/agentgateway.dev/agentgatewaybackend_v1alpha1.json
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayBackend
+metadata:
+  name: mcp
+  labels:
+    app.kubernetes.io/name: agentgateway
+    app.kubernetes.io/managed-by: flux
+spec:
+  mcp:
+    # Session state is not kept in the proxy, so a restart does not strand clients with a dead session ID.
+    sessionRouting: Stateless
+    prefixMode: Always
+    failureMode: FailOpen
+    targets:
+      - name: flux
+        static:
+          host: flux-mcp.flux-system.svc.cluster.local
+          port: 9090
+          path: /mcp
+          protocol: StreamableHTTP
+
+      - name: grafana
+        static:
+          host: mcp-grafana.observability-system.svc.cluster.local
+          port: 8000
+          path: /sse
+          protocol: SSE
+
+      - name: github
+        static:
+          host: mcp-github.ai-system.svc.cluster.local
+          port: 8082
+          path: /mcp
+          protocol: StreamableHTTP
+          policies:
+            auth:
+              secretRef:
+                name: github-mcp-secret
+                key: token
+
+      - name: kubesearch
+        static:
+          host: mcp-kubesearch.ai-system.svc.cluster.local
+          port: 3000
+          path: /mcp
+          protocol: StreamableHTTP
+
+      - name: obsidian
+        static:
+          host: mcp-obsidian.ai-system.svc.cluster.local
+          port: 8787
+          path: /mcp
+          protocol: StreamableHTTP
+
+      # The server forwards this bearer token to TrueNAS as the API key, so the
+      # key's own TrueNAS privileges are the authorization boundary.
+      - name: truenas
+        static:
+          host: mcp-truenas.ai-system.svc.cluster.local
+          port: 8080
+          path: /mcp
+          protocol: StreamableHTTP
+          policies:
+            auth:
+              secretRef:
+                name: truenas-mcp-secret
+                key: token
+
+      - name: exa
+        static:
+          host: mcp.exa.ai
+          port: 443
+          path: /mcp
+          protocol: StreamableHTTP
+          policies:
+            tls: {}
+            auth:
+              secretRef:
+                name: exa-mcp-secret
+                key: api_key
+
+      - name: tavily
+        static:
+          host: mcp.tavily.com
+          port: 443
+          path: /mcp/
+          protocol: StreamableHTTP
+          policies:
+            tls: {}
+            auth:
+              secretRef:
+                name: tavily-mcp-secret
+                key: api_key

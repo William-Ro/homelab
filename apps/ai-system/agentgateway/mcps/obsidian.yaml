@@ -1,0 +1,130 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: mcp-obsidian
+  labels:
+    app.kubernetes.io/name: mcp-obsidian
+    app.kubernetes.io/part-of: agentgateway
+    app.kubernetes.io/managed-by: flux
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: mcp-servers
+
+  values:
+    global:
+      createDefaultServiceAccount: false
+
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+
+    controllers:
+      mcp-obsidian:
+        replicas: 1
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          app:
+            # LiveSync-native MCP server: reads/writes the Obsidian vault directly from
+            # CouchDB (parent + chunk documents) via livesync-commonlib. No Obsidian app
+            # required. The vault is the CouchDB deployment in apps/home/obsidian.
+            image:
+              repository: ghcr.io/es617/obsidian-sync-mcp
+              tag: v0.15.0
+            env:
+              COUCHDB_URL: http://obsidian.home.svc.cluster.local:5984
+              COUCHDB_DATABASE: obsidiannotes
+              VAULT_NAME: Obsidian
+              DATA_DIR: /data
+              MCP_ALLOWED_HOSTS: mcp-obsidian.ai-system.svc.cluster.local
+              COUCHDB_USER:
+                valueFrom:
+                  secretKeyRef:
+                    name: obsidian-mcp-secret
+                    key: username
+              COUCHDB_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: obsidian-mcp-secret
+                    key: password
+              # LiveSync E2E encryption passphrase (the vault's note chunks are encrypted).
+              COUCHDB_PASSPHRASE:
+                valueFrom:
+                  secretKeyRef:
+                    name: obsidian-mcp-secret
+                    key: passphrase
+            resources:
+              requests:
+                cpu: 10m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+
+    service:
+      app:
+        controller: mcp-obsidian
+        ports:
+          http:
+            port: 8787
+
+    # /data holds the rebuildable vault index cache; /tmp is needed by Node at runtime.
+    persistence:
+      data:
+        type: emptyDir
+        globalMounts:
+          - path: /data
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: obsidian-mcp-secret
+  labels:
+    app.kubernetes.io/name: mcp-obsidian
+    app.kubernetes.io/managed-by: flux
+spec:
+  refreshInterval: 1h
+
+  secretStoreRef:
+    name: bitwarden
+    kind: ClusterSecretStore
+
+  target:
+    name: obsidian-mcp-secret
+    creationPolicy: Owner
+
+  # CouchDB credentials reuse the same Bitwarden items as the Obsidian CouchDB
+  # deployment (apps/home/obsidian). The passphrase is the vault's LiveSync E2EE
+  # passphrase. The MCP server can read and write the vault, so a dedicated,
+  # non-admin CouchDB user would be the least-privilege follow-up.
+  data:
+    - secretKey: username
+      remoteRef:
+        key: Obsidian CouchDB Admin Username
+    - secretKey: password
+      remoteRef:
+        key: Obsidian CouchDB Admin Password
+    - secretKey: passphrase
+      remoteRef:
+        key: Obsidian LiveSync E2EE Passphrase
