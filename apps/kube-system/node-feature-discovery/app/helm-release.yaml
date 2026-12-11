@@ -24,7 +24,6 @@ spec:
     worker:
       config:
         core:
-          # only PCI devices - this cluster only needs GPU vendor/class detection
           sources: ["pci"]
         sources:
           pci:

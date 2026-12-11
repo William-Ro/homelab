@@ -1,8 +1,6 @@
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadatasource_v1beta1.json
 
-# The upstream Flux "Cluster Stats" dashboard hardcodes datasource uid
-# "prometheus" in many panels, which the operator's datasource mapping skips.
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDatasource
 metadata:

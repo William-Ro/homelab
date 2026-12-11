@@ -8,8 +8,6 @@ metadata:
 spec:
   interval: 10m
   prune: true
-  # The repository is not health-checked on purpose: per-app backup
-  # Kustomizations depend on this one, and a NAS outage must not block them.
   wait: false
   targetNamespace: storage-system
 

@@ -40,9 +40,7 @@ spec:
               tag: 0.6.0@sha256:32e2c3c029fe724411b27705a005b2de3d5184de1aff92f965912194c629fde8
             env:
               TRUENAS_MCP_TARGET: truenas.reli.cc:443
-              # Plain HTTP only on the in-cluster hop between the gateway and this server.
               TRUENAS_MCP_ALLOW_PLAINTEXT: "true"
-              # Write tools are exposed; the API key's TrueNAS role still bounds them.
               TRUENAS_MCP_ENABLE_WRITES: "true"
             resources:
               requests:
