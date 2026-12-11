@@ -1,5 +1,4 @@
 ---
-# k3s enforced no PodSecurity; Talos defaults to baseline, which blocks CSI and NET_RAW workloads
 apiVersion: v1alpha1
 kind: KubeAdmissionControlConfig
 name: PodSecurity

@@ -23,8 +23,6 @@ spec:
       KOPIUR_PVC: immich-library
       KOPIUR_SNAPSHOTCLASS: miroir-snap
 
-  # immich-library is too big for the R2 free tier: NAS Garage and Pi only.
-  # Its 27 GB is also too big for a monthly scratch restore, so only the quick tier runs.
   patches:
     - target:
         kind: SnapshotPolicy

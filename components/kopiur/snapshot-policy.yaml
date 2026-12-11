@@ -6,7 +6,6 @@ metadata:
   name: ${APP}
 spec:
   copyMethod: Snapshot
-  # Staged backup copies are short-lived, so keep them unreplicated even for replicated app volumes
   staging:
     storageClassName: miroir-local
   volumeSnapshotClassName: ${KOPIUR_SNAPSHOTCLASS:=miroir-snap}
@@ -14,7 +13,6 @@ spec:
     compressor: zstd-fastest
   credentialProjection:
     enabled: true
-  # One independent snapshot per repository (NAS Garage, R2 and Pi)
   repositories:
     - kind: ClusterRepository
       name: nas-garage
@@ -29,11 +27,9 @@ spec:
   sources:
     - pvc:
         name: ${KOPIUR_PVC}
-      # Stable snapshot path, independent of where the app mounts the PVC
       sourcePathOverride: /data
   upload:
     maxParallelFileReads: 2
-  # quick: weekly blob-level check of every repository; deep: monthly scratch restore of the latest snapshot
   verification:
     quick:
       schedule:
