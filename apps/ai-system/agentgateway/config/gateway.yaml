@@ -8,7 +8,6 @@ metadata:
     app.kubernetes.io/name: agentgateway
     app.kubernetes.io/managed-by: flux
 spec:
-  # requests == limits => Guaranteed QoS (vault concepts/workload-capacity-qos-and-placement).
   resources:
     requests:
       cpu: 100m
@@ -17,7 +16,6 @@ spec:
       cpu: 100m
       memory: 256Mi
 
-  # Exposed through envoy-internal HTTPRoutes, so the proxy Service stays in-cluster.
   service:
     spec:
       type: ClusterIP

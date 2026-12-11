@@ -27,7 +27,6 @@ spec:
   credentialProjection:
     allowed: true
 
-  # Snapshot identity is <policy>@<namespace>, same as the other repositories
   identityDefaults:
     hostnameExpr: namespace
     usernameExpr: policyName

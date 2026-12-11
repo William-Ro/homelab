@@ -5,8 +5,6 @@ kind: ScheduledBackup
 metadata:
   name: ${APP}-postgres
 spec:
-  # Six fields with seconds, UTC: 10:00 UTC is 04:00 Costa Rica, after the
-  # kopiur snapshots (03:00 start, immich finishes about 04:00)
   schedule: "0 0 10 * * *"
   immediate: true
   backupOwnerReference: self

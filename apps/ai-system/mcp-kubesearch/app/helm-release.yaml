@@ -58,9 +58,6 @@ spec:
             port: 3000
 
     persistence:
-      # The server caches the kubesearch.dev SQLite databases (~44 MB, refreshed
-      # daily) and ephemeral git clones under /data; a read-only root needs a
-      # writable volume there or every tool call fails with EROFS.
       data:
         type: emptyDir
         sizeLimit: 2Gi

@@ -36,7 +36,6 @@ spec:
       persistence:
         library:
           existingClaim: immich-library
-      # Disable machine learning via immich's own config
       configuration:
         machineLearning:
           enabled: false

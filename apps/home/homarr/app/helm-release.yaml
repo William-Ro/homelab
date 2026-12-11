@@ -37,7 +37,6 @@ spec:
               repository: ghcr.io/homarr-labs/homarr
               tag: v2.16.0
             env:
-              # the image starts as root and drops to PUID/PGID, so it can't use runAsNonRoot
               PUID: "568"
               PGID: "568"
               SECRET_ENCRYPTION_KEY:
@@ -63,7 +62,6 @@ spec:
                 memory: 1Gi
             securityContext:
               allowPrivilegeEscalation: false
-              # entrypoint writes outside /appdata (nginx config) and switches user, so the root fs can't be read-only
               readOnlyRootFilesystem: false
               capabilities:
                 drop: ["ALL"]
