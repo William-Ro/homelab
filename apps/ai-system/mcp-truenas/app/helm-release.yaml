@@ -12,7 +12,7 @@ spec:
   interval: 30m
   chartRef:
     kind: OCIRepository
-    name: mcp-servers
+    name: mcp-truenas
 
   values:
     global:
@@ -62,28 +62,3 @@ spec:
         ports:
           http:
             port: 8080
----
-# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
-apiVersion: external-secrets.io/v1
-kind: ExternalSecret
-metadata:
-  name: truenas-mcp-secret
-  labels:
-    app.kubernetes.io/name: mcp-truenas
-    app.kubernetes.io/managed-by: flux
-spec:
-  refreshInterval: 1h
-
-  secretStoreRef:
-    name: bitwarden
-    kind: ClusterSecretStore
-
-  target:
-    name: truenas-mcp-secret
-    creationPolicy: Owner
-
-  # A TrueNAS API key whose role grants only the writes the MCP should be allowed to make.
-  data:
-    - secretKey: token
-      remoteRef:
-        key: TrueNAS MCP API Key

@@ -3,7 +3,7 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: agentgateway-mcps
+  name: mcp-github
   namespace: ai-system
 spec:
   interval: 10m
@@ -11,12 +11,11 @@ spec:
   wait: true
   targetNamespace: ai-system
 
-  path: ./apps/ai-system/agentgateway/mcps
+  path: ./apps/ai-system/mcp-github/app
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
 
   dependsOn:
-    - name: bitwarden-sdk-server-config
-      namespace: security-system
+    - name: mcp-github-config
