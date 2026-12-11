@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/generators.external-secrets.io/githubaccesstoken_v1alpha1.json
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: GithubAccessToken
+metadata:
+  name: github-mcp-token
+  labels:
+    app.kubernetes.io/name: mcp-github
+    app.kubernetes.io/managed-by: flux
+spec:
+  appID: "3447544"
+  installID: "125677956"
+  auth:
+    privateKey:
+      secretRef:
+        name: github-app-pem
+        key: private_key_pem

@@ -12,7 +12,7 @@ spec:
   interval: 30m
   chartRef:
     kind: OCIRepository
-    name: mcp-servers
+    name: mcp-obsidian
 
   values:
     global:
@@ -94,37 +94,3 @@ spec:
         type: emptyDir
         globalMounts:
           - path: /tmp
----
-# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
-apiVersion: external-secrets.io/v1
-kind: ExternalSecret
-metadata:
-  name: obsidian-mcp-secret
-  labels:
-    app.kubernetes.io/name: mcp-obsidian
-    app.kubernetes.io/managed-by: flux
-spec:
-  refreshInterval: 1h
-
-  secretStoreRef:
-    name: bitwarden
-    kind: ClusterSecretStore
-
-  target:
-    name: obsidian-mcp-secret
-    creationPolicy: Owner
-
-  # CouchDB credentials reuse the same Bitwarden items as the Obsidian CouchDB
-  # deployment (apps/home/obsidian). The passphrase is the vault's LiveSync E2EE
-  # passphrase. The MCP server can read and write the vault, so a dedicated,
-  # non-admin CouchDB user would be the least-privilege follow-up.
-  data:
-    - secretKey: username
-      remoteRef:
-        key: Obsidian CouchDB Admin Username
-    - secretKey: password
-      remoteRef:
-        key: Obsidian CouchDB Admin Password
-    - secretKey: passphrase
-      remoteRef:
-        key: Obsidian LiveSync E2EE Passphrase
