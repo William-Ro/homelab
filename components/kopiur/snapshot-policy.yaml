@@ -11,10 +11,8 @@ spec:
     compressor: zstd-fastest
   credentialProjection:
     enabled: true
-  # One independent snapshot per repository (NAS NFS, NAS Garage, R2 and Pi)
+  # One independent snapshot per repository (NAS Garage, R2 and Pi)
   repositories:
-    - kind: ClusterRepository
-      name: truenas-nfs
     - kind: ClusterRepository
       name: nas-garage
     - kind: ClusterRepository
