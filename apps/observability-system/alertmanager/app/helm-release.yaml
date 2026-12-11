@@ -89,7 +89,7 @@ spec:
 
     persistence:
       enabled: true
-      storageClass: truenas-iscsi
+      storageClass: miroir-local
       size: 1Gi
       accessModes:
         - ReadWriteOnce
