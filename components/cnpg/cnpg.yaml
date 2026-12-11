@@ -13,11 +13,11 @@ spec:
       owner: ${APP}
 
   storage:
-    storageClass: ${CNPG_DATA_STORAGE_CLASS:-truenas-iscsi}
+    storageClass: ${CNPG_DATA_STORAGE_CLASS:-miroir-local}
     size: ${CNPG_DATA_STORAGE_SIZE:-4Gi}
 
   walStorage:
-    storageClass: ${CNPG_WAL_STORAGE_CLASS:-truenas-iscsi}
+    storageClass: ${CNPG_WAL_STORAGE_CLASS:-miroir-local}
     size: ${CNPG_WAL_STORAGE_SIZE:-2Gi}
 
   resources:

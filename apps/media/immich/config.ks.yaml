@@ -34,7 +34,7 @@ spec:
       CNPG_MEMORY_LIMIT: 1Gi
 
   dependsOn:
-    - name: democratic-csi
+    - name: miroir-config
       namespace: storage-system
     - name: cloudnative-pg
       namespace: database-system
