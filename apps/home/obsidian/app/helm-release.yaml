@@ -34,15 +34,11 @@ spec:
     controllers:
       obsidian:
         replicas: 1
-        # Single replica on an RWO volume.
         strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
           app:
-            # Official CouchDB image, used as the sync backend for Obsidian
-            # Self-hosted LiveSync. Obsidian itself runs on the devices; only
-            # CouchDB lives here.
             image:
               repository: docker.io/library/couchdb
               tag: 3.5.3
@@ -99,8 +95,6 @@ spec:
                 memory: 1Gi
             securityContext:
               allowPrivilegeEscalation: false
-              # CouchDB writes runtime config to /opt/couchdb/etc/local.d and
-              # the Erlang cookie to /opt/couchdb, so the root fs can't be read-only.
               readOnlyRootFilesystem: false
               capabilities:
                 drop: ["ALL"]
@@ -120,7 +114,6 @@ spec:
         size: 10Gi
         globalMounts:
           - path: /opt/couchdb/data
-      # LiveSync settings; loaded by CouchDB from local.d (highest precedence).
       config:
         type: configMap
         name: obsidian-couchdb-config

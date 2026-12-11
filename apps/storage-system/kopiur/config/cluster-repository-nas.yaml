@@ -27,8 +27,6 @@ spec:
   credentialProjection:
     allowed: true
 
-  # Not off-site; r2-kopia is the off-site copy
-  # Snapshot identity is <policy>@<namespace>, same as the other repositories
   identityDefaults:
     hostnameExpr: namespace
     usernameExpr: policyName

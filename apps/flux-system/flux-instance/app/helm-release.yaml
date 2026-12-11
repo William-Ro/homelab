@@ -42,7 +42,6 @@ spec:
 
       kustomize:
         patches:
-          # Increase the number of workers
           - patch: |
               - op: add
                 path: /spec/template/spec/containers/0/args/-
@@ -75,7 +74,6 @@ spec:
               kind: Deployment
               name: (kustomize-controller|helm-controller|source-controller|notification-controller)
 
-          # Enable in-memory kustomize builds
           - patch: |
               - op: replace
                 path: /spec/template/spec/volumes/0
@@ -87,7 +85,6 @@ spec:
               kind: Deployment
               name: kustomize-controller
 
-          # Enable Helm repositories caching
           - patch: |
               - op: add
                 path: /spec/template/spec/containers/0/args/-
@@ -102,7 +99,6 @@ spec:
               kind: Deployment
               name: source-controller
 
-          # Flux near OOM detection for Helm
           - patch: |
               - op: add
                 path: /spec/template/spec/containers/0/args/-
@@ -125,7 +121,6 @@ spec:
               kind: Deployment
               name: helm-controller
 
-          # Controller-level SOPS decryption
           - patch: |
               - op: add
                 path: /spec/template/spec/containers/0/args/-
@@ -142,7 +137,6 @@ spec:
               kind: Deployment
               name: kustomize-controller
 
-          # Use RC image for kustomize-controller with global sops-age-secret support
           - patch: |-
               - op: replace
                 path: /spec/template/spec/containers/0/image

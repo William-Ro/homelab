@@ -16,7 +16,6 @@ spec:
     namespace: flux-system
 
   values:
-    # replaces the manually-applied intel.feature.node.kubernetes.io/gpu label
     nodeFeatureRule: true
     nodeSelector:
       kubernetes.io/arch: amd64

@@ -9,7 +9,6 @@ metadata:
     app.kubernetes.io/managed-by: flux
 spec:
   mcp:
-    # Session state is not kept in the proxy, so a restart does not strand clients with a dead session ID.
     sessionRouting: Stateless
     prefixMode: Always
     failureMode: FailOpen
@@ -47,8 +46,6 @@ spec:
           path: /mcp
           protocol: StreamableHTTP
 
-      # The server forwards this bearer token to TrueNAS as the API key, so the
-      # key's own TrueNAS privileges are the authorization boundary.
       - name: truenas
         static:
           host: mcp-truenas.ai-system.svc.cluster.local

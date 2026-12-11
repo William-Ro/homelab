@@ -41,7 +41,6 @@ spec:
           - address: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt
             comment: hagezi
 
-    # A fresh Pi-hole ships the default StevenBlack adlist; without adoption the policy import fails and the pod restarts
     policy:
       adoptExisting: true
 

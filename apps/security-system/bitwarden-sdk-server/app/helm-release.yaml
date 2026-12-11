@@ -45,7 +45,6 @@ spec:
                 - key: "ca.crt"
                   path: "ca.pem"
 
-    # Fix the DNS ndots issue described in the README troubleshooting section
     podDnsConfig:
       options:
         - name: ndots
