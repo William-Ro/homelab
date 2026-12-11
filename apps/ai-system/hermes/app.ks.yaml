@@ -19,5 +19,5 @@ spec:
 
   dependsOn:
     - name: hermes-config
-    - name: democratic-csi
+    - name: miroir-config
       namespace: storage-system
