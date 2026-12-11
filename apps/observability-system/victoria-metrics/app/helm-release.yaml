@@ -29,7 +29,7 @@ spec:
       retentionPeriod: 14d
 
       persistentVolume:
-        storageClassName: truenas-iscsi
+        storageClassName: miroir-local
         size: 20Gi
 
       resources:

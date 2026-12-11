@@ -54,6 +54,7 @@ spec:
     persistence:
       etcPihole:
         enabled: true
+        storageClassName: miroir-local
 
     resources:
       requests:

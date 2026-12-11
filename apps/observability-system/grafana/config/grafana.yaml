@@ -88,6 +88,6 @@ spec:
       resources:
         requests:
           storage: 5Gi
-      storageClassName: truenas-iscsi
+      storageClassName: miroir-local
 
   disableDefaultSecurityContext: All
