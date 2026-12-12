@@ -68,10 +68,7 @@ spec:
 
     persistence:
       config:
-        type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        storageClass: miroir-replicated
-        size: 1Gi
+        existingClaim: beets-replicated
         globalMounts:
           - path: /config
       config-file:
