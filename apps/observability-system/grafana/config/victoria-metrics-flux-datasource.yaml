@@ -1,4 +1,3 @@
----
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadatasource_v1beta1.json
 
 apiVersion: grafana.integreatly.org/v1beta1
@@ -20,6 +19,6 @@ spec:
     name: VictoriaMetrics (flux-compat)
     access: proxy
     isDefault: false
-    url: http://vmsingle.observability-system.svc.cluster.local:8428
+    url: http://victoria-metrics.observability-system.svc.cluster.local:8428
     jsonData:
       httpMethod: POST
