@@ -15,7 +15,7 @@ data:
 
     prometheus.remote_write "victoria_metrics" {
       endpoint {
-        url = "http://vmsingle.observability-system.svc.cluster.local:8428/api/v1/write"
+        url = "http://victoria-metrics.observability-system.svc.cluster.local:8428/api/v1/write"
 
         queue_config {
           max_shards         = 4
