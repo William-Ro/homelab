@@ -32,7 +32,7 @@ spec:
       configMap: vmalert-rules
 
       datasource:
-        url: http://vmsingle.observability-system.svc.cluster.local:8428
+        url: http://victoria-metrics.observability-system.svc.cluster.local:8428
 
       notifier:
         url: http://alertmanager.observability-system.svc.cluster.local:9093
