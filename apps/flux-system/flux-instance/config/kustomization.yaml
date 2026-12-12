@@ -7,7 +7,6 @@ resources:
   - ./grafana-folder.yaml
   - ./grafana-dashboards.yaml
   - ./notifications.yaml
-  - ./external-secret.yaml
 
 configMapGenerator:
   - name: flux-cluster-dashboard

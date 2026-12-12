@@ -46,6 +46,10 @@ spec:
           - receiver: "null"
             matchers:
               - alertname=~"Watchdog|InfoInhibitor"
+          # Flux never sends a resolved signal, so Alertmanager auto-resolves these after resolve_timeout.
+          - receiver: flux
+            matchers:
+              - alertname=~"Flux.+"
       inhibit_rules:
         - source_matchers:
             - severity="critical"
@@ -54,6 +58,19 @@ spec:
           equal: [alertname, namespace]
       receivers:
         - name: "null"
+        - name: flux
+          discord_configs:
+            - webhook_url_file: /etc/alertmanager/secrets/webhookUrl
+              send_resolved: false
+              title: |-
+                FIRING — {{ .GroupLabels.alertname }}
+              message: |-
+                {{ range .Alerts -}}
+                **Severity:** {{ .Labels.severity | toUpper }}
+                {{ if .Labels.namespace }}**Namespace:** `{{ .Labels.namespace }}`{{ end }}
+                {{ if .Labels.kind }}**Object:** `{{ .Labels.kind }}/{{ .Labels.name }}`{{ end }}
+                {{ if .Annotations.message }}**Message:** {{ .Annotations.message }}{{ end }}
+                {{ end }}
         - name: default
           discord_configs:
             - webhook_url_file: /etc/alertmanager/secrets/webhookUrl
