@@ -3,12 +3,11 @@
 apiVersion: notification.toolkit.fluxcd.io/v1beta3
 kind: Provider
 metadata:
-  name: discord
+  name: alertmanager
   namespace: flux-system
 spec:
-  type: discord
-  secretRef:
-    name: flux-discord-webhook
+  type: alertmanager
+  address: http://alertmanager.observability-system.svc.cluster.local:9093/api/v2/alerts
 
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/notification.toolkit.fluxcd.io/alert_v1beta3.json
@@ -19,7 +18,7 @@ metadata:
   namespace: flux-system
 spec:
   providerRef:
-    name: discord
+    name: alertmanager
   eventSeverity: error
   eventSources:
     - kind: GitRepository
