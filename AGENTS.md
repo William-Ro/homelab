@@ -4,13 +4,18 @@ Flux CD GitOps repo: merging to `main` is a production change.
 
 ## Where knowledge lives
 
-- Obsidian vault (read `SCHEMA` first): `projects/homelab/index`, then
-  `architecture`, `flux-app-pattern`, `deploy-new-app`, `rollback`, `workflows`.
+The Obsidian vault is the source of truth for the homelab. Start every session
+by reading `SCHEMA` (rules), `ME` (owner), `index`, `brief` (the current-facts
+digest) and the last ~30 lines of `log`.
+
+- Homelab entry point: `wiki/homelab` (the hub lists every homelab page), then
+  `wiki/homelab-architecture`, `wiki/flux-app-pattern`, `wiki/deploy-new-app`,
+  `wiki/homelab-rollback`, `wiki/homelab-workflows`.
 - Rationale lives in vault topic pages' "Why / history":
-  `projects/homelab/ci-and-renovate`, `entities/renovate`,
-  `concepts/pr-required-workflow`, `concepts/workload-capacity-qos-and-placement`.
-  Check `projects/homelab/index` and the topic page before "fixing" something
-  that looks intentional.
+  `wiki/homelab-ci-and-renovate`, `wiki/renovate`,
+  `wiki/pr-required-workflow`, `wiki/workload-capacity-qos-and-placement`.
+  Check the hub and the topic page before "fixing" something that looks
+  intentional.
 
 Do not edit vault wiki pages. Hand off via vault-handoff to raw/inbox/ only.
 
@@ -42,7 +47,7 @@ stop and ask.
 - Changing Secret/SOPS handling or `.sops.yaml`.
 - Deleting a namespace or a CloudNativePG `Cluster`/`Database`.
 - Changing CI or Renovate automerge behavior; update the vault topic page
-  (`projects/homelab/ci-and-renovate`) with a dated entry and ask the owner.
+  (`wiki/homelab-ci-and-renovate`) with a dated entry and ask the owner.
 - Any change where the repo doesn't state which option is correct.
 
 ## Definition of done
