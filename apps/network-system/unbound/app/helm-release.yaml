@@ -4,7 +4,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: unbound
-  namespace: network-system
   labels:
     app.kubernetes.io/name: unbound
     app.kubernetes.io/part-of: unbound
