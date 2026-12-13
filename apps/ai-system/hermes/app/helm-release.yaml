@@ -109,6 +109,11 @@ spec:
                   secretKeyRef:
                     name: hermes-secret
                     key: AGENTGATEWAY_API_KEY
+              OPENCODE_GO_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: hermes-secret
+                    key: OPENCODE_GO_API_KEY
             probes:
               liveness:
                 enabled: true

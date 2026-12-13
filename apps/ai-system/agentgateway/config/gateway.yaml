@@ -38,15 +38,6 @@ spec:
       name: agentgateway-params
 
   listeners:
-    - name: llm
-      port: 4000
-      protocol: HTTP
-      allowedRoutes:
-        namespaces: {from: Same}
-        kinds:
-          - group: agentgateway.dev
-            kind: AgentgatewayModel
-
     - name: mcp
       port: 3000
       protocol: HTTP
