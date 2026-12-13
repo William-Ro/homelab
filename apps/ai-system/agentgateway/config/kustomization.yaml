@@ -7,6 +7,5 @@ resources:
   - ./gateway.yaml
   - ./api-keys.yaml
   - ./route.yaml
-  - ./model.yaml
   - ./mcp-backend.yaml
   - ./mcp-secrets.yaml
