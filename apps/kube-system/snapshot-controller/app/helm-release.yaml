@@ -4,7 +4,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: snapshot-controller
-  namespace: kube-system
   labels:
     app.kubernetes.io/name: snapshot-controller
     app.kubernetes.io/part-of: kube-system

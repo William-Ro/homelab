@@ -3,7 +3,7 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: talos-backup
+  name: talos-backup-config
   namespace: storage-system
 spec:
   interval: 10m
@@ -11,7 +11,7 @@ spec:
   wait: false
   targetNamespace: storage-system
 
-  path: ./apps/storage-system/talos-backup/app
+  path: ./apps/storage-system/talos-backup/config
   sourceRef:
     kind: GitRepository
     name: flux-system

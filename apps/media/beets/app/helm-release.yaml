@@ -3,7 +3,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: beets
-  namespace: media
   labels:
     app.kubernetes.io/name: beets
     app.kubernetes.io/part-of: media-stack
