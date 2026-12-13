@@ -7,9 +7,9 @@ metadata:
   namespace: flux-system
 spec:
   interval: 15m
-  url: oci://ghcr.io/bjw-s-labs/helm/app-template
+  url: oci://ghcr.io/recyclarr/charts/recyclarr
   ref:
-    tag: 5.4.0
+    tag: 9.0.0
   layerSelector:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy

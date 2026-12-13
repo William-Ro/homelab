@@ -20,7 +20,7 @@ spec:
   postBuild:
     substitute:
       APP: recyclarr
-      KOPIUR_PVC: recyclarr
+      KOPIUR_PVC: recyclarr-state
       KOPIUR_SNAPSHOTCLASS: miroir-snap
 
   dependsOn:
