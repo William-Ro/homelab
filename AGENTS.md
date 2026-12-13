@@ -5,8 +5,8 @@ Flux CD GitOps repo: merging to `main` is a production change.
 ## Where knowledge lives
 
 The Obsidian vault is the source of truth for the homelab. Start every session
-by reading `SCHEMA` (rules), `ME` (owner), `index`, `brief` (the current-facts
-digest) and the last ~30 lines of `log`.
+by reading `SCHEMA` (rules), `ME` (owner), `index` and `brief` (the current-facts
+digest); the vault's own design and conventions are in `vault-design`.
 
 - Homelab entry point: `wiki/homelab` (the hub lists every homelab page), then
   `wiki/homelab-architecture`, `wiki/flux-app-pattern`, `wiki/deploy-new-app`,
