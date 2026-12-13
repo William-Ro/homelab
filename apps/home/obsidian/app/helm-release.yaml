@@ -4,7 +4,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: obsidian
-  namespace: home
   labels:
     app.kubernetes.io/name: obsidian
     app.kubernetes.io/part-of: obsidian

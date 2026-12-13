@@ -5,9 +5,3 @@ kind: Kustomization
 resources:
   - oci-repository.yaml
   - helm-release.yaml
-configMapGenerator:
-  - name: beets-configmap
-    files:
-      - config.yaml=./config.yaml
-generatorOptions:
-  disableNameSuffixHash: true
