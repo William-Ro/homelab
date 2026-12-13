@@ -20,3 +20,9 @@ data:
         url: http://agentgateway.ai-system.svc.cluster.local:3000/mcp
         headers:
           Authorization: "Bearer ${AGENTGATEWAY_API_KEY}"
+
+    webapp:
+      enabled: true
+      host: 0.0.0.0
+      port: 9119
+      public_url: https://hermes.internal.reli.cc
