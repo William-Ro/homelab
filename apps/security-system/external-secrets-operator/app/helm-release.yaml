@@ -5,6 +5,10 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: external-secrets
+  labels:
+    app.kubernetes.io/name: external-secrets
+    app.kubernetes.io/part-of: external-secrets
+    app.kubernetes.io/managed-by: flux
 spec:
   interval: 10m
   chartRef:
