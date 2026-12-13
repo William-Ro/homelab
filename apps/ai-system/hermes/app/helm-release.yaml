@@ -4,7 +4,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: hermes
-  namespace: ai-system
   labels:
     app.kubernetes.io/name: hermes
     app.kubernetes.io/part-of: hermes

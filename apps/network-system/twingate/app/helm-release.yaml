@@ -4,7 +4,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: twingate
-  namespace: network-system
   labels:
     app.kubernetes.io/name: twingate
     app.kubernetes.io/part-of: twingate
