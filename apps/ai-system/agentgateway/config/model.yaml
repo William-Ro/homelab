@@ -3,7 +3,7 @@
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
-  name: openrouter-token
+  name: opencode-go-token
   labels:
     app.kubernetes.io/name: agentgateway
     app.kubernetes.io/managed-by: flux
@@ -15,32 +15,33 @@ spec:
     kind: ClusterSecretStore
 
   target:
-    name: openrouter-token
+    name: opencode-go-token
     creationPolicy: Owner
 
   data:
-    - secretKey: OPENROUTER_API_KEY
+    - secretKey: OPENCODE_GO_API_KEY
       remoteRef:
-        key: "LiteLLM OpenRouter API Key"
+        key: "OpenCode Go API Key"
 ---
 # yaml-language-server: $schema=https://k8s-schemas.mirceanton.com/agentgateway.dev/agentgatewaymodel_v1alpha1.json
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayModel
 metadata:
-  name: deepseek-v4-1-flash
+  name: opencode-go-deepseek-v4-1-flash
   labels:
     app.kubernetes.io/name: agentgateway
     app.kubernetes.io/managed-by: flux
 spec:
-  provider: Openrouter
+  provider: OpenAI
+  baseURL: https://opencode.ai/inference/go/openai/v1
   match:
-    model: deepseek/deepseek-v4.1-flash
+    model: deepseek-v4.1-flash
 
   policies:
     auth:
       secretRef:
-        name: openrouter-token
-        key: OPENROUTER_API_KEY
+        name: opencode-go-token
+        key: OPENCODE_GO_API_KEY
 
   parentRefs:
     - group: gateway.networking.k8s.io
