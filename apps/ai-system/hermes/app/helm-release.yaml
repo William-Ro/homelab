@@ -88,10 +88,6 @@ spec:
               HOME: /opt/data
               HERMES_HOME: /opt/data
               S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
-              HERMES_DASHBOARD: "1"
-              HERMES_DASHBOARD_HOST: 0.0.0.0
-              HERMES_DASHBOARD_PORT: &port 9119
-              HERMES_DASHBOARD_PUBLIC_URL: https://hermes.internal.reli.cc
               HERMES_DASHBOARD_BASIC_AUTH_USERNAME: admin
               HERMES_DASHBOARD_BASIC_AUTH_PASSWORD:
                 valueFrom:
@@ -119,7 +115,7 @@ spec:
                 custom: true
                 spec:
                   tcpSocket:
-                    port: *port
+                    port: &port 9119
               readiness:
                 enabled: true
                 custom: true
