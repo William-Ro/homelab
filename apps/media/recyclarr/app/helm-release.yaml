@@ -15,84 +15,46 @@ spec:
     name: recyclarr
 
   values:
-    global:
-      createDefaultServiceAccount: false
+    apiKey:
+      existingSecret: recyclarr-secret
+      existingSecretKey: RECYCLARR_API_KEY
 
-    defaultPodOptions:
-      automountServiceAccountToken: false
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 568
-        runAsGroup: 568
-        fsGroup: 568
-        fsGroupChangePolicy: OnRootMismatch
+    envFrom:
+      - secretRef:
+          name: recyclarr-secret
 
-    controllers:
-      recyclarr:
-        type: deployment
-        replicas: 1
-        strategy: Recreate
-        containers:
-          app:
-            image:
-              repository: ghcr.io/recyclarr/recyclarr
-              tag: 9.0.0
-            envFrom:
-              - secretRef:
-                  name: recyclarr-secret
-            probes:
-              startup:
-                enabled: true
-                custom: true
-                spec:
-                  httpGet:
-                    path: /livez
-                    port: 7983
-                  periodSeconds: 10
-                  failureThreshold: 30
-              liveness:
-                enabled: true
-                custom: true
-                spec:
-                  httpGet:
-                    path: /livez
-                    port: 7983
-                  periodSeconds: 30
-              readiness:
-                enabled: true
-                custom: true
-                spec:
-                  httpGet:
-                    path: /readyz
-                    port: 7983
-                  periodSeconds: 10
-            resources:
-              requests:
-                cpu: 50m
-                memory: 256Mi
-              limits:
-                memory: 512Mi
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities:
-                drop: ["ALL"]
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 568
+      runAsGroup: 568
+      fsGroup: 568
+      fsGroupChangePolicy: OnRootMismatch
+      seccompProfile:
+        type: RuntimeDefault
+
+    resources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+      limits:
+        memory: 512Mi
+
+    settings:
+      existingConfigMap: recyclarr-configmap
+
+    extraVolumes:
+      - name: recyclarr-config
+        configMap:
+          name: recyclarr-configmap
+          items:
+            - key: recyclarr.yml
+              path: recyclarr.yml
+    extraVolumeMounts:
+      - name: recyclarr-config
+        mountPath: /config/configs
+        readOnly: true
 
     persistence:
-      config:
-        type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
+      state:
         storageClass: miroir-replicated
         size: 1Gi
-        globalMounts:
-          - path: /config
-      config-file:
-        type: configMap
-        name: recyclarr-configmap
-        globalMounts:
-          - path: /config/recyclarr.yml
-            subPath: recyclarr.yml
-          - path: /config/settings.yml
-            subPath: settings.yml
-      tmp:
-        type: emptyDir
