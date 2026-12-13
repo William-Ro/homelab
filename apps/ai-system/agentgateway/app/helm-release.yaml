@@ -4,7 +4,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: agentgateway-crds
-  namespace: ai-system
   labels:
     app.kubernetes.io/name: agentgateway
     app.kubernetes.io/managed-by: flux
@@ -23,7 +22,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: agentgateway
-  namespace: ai-system
   labels:
     app.kubernetes.io/name: agentgateway
     app.kubernetes.io/managed-by: flux
