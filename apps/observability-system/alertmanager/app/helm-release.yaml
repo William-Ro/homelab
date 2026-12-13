@@ -63,28 +63,36 @@ spec:
             - webhook_url_file: /etc/alertmanager/secrets/webhookUrl
               send_resolved: false
               title: |-
-                FIRING — {{ .GroupLabels.alertname }}
+                [FIRING] ❌ {{ .GroupLabels.alertname }}{{ if .GroupLabels.namespace }} · {{ .GroupLabels.namespace }}{{ end }}
               message: |-
-                {{ range .Alerts -}}
-                **Severity:** {{ .Labels.severity | toUpper }}
-                {{ if .Labels.namespace }}**Namespace:** `{{ .Labels.namespace }}`{{ end }}
-                {{ if .Labels.kind }}**Object:** `{{ .Labels.kind }}/{{ .Labels.name }}`{{ end }}
-                {{ if .Annotations.message }}**Message:** {{ .Annotations.message }}{{ end }}
+                {{- range .Alerts }}
+                **{{ .Labels.kind }}/{{ .Labels.name }}**
+                {{ .Annotations.message }}
                 {{ end }}
         - name: default
           discord_configs:
             - webhook_url_file: /etc/alertmanager/secrets/webhookUrl
               send_resolved: true
               title: |-
-                {{ if eq .Status "resolved" }}RESOLVED{{ else }}FIRING{{ end }} — {{ .GroupLabels.alertname }}
+                [{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ if eq .Status "resolved" }}✅{{ else if eq .CommonLabels.severity "critical" }}🔥{{ else }}⚠️{{ end }} {{ .GroupLabels.alertname }}{{ if .GroupLabels.namespace }} · {{ .GroupLabels.namespace }}{{ end }}{{ if .CommonLabels.severity }} ({{ .CommonLabels.severity }}){{ end }}
               message: |-
-                {{ range .Alerts -}}
-                **Severity:** {{ .Labels.severity | toUpper }}
-                {{ if .Labels.namespace }}**Namespace:** `{{ .Labels.namespace }}`{{ end }}
-                {{ if .Labels.target }}**Target:** `{{ .Labels.target }}`{{ end }}
-                {{ if .Annotations.summary }}**Summary:** {{ .Annotations.summary }}{{ end }}
-                {{ if .Annotations.description }}**Details:** {{ .Annotations.description }}{{ end }}
-                {{ if .Annotations.message }}**Message:** {{ .Annotations.message }}{{ end }}
+                {{- $root := . }}
+                {{- $rm := stringSlice "severity" "job" "service" "endpoint" "container" }}
+                {{- $common := ( .CommonLabels.Remove $root.GroupLabels.Names ).Remove $rm }}
+                {{- range $common.SortedPairs }}
+                > {{ .Name }}: `{{ .Value }}`
+                {{- end }}
+                {{- if gt (len $common.SortedPairs) 0 }}
+                {{ end }}
+                {{- range .Alerts }}
+                {{- $uniq := ( ( .Labels.Remove $root.GroupLabels.Names ).Remove $root.CommonLabels.Names ).Remove $rm }}
+                **{{ if .Annotations.summary }}{{ .Annotations.summary }}{{ else if .Annotations.message }}{{ .Annotations.message }}{{ else }}No description{{ end }}**
+                {{- if .Annotations.description }}
+                {{ .Annotations.description }}
+                {{- end }}
+                {{- range $uniq.SortedPairs }}
+                > {{ .Name }}: `{{ .Value }}`
+                {{- end }}
                 {{ end }}
 
     extraVolumes:
