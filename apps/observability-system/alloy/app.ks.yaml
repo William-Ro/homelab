@@ -18,4 +18,5 @@ spec:
     namespace: flux-system
 
   dependsOn:
+    - name: alloy-config
     - name: victoria-metrics
