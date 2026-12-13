@@ -14,69 +14,66 @@ spec:
     kind: OCIRepository
     name: homarr
 
+  # The chart cannot set these; keep the repo security baseline and the reloader trigger.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: homarr
+            patch: |
+              - op: add
+                path: /metadata/annotations
+                value:
+                  reloader.stakater.com/auto: "true"
+              - op: add
+                path: /spec/template/spec/automountServiceAccountToken
+                value: false
+              - op: add
+                path: /spec/template/spec/enableServiceLinks
+                value: false
+
   values:
-    global:
-      createDefaultServiceAccount: false
+    fullnameOverride: homarr
+    strategyType: Recreate
 
-    defaultPodOptions:
-      automountServiceAccountToken: false
-      enableServiceLinks: false
-      securityContext:
-        fsGroup: 568
-        fsGroupChangePolicy: OnRootMismatch
+    image:
+      tag: v2.16.0
 
-    controllers:
-      homarr:
-        replicas: 1
-        annotations:
-          reloader.stakater.com/auto: "true"
-        containers:
-          app:
-            image:
-              repository: ghcr.io/homarr-labs/homarr
-              tag: v2.16.0
-            env:
-              PUID: "568"
-              PGID: "568"
-              SECRET_ENCRYPTION_KEY:
-                valueFrom:
-                  secretKeyRef:
-                    name: homarr-secret
-                    key: SECRET_ENCRYPTION_KEY
-            probes:
-              liveness:
-                enabled: true
-              readiness:
-                enabled: true
-              startup:
-                enabled: true
-                spec:
-                  failureThreshold: 30
-                  periodSeconds: 5
-            resources:
-              requests:
-                cpu: 50m
-                memory: 256Mi
-              limits:
-                memory: 1Gi
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: false
-              capabilities:
-                drop: ["ALL"]
-                add: ["CHOWN", "SETUID", "SETGID"]
+    env:
+      TZ: America/Costa_Rica
+      PUID: "568"
+      PGID: "568"
 
-    service:
-      app:
-        ports:
-          http:
-            port: 7575
+    envSecrets:
+      dbEncryption:
+        existingSecret: homarr-secret
+        key: SECRET_ENCRYPTION_KEY
+
+    podSecurityContext:
+      fsGroup: 568
+      fsGroupChangePolicy: OnRootMismatch
+
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: false
+      capabilities:
+        drop: ["ALL"]
+        add: ["CHOWN", "SETUID", "SETGID"]
+
+    livenessProbe:
+      failureThreshold: 15
+
+    resources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+      limits:
+        memory: 1Gi
 
     persistence:
-      appdata:
-        type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        storageClass: miroir-replicated
+      homarrDatabase:
+        enabled: true
+        name: homarr
+        storageClassName: miroir-replicated
         size: 2Gi
-        globalMounts:
-          - path: /appdata
