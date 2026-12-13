@@ -11,15 +11,9 @@ metadata:
     kustomize.toolkit.fluxcd.io/substitute: disabled
 data:
   config.yaml: |
-    providers:
-      agentgateway:
-        api: http://agentgateway.ai-system.svc.cluster.local:4000/v1
-        transport: chat_completions
-        key_env: AGENTGATEWAY_API_KEY
-
     model:
       default: deepseek-v4.1-flash
-      provider: custom:agentgateway
+      provider: opencode-go
 
     mcp_servers:
       agentgateway:
