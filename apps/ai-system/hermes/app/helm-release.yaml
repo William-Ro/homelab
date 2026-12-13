@@ -81,17 +81,13 @@ spec:
           app:
             image:
               repository: nousresearch/hermes-agent
-              tag: v0.23.6@sha256:0baca7f8fc79c3cac0b06d3537e8d2e98b5ee1283f2d7d73a763d42cabfa579b
+              tag: v1.0.3@sha256:a573bcc2879965f535d2f4be4dae7165df041f162872afde5ad5d87064682761
             args: ["gateway", "run"]
             env:
               TZ: America/Costa_Rica
               HOME: /opt/data
               HERMES_HOME: /opt/data
               S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
-              HERMES_DASHBOARD: "1"
-              HERMES_DASHBOARD_HOST: 0.0.0.0
-              HERMES_DASHBOARD_PORT: &port 9119
-              HERMES_DASHBOARD_PUBLIC_URL: https://hermes.internal.reli.cc
               HERMES_DASHBOARD_BASIC_AUTH_USERNAME: admin
               HERMES_DASHBOARD_BASIC_AUTH_PASSWORD:
                 valueFrom:
@@ -119,7 +115,7 @@ spec:
                 custom: true
                 spec:
                   tcpSocket:
-                    port: *port
+                    port: &port 9119
               readiness:
                 enabled: true
                 custom: true
