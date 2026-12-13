@@ -6,4 +6,4 @@ kind: Kustomization
 namespace: storage-system
 
 resources:
-  - ./app.ks.yaml
+  - ./config.ks.yaml

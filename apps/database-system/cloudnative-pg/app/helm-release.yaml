@@ -4,7 +4,6 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: cloudnative-pg
-  namespace: database-system
   labels:
     app.kubernetes.io/name: cloudnative-pg
     app.kubernetes.io/part-of: database-system
