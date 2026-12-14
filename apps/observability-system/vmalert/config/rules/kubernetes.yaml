@@ -141,7 +141,7 @@ groups:
           / kubelet_volume_stats_capacity_bytes > 0.95
         for: 5m
         labels:
-          severity: critical
+          severity: warning
         annotations:
           summary: >-
             PVC {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} is over 95% full — writes will fail soon
