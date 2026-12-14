@@ -366,10 +366,11 @@ data:
       forward_to      = [prometheus.remote_write.victoria_metrics.receiver]
     }
 
-    // Pi Garage S3 endpoint: healthy answers 403 to an unauthenticated request (module http_s3).
+    // Pi and NAS Garage S3 endpoints: healthy answers 403 to an unauthenticated request (module http_s3).
     discovery.relabel "blackbox_s3" {
       targets = [
         {"__address__" = "https://garagepi.reli.cc"},
+        {"__address__" = "https://garagenas.reli.cc:8443"},
       ]
 
       rule {
