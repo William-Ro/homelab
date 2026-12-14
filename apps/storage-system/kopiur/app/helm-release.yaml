@@ -25,6 +25,12 @@ spec:
       retries: 3
 
   values:
+    # snapdel-* batch Jobs carry no TTL by design (kopiur ADR-0006); a missed dispatcher reap waits for the orphan sweep,
+    # which defaults to every 6h. Sweep every 15m instead so a leftover clears by ~1h15m (1h minimum age).
+    extraEnv:
+      - name: KOPIUR_WORK_SPEC_SWEEP_INTERVAL_SECS
+        value: "900"
+
     features:
       credentialProjection:
         enabled: true
