@@ -43,8 +43,3 @@ spec:
                   path: "key.pem"
                 - key: "ca.crt"
                   path: "ca.pem"
-
-    podDnsConfig:
-      options:
-        - name: ndots
-          value: "2"
