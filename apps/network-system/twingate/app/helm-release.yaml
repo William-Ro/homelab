@@ -3,43 +3,45 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: twingate
+  name: twingate-operator
   labels:
-    app.kubernetes.io/name: twingate
+    app.kubernetes.io/name: twingate-operator
     app.kubernetes.io/part-of: twingate
     app.kubernetes.io/managed-by: flux
 spec:
   interval: 30m
-  chart:
-    spec:
-      chart: connector
-      version: 0.1.35
-      sourceRef:
-        kind: HelmRepository
-        name: twingate
-        namespace: network-system
+  chartRef:
+    kind: OCIRepository
+    name: twingate-operator
+
   install:
+    crds: CreateReplace
     remediation:
       retries: -1
   upgrade:
     cleanupOnFail: true
+    crds: CreateReplace
     remediation:
       retries: 3
-  uninstall:
-    keepHistory: false
+
   values:
-    image:
-      repository: docker.io/twingate/connector
-      tag: 1.98.0
-      pullPolicy: IfNotPresent
-    connector:
-      logLevel: "info"
-      network: "williamr2409"
-      url: "twingate.com"
-      existingSecret: twingate-secret
+    twingateOperator:
+      network: williamr2409
+      existingAPIKeySecret:
+        name: twingate-operator-secret
+        key: TWINGATE_API_KEY
+      existingRemoteNetworkIdSecret:
+        name: twingate-operator-secret
+        key: TWINGATE_REMOTE_NETWORK_ID
+      namespaces:
+        - network-system
+
+    podAnnotations:
+      reloader.stakater.com/auto: "true"
+
     resources:
       requests:
         cpu: 10m
-        memory: 64Mi
-      limits:
         memory: 128Mi
+      limits:
+        memory: 256Mi
