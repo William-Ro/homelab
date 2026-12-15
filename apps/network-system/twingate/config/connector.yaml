@@ -1,0 +1,21 @@
+---
+apiVersion: twingate.com/v1beta
+kind: TwingateConnector
+metadata:
+  name: twingate-connector
+spec:
+  name: homelab
+  image:
+    repository: twingate/connector
+    tag: "1.98.0"
+  logLevel: 3
+  containerExtra:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 128Mi
+  podExtra:
+    automountServiceAccountToken: false
+    enableServiceLinks: false
