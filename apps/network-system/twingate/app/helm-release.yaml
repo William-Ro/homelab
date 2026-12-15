@@ -36,6 +36,7 @@ spec:
         key: TWINGATE_REMOTE_NETWORK_ID
       namespaces:
         - network-system
+      logVerbosity: quiet
 
     podAnnotations:
       reloader.stakater.com/auto: "true"
