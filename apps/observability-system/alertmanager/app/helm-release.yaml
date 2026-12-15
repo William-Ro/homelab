@@ -10,7 +10,7 @@ metadata:
     app.kubernetes.io/part-of: alertmanager
     app.kubernetes.io/managed-by: flux
 spec:
-  interval: 10m
+  interval: 30m
   install:
     remediation:
       retries: 3

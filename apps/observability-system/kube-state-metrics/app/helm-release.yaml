@@ -10,7 +10,7 @@ metadata:
     app.kubernetes.io/part-of: kube-state-metrics
     app.kubernetes.io/managed-by: flux
 spec:
-  interval: 10m
+  interval: 30m
   chartRef:
     kind: OCIRepository
     name: kube-state-metrics
