@@ -6,7 +6,7 @@ metadata:
   name: intel-device-plugins-operator
   namespace: flux-system
 spec:
-  interval: 12h
+  interval: 15m
   url: oci://ghcr.io/intel/helm-charts/intel-device-plugins-operator
   ref:
     tag: 0.37.3
