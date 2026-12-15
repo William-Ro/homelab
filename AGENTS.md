@@ -1,27 +1,22 @@
 # Agent Instructions
 
-Flux CD GitOps repo: merging to `main` is a production change.
+Flux CD GitOps repo. Merging to `main` is a production change.
 
-## Where knowledge lives
+## Vault
 
-The Obsidian vault is the source of truth for the homelab. Start every session
-by reading `SCHEMA` (rules), `ME` (owner), `index` and `brief` (the current-facts
-digest); the vault's own design and conventions are in `vault-design`.
+The Obsidian vault is the source of truth. Read `brief` first. Everything else on demand.
 
-- Homelab entry point: `wiki/homelab/homelab` (the hub lists every homelab
-  page), then `wiki/homelab/homelab-architecture`, `wiki/homelab/flux-app-pattern`,
-  `wiki/homelab/deploy-new-app`, `wiki/homelab/homelab-rollback`,
-  `wiki/homelab/homelab-workflows`.
-- Rationale lives in vault topic pages' "Why / history":
-  `wiki/homelab/homelab-ci-and-renovate`, `wiki/general/renovate`,
-  `wiki/general/pr-required-workflow`,
-  `wiki/homelab/workload-capacity-qos-and-placement`.
-  Check the hub and the topic page before "fixing" something that looks
-  intentional.
-- Wiki pages live in `wiki/<project>/` (`homelab`, `dotfiles`, `general`,
-  `vault`); search with `folder='wiki/homelab'` when the project is known.
+- Open a page by slug: `list_notes` (name filter) gives its path. Take the one ending in `/<slug>`, then `read_note`. Unsure of the slug → search `folder='wiki/homelab'`.
+- Browsing → the hub `wiki/homelab/homelab` lists every page.
+- New or changed app → `deploy-new-app`, `flux-app-pattern`.
+- Stack overview → `homelab-architecture`.
+- Rollback or recovery → `homelab-rollback`.
+- Verification → `homelab-workflows`.
+- CI, Renovate, PR rules → `homelab-ci-and-renovate`, `renovate`, `pr-required-workflow`.
+- Limits, QoS, placement → `workload-capacity-qos-and-placement`.
+- Something looks wrong but may be intentional → read that page's "Why / history" before "fixing" it.
 
-Do not edit vault wiki pages. Hand off via vault-handoff to raw/inbox/ only.
+Read `SCHEMA` and `ME` only when you write to the vault. Never edit wiki pages. Hand off with `vault-handoff` to `raw/inbox/`.
 
 ## Verification
 
@@ -33,30 +28,22 @@ nix shell nixpkgs#docker --command docker run --rm \
   ghcr.io/home-operations/flate:0.7.3 test --path .github/flux-local
 ```
 
-A plain `kustomize build` skips `dependsOn` and `postBuild.substitute`: not validation.
+A plain `kustomize build` skips `dependsOn` and `postBuild.substitute`. It is not validation.
 
 ## Authority gate
 
-Before changing anything externally observable in production (ingress
-hosts/ports, storage classes, PVC sizing, security contexts, replica counts,
-resource limits, secret handling, namespace layout, chart version pins),
-confirm an existing convention or a vault topic page settles it. A
-default, or "it happened to be set this way", is not authority. Otherwise
-stop and ask.
+Changing anything externally observable in production → confirm an existing convention or a vault page settles it. A default, or "it happened to be set this way", is not authority. Otherwise stop and ask.
 
-## Stop and ask before
+That covers ingress hosts and ports, storage classes, PVC sizing, security contexts, replica counts, resource limits, secret handling, namespace layout and chart version pins.
 
-- Deleting or resizing a PVC/PV, or any data-loss risk (`prune: true` deletes
-  live resources when a manifest is removed).
+## Stop and ask
+
+- Deleting or resizing a PVC/PV, or any data-loss risk. `prune: true` deletes live resources when a manifest is removed.
 - Changing Secret/SOPS handling or `.sops.yaml`.
 - Deleting a namespace or a CloudNativePG `Cluster`/`Database`.
-- Changing CI or Renovate automerge behavior; hand off a dated entry for the
-  vault topic page (`wiki/homelab/homelab-ci-and-renovate`) via vault-handoff
-  and ask the owner.
-- Any change where the repo doesn't state which option is correct.
+- Changing CI or Renovate automerge behavior. Hand off a dated entry for `homelab-ci-and-renovate` and ask the owner.
+- Any change the repo does not settle.
 
-## Definition of done
+## Done
 
-`flate test` and `yamllint --strict` both pass locally. For risky changes, state
-what would confirm a clean live reconcile (`flux reconcile` output, HelmRelease/
-Kustomization `status.conditions`, pod status); CI only proves manifests render.
+`flate test` and `yamllint --strict` pass locally. For risky changes, say what would confirm a clean live reconcile: `flux reconcile` output, HelmRelease and Kustomization `status.conditions`, pod status. CI only proves manifests render.
