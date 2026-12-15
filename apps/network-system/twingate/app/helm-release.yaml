@@ -9,7 +9,7 @@ metadata:
     app.kubernetes.io/part-of: twingate
     app.kubernetes.io/managed-by: flux
 spec:
-  interval: 1h
+  interval: 30m
   chart:
     spec:
       chart: connector
