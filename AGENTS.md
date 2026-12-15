@@ -8,14 +8,18 @@ The Obsidian vault is the source of truth for the homelab. Start every session
 by reading `SCHEMA` (rules), `ME` (owner), `index` and `brief` (the current-facts
 digest); the vault's own design and conventions are in `vault-design`.
 
-- Homelab entry point: `wiki/homelab` (the hub lists every homelab page), then
-  `wiki/homelab-architecture`, `wiki/flux-app-pattern`, `wiki/deploy-new-app`,
-  `wiki/homelab-rollback`, `wiki/homelab-workflows`.
+- Homelab entry point: `wiki/homelab/homelab` (the hub lists every homelab
+  page), then `wiki/homelab/homelab-architecture`, `wiki/homelab/flux-app-pattern`,
+  `wiki/homelab/deploy-new-app`, `wiki/homelab/homelab-rollback`,
+  `wiki/homelab/homelab-workflows`.
 - Rationale lives in vault topic pages' "Why / history":
-  `wiki/homelab-ci-and-renovate`, `wiki/renovate`,
-  `wiki/pr-required-workflow`, `wiki/workload-capacity-qos-and-placement`.
+  `wiki/homelab/homelab-ci-and-renovate`, `wiki/general/renovate`,
+  `wiki/general/pr-required-workflow`,
+  `wiki/homelab/workload-capacity-qos-and-placement`.
   Check the hub and the topic page before "fixing" something that looks
   intentional.
+- Wiki pages live in `wiki/<project>/` (`homelab`, `dotfiles`, `general`,
+  `vault`); search with `folder='wiki/homelab'` when the project is known.
 
 Do not edit vault wiki pages. Hand off via vault-handoff to raw/inbox/ only.
 
@@ -46,8 +50,9 @@ stop and ask.
   live resources when a manifest is removed).
 - Changing Secret/SOPS handling or `.sops.yaml`.
 - Deleting a namespace or a CloudNativePG `Cluster`/`Database`.
-- Changing CI or Renovate automerge behavior; update the vault topic page
-  (`wiki/homelab-ci-and-renovate`) with a dated entry and ask the owner.
+- Changing CI or Renovate automerge behavior; hand off a dated entry for the
+  vault topic page (`wiki/homelab/homelab-ci-and-renovate`) via vault-handoff
+  and ask the owner.
 - Any change where the repo doesn't state which option is correct.
 
 ## Definition of done
