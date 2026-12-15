@@ -16,6 +16,7 @@ spec:
 
   install:
     crds: CreateReplace
+    disableWait: true
     remediation:
       retries: -1
   upgrade:
