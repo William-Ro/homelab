@@ -6,7 +6,7 @@ metadata:
   name: intel-device-plugins-operator
   namespace: flux-system
 spec:
-  interval: 5m
+  interval: 10m
   prune: true
   wait: true
   path: ./apps/kube-system/intel-device-plugins-operator/app

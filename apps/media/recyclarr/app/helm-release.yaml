@@ -56,5 +56,4 @@ spec:
 
     persistence:
       state:
-        storageClass: miroir-replicated
-        size: 1Gi
+        existingClaim: recyclarr-state

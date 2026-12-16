@@ -39,7 +39,7 @@ spec:
           app:
             image:
               repository: ghcr.io/es617/obsidian-sync-mcp
-              tag: v0.15.0
+              tag: v0.15.1
             env:
               COUCHDB_URL: http://obsidian.home.svc.cluster.local:5984
               COUCHDB_DATABASE: obsidiannotes
