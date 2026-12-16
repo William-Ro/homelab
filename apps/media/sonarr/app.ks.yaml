@@ -8,14 +8,34 @@ metadata:
 spec:
   interval: 10m
   prune: true
-  wait: true
+  wait: false
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: sonarr
+      namespace: media
   targetNamespace: media
 
   path: ./apps/media/sonarr/app
+  components:
+    - ../../../../components/kopiur
+    - ../../../../components/kopiur-pvc
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
 
+  postBuild:
+    substitute:
+      APP: sonarr
+      KOPIUR_PVC: sonarr
+      KOPIUR_CAPACITY: 5Gi
+      KOPIUR_STORAGECLASS: miroir-replicated
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
+
   dependsOn:
     - name: sonarr-config
+    - name: kopiur-config
+      namespace: storage-system
+    - name: miroir-config
+      namespace: storage-system

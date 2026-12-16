@@ -8,16 +8,34 @@ metadata:
 spec:
   interval: 10m
   prune: true
-  wait: true
+  wait: false
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: obsidian
+      namespace: home
   targetNamespace: home
 
   path: ./apps/home/obsidian/app
+  components:
+    - ../../../../components/kopiur
+    - ../../../../components/kopiur-pvc
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
 
+  postBuild:
+    substitute:
+      APP: obsidian
+      KOPIUR_PVC: obsidian
+      KOPIUR_CAPACITY: 10Gi
+      KOPIUR_STORAGECLASS: miroir-replicated
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
+
   dependsOn:
     - name: obsidian-config
     - name: miroir-config
+      namespace: storage-system
+    - name: kopiur-config
       namespace: storage-system
