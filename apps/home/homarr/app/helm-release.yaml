@@ -14,7 +14,7 @@ spec:
     kind: OCIRepository
     name: homarr
 
-  # The chart cannot set these; keep the repo security baseline and the reloader trigger.
+  # The chart cannot set these; keep the repo security baseline, the reloader trigger and the PVC keep annotation.
   postRenderers:
     - kustomize:
         patches:
@@ -32,6 +32,14 @@ spec:
               - op: add
                 path: /spec/template/spec/enableServiceLinks
                 value: false
+          - target:
+              kind: PersistentVolumeClaim
+              name: homarr
+            patch: |
+              - op: add
+                path: /metadata/annotations
+                value:
+                  helm.sh/resource-policy: keep
 
   values:
     fullnameOverride: homarr
