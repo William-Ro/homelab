@@ -12,10 +12,20 @@ spec:
   targetNamespace: home
 
   path: ./apps/home/homarr/app
+  components:
+    - ../../../../components/kopiur
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
 
+  postBuild:
+    substitute:
+      APP: homarr
+      KOPIUR_PVC: homarr
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
+
   dependsOn:
     - name: homarr-config
+    - name: kopiur-config
+      namespace: storage-system

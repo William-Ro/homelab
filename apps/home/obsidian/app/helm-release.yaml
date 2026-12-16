@@ -108,11 +108,7 @@ spec:
     persistence:
       data:
         type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        storageClass: miroir-replicated
-        size: 10Gi
-        annotations:
-          helm.sh/resource-policy: keep
+        existingClaim: obsidian
         globalMounts:
           - path: /opt/couchdb/data
       config:

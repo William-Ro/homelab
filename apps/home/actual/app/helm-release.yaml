@@ -83,11 +83,7 @@ spec:
     persistence:
       data:
         type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        storageClass: miroir-replicated
-        size: 2Gi
-        annotations:
-          helm.sh/resource-policy: keep
+        existingClaim: actual
         globalMounts:
           - path: /data
       tmp:
