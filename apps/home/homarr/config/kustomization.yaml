@@ -6,3 +6,5 @@ kind: Kustomization
 resources:
   - ./external-secret.yaml
   - ./http-route.yaml
+  - ./snapshot-policy.yaml
+  - ./snapshot-schedule.yaml
