@@ -89,11 +89,7 @@ spec:
     persistence:
       config:
         type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        storageClass: miroir-replicated
-        size: 5Gi
-        annotations:
-          helm.sh/resource-policy: keep
+        existingClaim: sonarr
         globalMounts:
           - path: /config
       data:
