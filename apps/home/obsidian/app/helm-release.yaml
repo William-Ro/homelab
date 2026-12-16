@@ -111,6 +111,8 @@ spec:
         accessMode: ReadWriteOnce
         storageClass: miroir-replicated
         size: 10Gi
+        annotations:
+          helm.sh/resource-policy: keep
         globalMounts:
           - path: /opt/couchdb/data
       config:
