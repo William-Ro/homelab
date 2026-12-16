@@ -84,6 +84,8 @@ spec:
         accessMode: ReadWriteOnce
         storageClass: miroir-replicated
         size: 2Gi
+        annotations:
+          helm.sh/resource-policy: keep
         globalMounts:
           - path: /config
       data:
