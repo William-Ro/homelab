@@ -37,7 +37,7 @@ spec:
           app:
             image:
               repository: ghcr.io/home-operations/bazarr
-              tag: 1.6.2
+              tag: 1.6.3
             probes:
               liveness:
                 enabled: true
@@ -81,9 +81,7 @@ spec:
     persistence:
       config:
         type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        storageClass: miroir-replicated
-        size: 2Gi
+        existingClaim: bazarr
         globalMounts:
           - path: /config
       data:

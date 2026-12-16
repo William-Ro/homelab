@@ -9,7 +9,7 @@ metadata:
     app.kubernetes.io/part-of: envoy-gateway
     app.kubernetes.io/managed-by: flux
 spec:
-  interval: 1h
+  interval: 30m
   chartRef:
     kind: OCIRepository
     name: envoy-gateway

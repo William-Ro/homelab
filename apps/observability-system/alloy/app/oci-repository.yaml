@@ -5,10 +5,10 @@ kind: OCIRepository
 metadata:
   name: alloy
 spec:
-  interval: 12h
+  interval: 15m
   url: oci://ghcr.io/grafana/helm-charts/alloy
   ref:
-    tag: "1.16.1"
+    tag: "1.17.0"
   layerSelector:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy

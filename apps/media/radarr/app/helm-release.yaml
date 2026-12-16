@@ -37,7 +37,7 @@ spec:
           app:
             image:
               repository: ghcr.io/home-operations/radarr
-              tag: 7.1.0.10948
+              tag: 7.1.1.11035
             env:
               RADARR__APP__INSTANCENAME: Radarr
               RADARR__AUTH__APIKEY:
@@ -89,9 +89,7 @@ spec:
     persistence:
       config:
         type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        storageClass: miroir-replicated
-        size: 5Gi
+        existingClaim: radarr
         globalMounts:
           - path: /config
       data:

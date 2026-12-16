@@ -8,16 +8,71 @@ metadata:
 spec:
   interval: 10m
   prune: true
-  wait: true
+  wait: false
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: hermes
+      namespace: ai-system
   targetNamespace: ai-system
 
   path: ./apps/ai-system/hermes/app
+  components:
+    - ../../../../components/kopiur
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
 
+  postBuild:
+    substitute:
+      APP: hermes
+      KOPIUR_PVC: hermes
+      KOPIUR_CAPACITY: 10Gi
+      KOPIUR_STORAGECLASS: miroir-replicated
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
+  patches:
+    - target:
+        kind: SnapshotPolicy
+      patch: |
+        - op: replace
+          path: /spec/repositories
+          value:
+            - kind: ClusterRepository
+              name: nas-garage
+            - kind: ClusterRepository
+              name: r2-kopia
+            - kind: ClusterRepository
+              name: pi-garage
+        - op: add
+          path: /spec/mover
+          value:
+            securityContext:
+              runAsUser: 10000
+              runAsGroup: 10000
+            podSecurityContext:
+              fsGroup: 10000
+        - op: add
+          path: /spec/files
+          value:
+            ignoreRules:
+              - /lost+found
+              - /.env
+              - /spawn-ledger.json
+              - /.local
+              - /skills/.hub/index-cache
+              - "*.token"
+              - /cache
+              - /audio_cache
+              - /image_cache
+              - /logs
+              - "*.sock"
+              - "*.lock"
+              - "*.db-shm"
+
   dependsOn:
     - name: hermes-config
     - name: miroir-config
+      namespace: storage-system
+    - name: kopiur-config
       namespace: storage-system

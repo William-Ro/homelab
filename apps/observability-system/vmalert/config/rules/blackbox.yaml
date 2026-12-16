@@ -35,6 +35,7 @@ groups:
           description: >-
             The certificate served at {{ $labels.target }} is close to expiry and renewal has not happened.
             For https://garagepi.reli.cc check Caddy on the Pi (docker logs in /srv/garage).
+            For https://garagenas.reli.cc:8443 check Caddy and Garage on the NAS.
 
       - alert: BlackboxScrapeFailed
         expr: up{job="blackbox"} == 0
