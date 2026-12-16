@@ -5,5 +5,7 @@ kind: Kustomization
 resources:
   - library-pvc.yaml
   - http-route.yaml
+  - snapshot-policy.yaml
+  - snapshot-schedule.yaml
 patches:
   - path: cnpg.yaml
