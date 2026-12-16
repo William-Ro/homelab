@@ -9,6 +9,9 @@ spec:
     enabled: true
   policy:
     onMissingSnapshot: Continue
+  repository:
+    kind: ClusterRepository
+    name: ${KOPIUR_RESTORE_REPOSITORY:=nas-garage}
   source:
     fromPolicy:
       name: ${APP}
