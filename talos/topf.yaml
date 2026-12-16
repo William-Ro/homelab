@@ -2,7 +2,7 @@ clusterName: homelab
 clusterEndpoint: https://192.168.1.49:6443
 
 # renovate: depName=ghcr.io/siderolabs/kubelet datasource=docker extractVersion=^v(?<version>.*)$
-kubernetesVersion: 1.36.2
+kubernetesVersion: 1.37.4
 # renovate: depName=ghcr.io/siderolabs/installer datasource=docker extractVersion=^v(?<version>.*)$
 talosVersion: 1.14.7
 
