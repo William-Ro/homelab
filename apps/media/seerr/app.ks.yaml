@@ -8,7 +8,12 @@ metadata:
 spec:
   interval: 10m
   prune: true
-  wait: true
+  wait: false
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: seerr
+      namespace: media
   targetNamespace: media
 
   path: ./apps/media/seerr/app
