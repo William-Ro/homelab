@@ -1,0 +1,44 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/snapshotpolicy_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: ${APP}
+spec:
+  copyMethod: Snapshot
+  staging:
+    storageClassName: miroir-local
+  volumeSnapshotClassName: ${KOPIUR_SNAPSHOTCLASS:=miroir-snap}
+  compression:
+    compressor: zstd-fastest
+  credentialProjection:
+    enabled: true
+  repositories:
+    - kind: ClusterRepository
+      name: nas-garage
+    - kind: ClusterRepository
+      name: r2-kopia
+    - kind: ClusterRepository
+      name: pi-garage
+  retention:
+    keepDaily: 7
+    keepWeekly: 4
+    keepMonthly: 6
+  sources:
+    - pvc:
+        name: ${KOPIUR_PVC}
+      sourcePathOverride: /data
+  upload:
+    maxParallelFileReads: 2
+  verification:
+    quick:
+      schedule:
+        cron: "30 4 * * 0"
+        jitter: 2h
+        timezone: America/Costa_Rica
+    deep:
+      schedule:
+        cron: "0 5 1 * *"
+        jitter: 3h
+        timezone: America/Costa_Rica
+    successExpr: "stats.files > 0 && stats.errors == 0"

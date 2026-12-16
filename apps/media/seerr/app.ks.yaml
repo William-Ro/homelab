@@ -12,10 +12,24 @@ spec:
   targetNamespace: media
 
   path: ./apps/media/seerr/app
+  components:
+    - ../../../../components/kopiur-next
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
 
+  postBuild:
+    substitute:
+      APP: seerr
+      KOPIUR_PVC: seerr
+      KOPIUR_CAPACITY: 2Gi
+      KOPIUR_STORAGECLASS: miroir-replicated
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
+
   dependsOn:
     - name: seerr-config
+    - name: kopiur-config
+      namespace: storage-system
+    - name: miroir-config
+      namespace: storage-system
