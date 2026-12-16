@@ -20,5 +20,3 @@ spec:
   dependsOn:
     - name: bitwarden-sdk-server-config
       namespace: security-system
-    - name: kopiur-config
-      namespace: storage-system
