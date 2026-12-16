@@ -42,5 +42,3 @@ spec:
       namespace: database-system
     - name: bitwarden-sdk-server-config
       namespace: security-system
-    - name: kopiur-config
-      namespace: storage-system
