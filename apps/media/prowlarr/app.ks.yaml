@@ -8,14 +8,34 @@ metadata:
 spec:
   interval: 10m
   prune: true
-  wait: true
+  wait: false
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: prowlarr
+      namespace: media
   targetNamespace: media
 
   path: ./apps/media/prowlarr/app
+  components:
+    - ../../../../components/kopiur
+    - ../../../../components/kopiur-pvc
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
 
+  postBuild:
+    substitute:
+      APP: prowlarr
+      KOPIUR_PVC: prowlarr
+      KOPIUR_CAPACITY: 2Gi
+      KOPIUR_STORAGECLASS: miroir-replicated
+      KOPIUR_SNAPSHOTCLASS: miroir-snap
+
   dependsOn:
     - name: prowlarr-config
+    - name: kopiur-config
+      namespace: storage-system
+    - name: miroir-config
+      namespace: storage-system

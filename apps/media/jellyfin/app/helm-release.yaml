@@ -82,11 +82,7 @@ spec:
     persistence:
       config:
         type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        storageClass: miroir-replicated
-        size: 10Gi
-        annotations:
-          helm.sh/resource-policy: keep
+        existingClaim: jellyfin-config
         globalMounts:
           - path: /config
       data:
