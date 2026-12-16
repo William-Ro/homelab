@@ -19,7 +19,6 @@ spec:
   path: ./apps/media/recyclarr/app
   components:
     - ../../../../components/kopiur
-    - ../../../../components/kopiur-pvc
   sourceRef:
     kind: GitRepository
     name: flux-system

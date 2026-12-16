@@ -12,33 +12,10 @@ spec:
   targetNamespace: media
 
   path: ./apps/media/immich/app
-  components:
-    - ../../../../components/kopiur
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
 
-  postBuild:
-    substitute:
-      APP: immich
-      KOPIUR_PVC: immich-library
-      KOPIUR_SNAPSHOTCLASS: miroir-snap
-  patches:
-    - target:
-        kind: SnapshotPolicy
-      patch: |
-        - op: replace
-          path: /spec/repositories
-          value:
-            - kind: ClusterRepository
-              name: nas-garage
-            - kind: ClusterRepository
-              name: pi-garage
-        - op: remove
-          path: /spec/verification/deep
-
   dependsOn:
     - name: immich-config
-    - name: kopiur-config
-      namespace: storage-system
