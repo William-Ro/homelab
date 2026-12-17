@@ -10,3 +10,4 @@ resources:
   - ./homarr
   - ./actual
   - ./obsidian
+  - ./atuin
