@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>William-Ro/renovate-config//default.json5"],
+  "extends": ["github>ceapot/renovate-config//default.json5"],
 
   "flux": { "managerFilePatterns": ["/\\.yaml$/"] },
   "kubernetes": { "managerFilePatterns": ["/\\.yaml$/"] },
