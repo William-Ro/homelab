@@ -30,7 +30,7 @@ spec:
 
       sync:
         kind: GitRepository
-        url: https://github.com/William-Ro/homelab.git
+        url: https://github.com/ceapot/homelab.git
         ref: refs/heads/main
         path: apps/
         interval: 5m
